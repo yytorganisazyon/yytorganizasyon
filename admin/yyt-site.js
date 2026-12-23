@@ -40,7 +40,7 @@
           [...main.querySelectorAll("figure")].forEach(fig=>{const name=fig.querySelector("figcaption")?.textContent?.trim().toLocaleLowerCase("tr");if(name&&hidden.has(name)){fig.style.display="none";fig.dataset.yytHiddenMascot="1";}});
           (data.mascots||[]).forEach(item=>{
             if(!item||typeof item.name!=="string"||typeof item.src!=="string"||!item.src.startsWith("/assets/yyt/"))return;
-            const entries=[...gallery.querySelectorAll("figure")];
+            const entries=[...main.querySelectorAll("figure")];
             const existing=entries.find(fig=>fig.querySelector("figcaption")?.textContent?.trim().toLocaleLowerCase("tr")===item.name.trim().toLocaleLowerCase("tr"));
             if(hidden.has(item.name.trim().toLocaleLowerCase("tr")))return;
             if(existing){const im=existing.querySelector("img");applyImg(im,item.src);}
