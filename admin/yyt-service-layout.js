@@ -24,7 +24,7 @@ function boot(){
  @media(max-width:600px){.yyt-service-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.yyt-service-photo-card img{height:165px}.yyt-service-photo-card figcaption{font-size:13px}}
  `;
  document.head.append(css);
- const current=location.pathname.split("/").pop().replace(/\\.html$/,"");
+ const current=location.pathname.split("/").pop().replace(/\.html$/,"");
  if(!slugs.includes(current)||current==="maskot-animasyon")return;
  document.body.classList.add("yyt-service-clean");
  const main=document.querySelector("main");
