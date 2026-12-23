@@ -40,6 +40,10 @@
     {
       "name": "Miki Mine",
       "src": "/assets/yyt/1798064828171-qycdtv7.jpg"
+    },
+    {
+      "name": "Miki",
+      "src": "/assets/yyt/1798064883527-or0pzyl.jpg"
     }
   ],
   "hiddenMascots": [
@@ -50,6 +54,6 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T22:27:10.695Z",
+  "_lastUpdated": "2026-12-23T22:28:06.322Z",
   "serviceTexts": {}
 }
