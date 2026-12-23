@@ -35,12 +35,15 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 <section class="panel"><h2>Maskotlar</h2><p>Yeni maskot ekle ya da mevcut maskotun fotoğrafını değiştir. Aynı ismi kullanırsan Maskotlar sayfasındaki o maskot güncellenir.</p>
 <div class="grid"><div><label for="mascotName">Maskotun adı</label><input id="mascotName" placeholder="Örn. Sevimli Tavşan"></div><div><label for="mascotPhoto">Maskot fotoğrafı</label><input id="mascotPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
 <button id="uploadMascot">Maskotu kaydet ve yayımla</button><h2 style="margin-top:28px">Sitede var olan maskotlar</h2><p>Burada mevcut maskotların fotoğraflarını görebilir, değiştirebilir, siteden kaldırabilir ve geri getirebilirsin.</p><div id="nativeMascots" class="gallery"></div><h2 style="margin-top:28px">Sonradan eklenen maskotlar</h2><div id="mascots" class="gallery"></div></section>
-<section class="panel"><h2>Ana Sayfa – Hizmet Kartları</h2><p>Mevcut yedi hizmet kartını görünür veya gizli yapabilir, ana sayfaya yeni hizmet kartları ekleyebilirsin. Gizlediğin hizmeti sonradan geri açabilirsin.</p>
+<section class="panel" id="homeContentPanel"><h2>Ana Sayfa – Kutucuklar ve Yazılar</h2>
+<p>Aşağıdaki kutular doğrudan ana sayfada görünür. Başlığı, açıklamayı ve kutunun içinde listelenecek bütün hizmetleri değiştirebilirsin. Her satır kapakta ayrı bir hizmet olarak görünür.</p>
+<div id="homeBoxes" class="gallery"></div>
+</section><section class="panel"><h2>Ana Sayfa – Hizmet Kartları</h2><p>Mevcut yedi hizmet kartını görünür veya gizli yapabilir, ana sayfaya yeni hizmet kartları ekleyebilirsin. Gizlediğin hizmeti sonradan geri açabilirsin.</p>
 <div id="serviceCards" class="gallery"></div>
 <h2 style="margin-top:24px">Yeni hizmet kartı ekle</h2>
 <div class="grid"><div><label for="customName">Hizmet adı</label><input id="customName" placeholder="Örn. Dev Maskot Gösterileri"></div><div><label for="customPhoto">Hizmet fotoğrafı</label><input id="customPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
 <label for="customDescription">Kısa açıklama</label><input id="customDescription" placeholder="Hizmetin kısa tanıtımı">
-<label for="customLink">Detay bağlantısı (isteğe bağlı)</label><input id="customLink" placeholder="/hizmetler/maskot-animasyon.html">
+<label for="customItems">Ana sayfada görünecek alt hizmetler (her satıra bir tane)</label><textarea id="customItems" rows="4" style="width:100%;border:1px solid #cfc2df;border-radius:10px;padding:12px;font:inherit" placeholder="Örneğin: Sumo&#10;Gladyatör&#10;Rodeo"></textarea><label for="customLink">Detay bağlantısı (isteğe bağlı)</label><input id="customLink" placeholder="/hizmetler/maskot-animasyon.html">
 <button id="addCustomService">Yeni hizmeti ekle</button>
 <h2 style="margin-top:24px">Eklediğim hizmetler</h2><div id="customServiceCards" class="gallery"></div>
 </section><section class="panel" id="allServicesPanel"><h2>Bütün Hizmetler – Fotoğraf Yönetimi</h2><p>Mevcut fotoğrafları gör, tek tek kaldır veya değiştir. Yeni hizmet görselleri ekle. Değişiklikler GitHub'a kaydedilir; siteden kaldırılan orijinal fotoğraflar geri getirilebilir.</p>
@@ -71,7 +74,7 @@ async function api(path,method="GET",body){
 const utf8b64=t=>{let bytes=new TextEncoder().encode(t),v="";for(let i=0;i<bytes.length;i+=8192)v+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(v)};
 const fromBase64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
 async function refresh(){
- const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfg.hiddenMascots||=[];cfg.hiddenServiceImages||=[];cfg.serviceImageOverrides||={};cfg.extraServiceImages||={};cfg.hiddenServices||=[];cfg.customServices||=[];cfgSha=res.sha;await loadNativeMascots();render();renderServiceCards();await loadServiceImages();
+ const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfg.hiddenMascots||=[];cfg.hiddenServiceImages||=[];cfg.serviceImageOverrides||={};cfg.extraServiceImages||={};cfg.hiddenServices||=[];cfg.customServices||=[];cfg.serviceTexts||={};cfgSha=res.sha;await loadNativeMascots();render();renderServiceCards();renderHomeBoxes();await loadServiceImages();
 }
 
 async function loadNativeMascots(){
@@ -151,7 +154,7 @@ async function save(){
  const actual=JSON.parse(fromBase64(verify.content.replace(/\s/g,"")));
  if(JSON.stringify(actual)!==expected)throw Error("GitHub doğrulaması başarısız. Dosyada değişiklik görülmedi.");
  cfgSha=verify.sha;
- render();renderService();renderServiceCards();
+ render();renderService();renderServiceCards();renderHomeBoxes();
  $("publishCheck").classList.remove("hidden");
  $("publishMessage").textContent="GitHub kaydı doğrulandı. Vercel otomatik yayımlaması bağlıysa bu değişiklik siteye aktarılır. Sitede hâlâ eski fotoğraf varsa Vercel deployment durumunu kontrol et.";
 }
@@ -167,6 +170,45 @@ async function upload(file){
 async function run(fn){const buttons=[...document.querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);say("GitHub bağlantısı kontrol ediliyor, işlem tamamlanmadı…");try{await fn()}catch(e){say("İŞLEM BAŞARISIZ: "+e.message+"\nFotoğraf değiştirilmedi/silinmedi. GitHub erişim anahtarı ve Contents: Read and write iznini kontrol et.");await refresh().catch(()=>{})}finally{buttons.forEach(b=>b.disabled=false)}}
 
 
+
+const homeDefaults={
+"interaktif-oyunlar":{title:"İnteraktif Oyunlar",description:"Rodeo, canlı langırt, sumo, gladyatör, ayak dartı ve penaltı.",items:["Sumo","Gladyatör Parkuru","Rodeo","Canlı Langırt","Ayak Dartı","Penaltı"]},
+"sisme-parkurlar":{title:"Şişme Parkurlar",description:"Büyük macera parkurları, engelli parkurlar ve şişme kaydıraklar.",items:["Büyük macera parkurları","Engelli şişme parkurlar","Şişme kaydıraklar","Temalı şişme oyun alanları"]},
+"maskot-animasyon":{title:"Maskot ve Animasyon",description:"Transformers, maskotlar, palyaçolar, yüz boyama ve Mini Club.",items:["Sevimli maskot karakterleri","Transformers robot gösterileri","Palyaço ve yüz boyama","Mini Club ve çocuk dansları","Karşılama ve fotoğraf etkinlikleri"]},
+"sahne-gosterileri":{title:"Sahne Gösterileri",description:"Zeybek, halk oyunları, davul şov, kaşık ve kılıç kalkan.",items:["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"]},
+"eglenceli-yarismalar":{title:"Eğlenceli Yarışmalar",description:"Halat çekme, çuval yarışı ve aile oyunları.",items:["Halat çekme","Çuval yarışı","Takım ve aile yarışmaları","Çocuk oyunları"]},
+"geleneksel-etkinlikler":{title:"Geleneksel Etkinlikler",description:"Hacivat-Karagöz, Nasrettin Hoca ve Ramazan etkinlikleri.",items:["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"]},
+"atolyeler-ikramlar":{title:"Atölyeler ve İkramlar",description:"Darbuka, ahşap oyunlar, popcorn ve pamuk şeker.",items:["Darbuka etkinlikleri","Ahşap oyunlar","Popcorn","Pamuk şeker","Çocuk atölyeleri"]}
+};
+function renderHomeBoxes(){
+ const container=$("homeBoxes");container.replaceChildren();
+ for(const [slug,defaults] of Object.entries(homeDefaults)){
+  const values={...defaults,...(cfg.serviceTexts?.[slug]||{})};
+  const item=document.createElement("div");item.className="item";item.style.gridColumn="span 1";
+  const heading=document.createElement("strong");heading.textContent=values.title;item.append(heading);
+  const titleLabel=document.createElement("label");titleLabel.textContent="Kutunun başlığı";
+  const title=document.createElement("input");title.value=values.title;title.maxLength=100;
+  const descLabel=document.createElement("label");descLabel.textContent="Kısa açıklama";
+  const desc=document.createElement("textarea");desc.value=values.description;desc.rows=3;desc.maxLength=500;
+  const listLabel=document.createElement("label");listLabel.textContent="Kapakta görünecek hizmetler – satır satır";
+  const lines=document.createElement("textarea");lines.value=(values.items||[]).join("\n");lines.rows=7;lines.maxLength=3000;
+  for(const el of [desc,lines])el.style.cssText="display:block;width:100%;border:1px solid #cfc2df;border-radius:10px;padding:10px;font:inherit;background:#fff;color:#2c1b43";
+  item.append(titleLabel,title,descLabel,desc,listLabel,lines);
+  actionButton(item,"Yazıları kaydet",()=>run(async()=>{
+    if(!title.value.trim())throw Error("Hizmet başlığı boş bırakılamaz.");
+    cfg.serviceTexts||={};cfg.serviceTexts[slug]={title:title.value.trim(),description:desc.value.trim(),items:lines.value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean)};
+    await save();say("Ana sayfa kutusunun başlık ve yazıları kaydedildi.");
+  }));
+  const hidden=cfg.hiddenServices.includes(slug);
+  actionButton(item,hidden?"Kutuyu geri getir":"Kutuyu kapaktan kaldır",()=>run(async()=>{
+    if(!hidden&&!confirm(values.title+" kutusunu ana sayfadan kaldırmak istiyor musun?"))return;
+    cfg.hiddenServices=cfg.hiddenServices.filter(v=>v!==slug);
+    if(!hidden)cfg.hiddenServices.push(slug);
+    await save();say(hidden?"Kutu ana sayfaya geri getirildi.":"Kutu ana sayfadan kaldırıldı.");
+  }),!hidden);
+  container.append(item);
+ }
+}
 function renderServiceCards(){
  const container=$("serviceCards");container.replaceChildren();
  for(const [slug,label] of Object.entries(serviceLabels)){
@@ -195,8 +237,8 @@ $("addCustomService").onclick=()=>run(async()=>{
  if(!name)throw Error("Hizmet adını gir.");if(name.length>90)throw Error("Hizmet adı çok uzun.");
  if(link && (!link.startsWith("/")||link.startsWith("//")))throw Error("Detay bağlantısı site içi / ile başlamalı.");
  let src="";if($("customPhoto").files[0])src=await upload($("customPhoto").files[0]);
- cfg.customServices.push({name,description:desc,src,link});await save();
- $("customName").value="";$("customDescription").value="";$("customLink").value="";$("customPhoto").value="";
+ cfg.customServices.push({name,description:desc,src,link,items:$("customItems").value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean)});await save();
+ $("customName").value="";$("customDescription").value="";$("customLink").value="";$("customItems").value="";$("customPhoto").value="";
  say("Yeni hizmet kartı ana sayfaya eklendi.");
 });
 const serviceLabels={"interaktif-oyunlar":"İnteraktif Oyunlar","sisme-parkurlar":"Şişme Parkurlar","maskot-animasyon":"Maskot ve Animasyon","sahne-gosterileri":"Sahne Gösterileri","eglenceli-yarismalar":"Eğlenceli Yarışmalar","geleneksel-etkinlikler":"Geleneksel Etkinlikler","atolyeler-ikramlar":"Atölyeler ve İkramlar"};
