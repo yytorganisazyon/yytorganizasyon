@@ -24,7 +24,7 @@
         })[slug]||[];
         let list=card.querySelector(".yyt-card-details");
         if(!list){list=document.createElement("ul");list.className="yyt-card-details";list.style.cssText="padding:0 0 0 20px;margin:12px 16px 16px;text-align:left;font-size:14px;line-height:1.6";card.querySelector(".yyt-card-cta")?.before(list);}
-        list.replaceChildren();details.filter(v=>typeof v==="string"&&v.trim()).forEach(v=>{const li=document.createElement("li");li.textContent=v;list.append(li)});
+        list.replaceChildren();if(slug!=="maskot-animasyon"){details.filter(v=>typeof v==="string"&&v.trim()).forEach(v=>{const li=document.createElement("li");li.textContent=v;list.append(li)});}else{list.remove();}
         if(edit.visible===false)card.style.display="none";
       });
       const target=document.querySelector("#hizmetler .grid");
