@@ -28,13 +28,18 @@
     toolbar.append(zoom,original,close);
     const viewport=document.createElement("div");viewport.className="yyt-image-viewport";
     const big=document.createElement("img");big.className="yyt-large-img";big.alt="Büyük fotoğraf";viewport.append(big);
+    const watermark=document.createElement("div");
+    watermark.textContent="YYT  ANİMASYON";
+    watermark.setAttribute("aria-hidden","true");
+    watermark.style.cssText="display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-22deg);color:rgba(255,255,255,.30);font:bold clamp(20px,6vw,75px)/1.1 system-ui,sans-serif;letter-spacing:.12em;text-shadow:0 1px 4px #2226;text-align:center;z-index:1;pointer-events:none;width:90%";
     const caption=document.createElement("div");caption.className="yyt-caption";
-    dialog.append(toolbar,viewport,caption);document.body.append(dialog);
+    dialog.append(toolbar,viewport,watermark,caption);document.body.append(dialog);
     let lastFocus=null,scale=1;
     function setZoom(v){scale=v;big.classList.toggle("yyt-zoomed",v>1);big.style.transform=v>1?"scale("+v+")":"";zoom.textContent=v>1?"Sığdır":"Yakınlaştır";}
     function hide(){dialog.classList.remove("yyt-visible");document.body.classList.remove("yyt-viewer-open");big.removeAttribute("src");setZoom(1);lastFocus?.focus?.();}
     function open(img){
       const src=img.currentSrc||img.getAttribute("src");if(!src)return;
+      watermark.style.display=(location.pathname.includes("maskot-animasyon")||img.closest(".yyt-mascot-gallery"))?"block":"none";
       lastFocus=img;big.src=src;big.alt=img.alt||"Büyük fotoğraf";caption.textContent=img.alt||img.closest("figure")?.querySelector("figcaption")?.textContent||"Fotoğraf";
       if(src.startsWith("data:")){original.style.display="none";original.removeAttribute("href");}
       else{original.style.display="";original.href=src;}
