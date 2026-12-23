@@ -16,7 +16,7 @@
         const details=Array.isArray(edit.items)?edit.items:({ 
           "interaktif-oyunlar":["Sumo","Gladyatör Parkuru","Rodeo","Canlı Langırt","Ayak Dartı","Penaltı"],
           "sisme-parkurlar":["Büyük macera parkurları","Engelli şişme parkurlar","Şişme kaydıraklar","Temalı şişme oyun alanları"],
-          "maskot-animasyon":["Sevimli maskot karakterleri","Transformers robot gösterileri","Palyaço ve yüz boyama","Mini Club ve çocuk dansları","Karşılama ve fotoğraf etkinlikleri"],
+          "maskot-animasyon":(data.mascots||[]).filter(m=>!(data.hiddenMascots||[]).includes(String(m.name||"").toLocaleLowerCase("tr"))).map(m=>m.name),
           "sahne-gosterileri":["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"],
           "eglenceli-yarismalar":["Halat çekme","Çuval yarışı","Takım ve aile yarışmaları","Çocuk oyunları"],
           "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
