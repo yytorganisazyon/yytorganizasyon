@@ -1,4 +1,13 @@
 {
   "images": {},
-  "mascots": []
+  "mascots": [],
+  "hiddenMascots": [
+    "sevimli tavşan"
+  ],
+  "hiddenServiceImages": [],
+  "serviceImageOverrides": {},
+  "extraServiceImages": {},
+  "hiddenServices": [],
+  "customServices": [],
+  "_lastUpdated": "2026-12-23T16:21:37.322Z"
 }
