@@ -53,12 +53,15 @@
     document.addEventListener("click",e=>{
       const img=e.target.closest?.("img");
       if(!img||(!img.closest("main")&&!img.closest("#dashboard")))return;
-      // On the homepage the Mascot cover opens the service page, not the image viewer.
-      const mascotCard=img.closest('#hizmetler .grid > article[data-service-link="/hizmetler/maskot-animasyon.html"]');
-      if(mascotCard){
-        e.preventDefault();e.stopImmediatePropagation();
-        window.location.assign("/hizmetler/maskot-animasyon.html");
-        return;
+      // Every homepage service cover opens its service page; only inner gallery photos open large.
+      const serviceCard=img.closest('#hizmetler .grid > article[data-service-link]');
+      if(serviceCard){
+        const href=serviceCard.getAttribute("data-service-link");
+        if(href&&href.startsWith("/")&&!href.startsWith("//")){
+          e.preventDefault();e.stopImmediatePropagation();
+          window.location.assign(href);
+          return;
+        }
       }
       if(img.closest("#yyt-photo-viewer")||img.classList.contains("yyt-ignore-zoom"))return;
       e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();open(img);
