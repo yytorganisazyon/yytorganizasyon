@@ -49,7 +49,7 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 </section><section class="panel" id="allServicesPanel"><h2>Bütün Hizmetler – Fotoğraf Yönetimi</h2><p>Mevcut fotoğrafları gör, tek tek kaldır veya değiştir. Yeni hizmet görselleri ekle. Değişiklikler GitHub'a kaydedilir; siteden kaldırılan orijinal fotoğraflar geri getirilebilir.</p>
 <label for="serviceSelect">Hizmet kategorisi</label>
 <select id="serviceSelect">
-<option value="interaktif-oyunlar">İnteraktif Oyunlar</option><option value="sisme-parkurlar">Şişme Parkurlar</option><option value="maskot-animasyon">Maskot ve Animasyon</option><option value="sahne-gosterileri">Sahne Gösterileri</option><option value="eglenceli-yarismalar">Eğlenceli Yarışmalar</option><option value="geleneksel-etkinlikler">Geleneksel Etkinlikler</option><option value="atolyeler-ikramlar">Atölyeler ve İkramlar</option>
+<option value="interaktif-oyunlar">İnteraktif Oyunlar</option><option value="sisme-parkurlar">Şişme Parkurlar</option><option value="maskot-animasyon">Maskotlarımız</option><option value="sahne-gosterileri">Sahne Gösterileri</option><option value="eglenceli-yarismalar">Eğlenceli Yarışmalar</option><option value="geleneksel-etkinlikler">Geleneksel Etkinlikler</option><option value="atolyeler-ikramlar">Atölyeler ve İkramlar</option>
 </select>
 <h2 style="margin-top:22px">Sitedeki mevcut görseller</h2>
 <div id="serviceExisting" class="gallery"></div>
@@ -174,7 +174,7 @@ async function run(fn){const buttons=[...document.querySelectorAll("button")];bu
 const homeDefaults={
 "interaktif-oyunlar":{title:"İnteraktif Oyunlar",description:"Rodeo, canlı langırt, sumo, gladyatör, ayak dartı ve penaltı.",items:["Sumo","Gladyatör Parkuru","Rodeo","Canlı Langırt","Ayak Dartı","Penaltı"]},
 "sisme-parkurlar":{title:"Şişme Parkurlar",description:"Büyük macera parkurları, engelli parkurlar ve şişme kaydıraklar.",items:["Büyük macera parkurları","Engelli şişme parkurlar","Şişme kaydıraklar","Temalı şişme oyun alanları"]},
-"maskot-animasyon":{title:"Maskot ve Animasyon",description:"Transformers, maskotlar, palyaçolar, yüz boyama ve Mini Club.",items:["Sevimli maskot karakterleri","Transformers robot gösterileri","Palyaço ve yüz boyama","Mini Club ve çocuk dansları","Karşılama ve fotoğraf etkinlikleri"]},
+"maskot-animasyon":{title:"Maskotlarımız",description:"Sevimli maskotlarımızı keşfedin. Fotoğraflarına dokunarak tek tek inceleyin.",items:["Sevimli Tavşan","Ayıcık Maskot","Sarı Mavi Maskot","Civciv","Sonicc","İnek","Ördek","Haşhaş Kafa","Aşçı","Miki Mine","Miki"]},
 "sahne-gosterileri":{title:"Sahne Gösterileri",description:"Zeybek, halk oyunları, davul şov, kaşık ve kılıç kalkan.",items:["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"]},
 "eglenceli-yarismalar":{title:"Eğlenceli Yarışmalar",description:"Halat çekme, çuval yarışı ve aile oyunları.",items:["Halat çekme","Çuval yarışı","Takım ve aile yarışmaları","Çocuk oyunları"]},
 "geleneksel-etkinlikler":{title:"Geleneksel Etkinlikler",description:"Hacivat-Karagöz, Nasrettin Hoca ve Ramazan etkinlikleri.",items:["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"]},
@@ -241,7 +241,7 @@ $("addCustomService").onclick=()=>run(async()=>{
  $("customName").value="";$("customDescription").value="";$("customLink").value="";$("customItems").value="";$("customPhoto").value="";
  say("Yeni hizmet kartı ana sayfaya eklendi.");
 });
-const serviceLabels={"interaktif-oyunlar":"İnteraktif Oyunlar","sisme-parkurlar":"Şişme Parkurlar","maskot-animasyon":"Maskot ve Animasyon","sahne-gosterileri":"Sahne Gösterileri","eglenceli-yarismalar":"Eğlenceli Yarışmalar","geleneksel-etkinlikler":"Geleneksel Etkinlikler","atolyeler-ikramlar":"Atölyeler ve İkramlar"};
+const serviceLabels={"interaktif-oyunlar":"İnteraktif Oyunlar","sisme-parkurlar":"Şişme Parkurlar","maskot-animasyon":"Maskotlarımız","sahne-gosterileri":"Sahne Gösterileri","eglenceli-yarismalar":"Eğlenceli Yarışmalar","geleneksel-etkinlikler":"Geleneksel Etkinlikler","atolyeler-ikramlar":"Atölyeler ve İkramlar"};
 const imageName=(img,i)=>img.getAttribute("alt")||"Fotoğraf "+(i+1);
 async function loadServiceImages(){
  const slug=$("serviceSelect").value;
