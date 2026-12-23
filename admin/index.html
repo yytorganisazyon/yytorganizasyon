@@ -32,7 +32,7 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 </optgroup></select></div><div><label for="photo">Yeni fotoğraf (JPG, PNG, WebP)</label><input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></div></div>
 <img id="slotpreview" class="preview hidden" alt="Seçili görselin önizlemesi"><button id="uploadSlot">Fotoğrafı kaydet ve yayımla</button>
 <button class="secondary" id="resetSlot">Bu alanı eski fotoğrafa döndür</button></section>
-<section class="panel"><h2>Maskotlar</h2><p>Yeni maskot ekle ya da mevcut maskotun fotoğrafını değiştir. Aynı ismi kullanırsan Maskotlar sayfasındaki o maskot güncellenir.</p>
+<section class="panel" id="mascotManagementPanel"><h2>Maskotlarımız – Fotoğraf Yönetimi</h2><p>Yeni maskot ekle ya da mevcut maskotun fotoğrafını değiştir. Aynı ismi kullanırsan Maskotlar sayfasındaki o maskot güncellenir.</p>
 <div class="grid"><div><label for="mascotName">Maskotun adı</label><input id="mascotName" placeholder="Örn. Sevimli Tavşan"></div><div><label for="mascotPhoto">Maskot fotoğrafı</label><input id="mascotPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
 <button id="uploadMascot">Maskotu kaydet ve yayımla</button><h2 style="margin-top:28px">Sitede var olan maskotlar</h2><p>Burada mevcut maskotların fotoğraflarını görebilir, değiştirebilir, siteden kaldırabilir ve geri getirebilirsin.</p><div id="nativeMascots" class="gallery"></div><h2 style="margin-top:28px">Sonradan eklenen maskotlar</h2><div id="mascots" class="gallery"></div></section>
 <section class="panel" id="homeContentPanel"><h2>Ana Sayfa – Kutucuklar ve Yazılar</h2>
@@ -51,12 +51,12 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 <select id="serviceSelect">
 <option value="interaktif-oyunlar">İnteraktif Oyunlar</option><option value="sisme-parkurlar">Şişme Parkurlar</option><option value="maskot-animasyon">Maskotlarımız</option><option value="sahne-gosterileri">Sahne Gösterileri</option><option value="eglenceli-yarismalar">Eğlenceli Yarışmalar</option><option value="geleneksel-etkinlikler">Geleneksel Etkinlikler</option><option value="atolyeler-ikramlar">Atölyeler ve İkramlar</option>
 </select>
-<h2 style="margin-top:22px">Sitedeki mevcut görseller</h2>
+<h2 id="selectedServiceTitle" style="margin-top:22px">Seçilen hizmetin mevcut fotoğrafları</h2>
 <div id="serviceExisting" class="gallery"></div>
-<h2 style="margin-top:24px">Yeni görsel ekle</h2>
-<div class="grid"><div><label for="newServiceName">Görsel adı</label><input id="newServiceName" placeholder="Örn. Yeni Şişme Parkur"></div><div><label for="newServiceFile">Fotoğraf</label><input id="newServiceFile" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
-<button id="addServiceImage">Hizmete yeni fotoğraf ekle</button>
-<h2 style="margin-top:24px">Panelden eklenen fotoğraflar</h2><div id="serviceNew" class="gallery"></div>
+<h2 id="newServiceTitle" style="margin-top:24px">Seçilen hizmete yeni fotoğraf ekle</h2>
+<div class="grid"><div><label for="newServiceName" id="newServiceNameLabel">Fotoğrafın adı</label><input id="newServiceName" placeholder="Örn. Şişme Kaydırak"></div><div><label for="newServiceFile">Fotoğraf</label><input id="newServiceFile" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+<button id="addServiceImage">Seçilen hizmete fotoğraf ekle</button>
+<h2 id="addedServiceTitle" style="margin-top:24px">Seçilen hizmete eklediğim fotoğraflar</h2><div id="serviceNew" class="gallery"></div>
 </section>
 <section class="panel"><h2>Yayımlama ve güvenlik</h2><p>Kaydettiğin değişiklikler GitHub'a gönderilir. Vercel'in otomatik yayını tamamlandıktan sonra canlı sitede görünür. GitHub'daki önceki sürümlere dönülebilir.</p><button class="secondary" id="logout">Bağlantıyı kapat</button></section>
 </div><div id="status" role="status" aria-live="polite">Panele erişmek için GitHub hesabını bağla.</div><div id="publishCheck" class="panel hidden"><strong>Yayın kontrolü</strong><p id="publishMessage">GitHub kaydı kontrol ediliyor.</p><button id="checkLive" class="secondary">Canlı siteye geçti mi? Kontrol et</button><p id="liveResult"></p><a href="/hizmetler/maskot-animasyon.html" target="_blank" rel="noopener">Maskotlar sayfasını kontrol et ↗</a> · <a href="/" target="_blank" rel="noopener">Ana sayfa ↗</a></div>
@@ -243,8 +243,20 @@ $("addCustomService").onclick=()=>run(async()=>{
 });
 const serviceLabels={"interaktif-oyunlar":"İnteraktif Oyunlar","sisme-parkurlar":"Şişme Parkurlar","maskot-animasyon":"Maskotlarımız","sahne-gosterileri":"Sahne Gösterileri","eglenceli-yarismalar":"Eğlenceli Yarışmalar","geleneksel-etkinlikler":"Geleneksel Etkinlikler","atolyeler-ikramlar":"Atölyeler ve İkramlar"};
 const imageName=(img,i)=>img.getAttribute("alt")||"Fotoğraf "+(i+1);
+function updateServiceCategory(){
+ const slug=$("serviceSelect").value,label=serviceLabels[slug]||"Hizmet";
+ $("selectedServiceTitle").textContent=label+" – Mevcut Fotoğraflar";
+ $("newServiceTitle").textContent=label+" – Yeni Fotoğraf Yükle";
+ $("addedServiceTitle").textContent=label+" – Yüklediğim Fotoğraflar";
+ $("newServiceNameLabel").textContent=label+" fotoğrafının adı";
+ $("addServiceImage").textContent=label+" Bölümüne Fotoğraf Ekle";
+ $("newServiceName").placeholder=slug==="sisme-parkurlar"?"Örn. Tek Kaydırak":slug==="interaktif-oyunlar"?"Örn. Sumo":slug==="maskot-animasyon"?"Örn. Sevimli Tavşan":"Örn. "+label+" fotoğrafı";
+ // Mascot management belongs only to Mascots, not to other categories.
+ $("mascotManagementPanel").classList.toggle("hidden",slug!=="maskot-animasyon");
+}
 async function loadServiceImages(){
  const slug=$("serviceSelect").value;
+ updateServiceCategory();
  $("serviceExisting").textContent="Fotoğraflar yükleniyor…";
  try{
  const r=await fetch("/hizmetler/"+slug+".html",{cache:"no-store"});
@@ -261,9 +273,9 @@ function imageCard(name,src){
 }
 function actionButton(card,label,fn,danger=false){const b=document.createElement("button");b.textContent=label;b.className=danger?"danger":"secondary";b.onclick=fn;card.append(b)}
 function renderService(){
- const slug=$("serviceSelect").value,root=$("serviceExisting");root.replaceChildren();
+ const slug=$("serviceSelect").value,root=$("serviceExisting");updateServiceCategory();root.replaceChildren();
  const native=existingServiceImages[slug]||[];
- if(!native.length){root.textContent="Bu hizmette henüz fotoğraf bulunmuyor. Aşağıdan ekleyebilirsin."}
+ if(!native.length){root.textContent=(serviceLabels[slug]||"Bu hizmet")+" bölümünde henüz fotoğraf bulunmuyor. Aşağıdan ekleyebilirsin."}
  native.forEach(item=>{
   const key=slug+":"+item.index;
   const hidden=cfg.hiddenServiceImages.includes(key);
@@ -301,7 +313,7 @@ function renderService(){
   actionButton(card,"Sil",()=>run(async()=>{if(!confirm(item.name+" fotoğrafını siteden kaldırmak istiyor musun?"))return;cfg.extraServiceImages[slug].splice(i,1);await save();renderService();say("Fotoğraf kaldırıldı.")}),true);
   addedRoot.append(card)
  });
- if(!(cfg.extraServiceImages[slug]||[]).length)addedRoot.textContent="Bu bölümde yeni eklenmiş fotoğraf bulunmuyor.";
+ if(!(cfg.extraServiceImages[slug]||[]).length)addedRoot.textContent=(serviceLabels[slug]||"Bu hizmet")+" için henüz yeni fotoğraf eklenmemiş.";
 }
 
 $("checkLive").onclick=()=>run(async()=>{
