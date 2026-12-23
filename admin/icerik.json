@@ -28,6 +28,10 @@
     {
       "name": "Ördek",
       "src": "/assets/yyt/1798046054830-0o78iv6.png"
+    },
+    {
+      "name": "Haşhaş Kafa",
+      "src": "/assets/yyt/1798046098580-ike440h.png"
     }
   ],
   "hiddenMascots": [
@@ -38,6 +42,6 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T17:14:21.982Z",
+  "_lastUpdated": "2026-12-23T17:15:06.184Z",
   "serviceTexts": {}
 }
