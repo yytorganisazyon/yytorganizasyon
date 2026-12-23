@@ -43,7 +43,7 @@
     dialog.append(toolbar,viewport,watermark,prev,next,caption);document.body.append(dialog);
     let lastFocus=null,scale=1,slides=[],active=0,touchX=null,touchY=null;
     const serviceSlugs=["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar"];
-    const currentSlug=()=>location.pathname.split("/").pop().replace(/\\.html$/,"");
+    const currentSlug=()=>location.pathname.split("/").pop().replace(/\.html$/,"");
     const isServicePage=()=>serviceSlugs.includes(currentSlug());
     const isMascotPage=()=>currentSlug()==="maskot-animasyon";
     const visiblePhoto=img=>img&&img.getClientRects().length>0&&img.closest("figure")?.style.display!=="none"&&!img.closest("[data-yyt-hidden-mascot]")&&!img.closest("[hidden]");
