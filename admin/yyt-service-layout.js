@@ -36,10 +36,8 @@ function boot(){
  const oldPhoto=main.querySelector(".hero-grid figure.photo");
  const section=document.createElement("section");section.className="panel yyt-service-generated";
  if(oldPhoto){
-   const fig=document.createElement("figure");fig.className="yyt-service-photo-card";
-   const img=oldPhoto.querySelector("img");
-   if(img)fig.append(img.cloneNode(true));
-   const caption=document.createElement("figcaption");caption.textContent=main.querySelector("h1")?.textContent||"Hizmet";fig.append(caption);
+   const fig=oldPhoto;fig.className="yyt-service-photo-card";
+   if(!fig.querySelector("figcaption")){const caption=document.createElement("figcaption");caption.textContent=main.querySelector("h1")?.textContent||"Hizmet";fig.append(caption);}
    section.append(fig);
  }
  if(names.length){
