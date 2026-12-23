@@ -39,11 +39,14 @@
     const caption=document.createElement("div");caption.className="yyt-caption";
     const prev=document.createElement("button"),next=document.createElement("button");
     prev.type=next.type="button";prev.className="yyt-photo-nav yyt-photo-prev";next.className="yyt-photo-nav yyt-photo-next";
-    prev.textContent="❮";next.textContent="❯";prev.setAttribute("aria-label","Önceki maskot");next.setAttribute("aria-label","Sonraki maskot");
+    prev.textContent="❮";next.textContent="❯";prev.setAttribute("aria-label","Önceki fotoğraf");next.setAttribute("aria-label","Sonraki fotoğraf");
     dialog.append(toolbar,viewport,watermark,prev,next,caption);document.body.append(dialog);
     let lastFocus=null,scale=1,slides=[],active=0,touchX=null,touchY=null;
-    const isMascotPage=()=>location.pathname.includes("maskot-animasyon");
-    const visiblePhoto=img=>img&&img.getClientRects().length>0&&img.closest("figure")?.style.display!=="none"&&!img.closest("[data-yyt-hidden-mascot]");
+    const serviceSlugs=["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar"];
+    const currentSlug=()=>location.pathname.split("/").pop().replace(/\\.html$/,"");
+    const isServicePage=()=>serviceSlugs.includes(currentSlug());
+    const isMascotPage=()=>currentSlug()==="maskot-animasyon";
+    const visiblePhoto=img=>img&&img.getClientRects().length>0&&img.closest("figure")?.style.display!=="none"&&!img.closest("[data-yyt-hidden-mascot]")&&!img.closest("[hidden]");
     function showSlide(img){
       const src=img.currentSrc||img.getAttribute("src");if(!src)return;
       watermark.style.display=isMascotPage()?"block":"none";
@@ -58,8 +61,11 @@
     function hide(){dialog.classList.remove("yyt-visible");document.body.classList.remove("yyt-viewer-open");big.removeAttribute("src");slides=[];setZoom(1);lastFocus?.focus?.();}
     function open(img){
       lastFocus=img;
-      if(isMascotPage()){
-        slides=[...document.querySelectorAll("main .yyt-mascot-gallery figure img, main .hero-grid figure.photo img")].filter(visiblePhoto);
+      if(isServicePage()){
+        // In one service, swipe exclusively between images from that service.
+        // Hidden figures, inline cover images from other page sections and admin cards are excluded.
+        const images=[...document.querySelectorAll("main img")].filter(visiblePhoto);
+        slides=images.filter(el=>!el.closest(".yyt-ignore-gallery")&&!el.closest(".yyt-service-cover-link"));
       }else slides=[img];
       active=slides.indexOf(img);
       if(active<0){slides=[img];active=0;}
@@ -67,7 +73,7 @@
     }
     close.addEventListener("click",hide);
     prev.addEventListener("click",()=>step(-1));next.addEventListener("click",()=>step(1));
-    viewport.addEventListener("touchstart",e=>{if(!isMascotPage()||scale>1||e.touches.length!==1){touchX=null;return}touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});
+    viewport.addEventListener("touchstart",e=>{if(!isServicePage()||scale>1||e.touches.length!==1){touchX=null;return}touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});
     viewport.addEventListener("touchend",e=>{if(touchX===null||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)step(dx<0?1:-1)},{passive:true});
     zoom.addEventListener("click",()=>setZoom(scale>1?1:2));
     big.addEventListener("click",()=>setZoom(scale>1?1:2));
