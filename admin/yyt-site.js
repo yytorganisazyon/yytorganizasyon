@@ -5,7 +5,24 @@
   fetch("/admin/icerik.json?version="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No config");return r.json()}).then(data=>{
     const imgs=data.images||{};
     if(location.pathname==="/" || location.pathname.endsWith("/index.html")){
-      document.querySelectorAll("#hizmetler .grid>article").forEach((card,i)=>applyImg(card.querySelector("img.service-photo"),imgs["kart-"+(i+1)]));
+      document.querySelectorAll("#hizmetler .grid>article").forEach((card,i)=>{applyImg(card.querySelector("img.service-photo"),imgs["kart-"+(i+1)]);if((data.hiddenServices||[]).includes(keys[i]))card.style.display="none";});
+      const target=document.querySelector("#hizmetler .grid");
+      if(target){
+        (data.customServices||[]).forEach(item=>{
+          if(!item||typeof item.name!=="string")return;
+          const card=document.createElement("article");
+          card.className="yyt-service-clickable yyt-managed-service";
+          card.style.cursor="pointer";
+          const small=document.createElement("small");small.textContent="HİZMETLER";
+          if(item.src?.startsWith("/assets/yyt/")){
+            const im=document.createElement("img");im.src=item.src;im.alt=item.name;im.className="service-photo";im.loading="lazy";card.append(small,im);
+          }else card.append(small);
+          const title=document.createElement("h3");title.textContent=item.name;card.append(title);
+          const p=document.createElement("p");p.textContent=item.description||"";card.append(p);
+          if(item.link?.startsWith("/")){card.onclick=()=>{location.href=item.link};const a=document.createElement("a");a.href=item.link;a.textContent="Detayları gör";card.append(a);}
+          target.append(card);
+        });
+      }
     }
     const slug=location.pathname.split("/").pop().replace(/\.html$/,"");
     if(keys.includes(slug)){
