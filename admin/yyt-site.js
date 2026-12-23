@@ -5,7 +5,28 @@
   fetch("/admin/icerik.json?version="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No config");return r.json()}).then(data=>{
     const imgs=data.images||{};
     if(location.pathname==="/" || location.pathname.endsWith("/index.html")){
-      document.querySelectorAll("#hizmetler .grid>article").forEach((card,i)=>{applyImg(card.querySelector("img.service-photo"),imgs["kart-"+(i+1)]);if((data.hiddenServices||[]).includes(keys[i]))card.style.display="none";});
+      document.querySelectorAll("#hizmetler .grid>article").forEach((card,i)=>{
+        const slug=keys[i], edit=(data.serviceTexts||{})[slug]||{};
+        applyImg(card.querySelector("img.service-photo"),imgs["kart-"+(i+1)]);
+        if((data.hiddenServices||[]).includes(slug))card.style.display="none";
+        const heading=card.querySelector("h3"),description=card.querySelector("p");
+        if(heading&&typeof edit.title==="string")heading.textContent=edit.title;
+        if(description&&typeof edit.description==="string")description.textContent=edit.description;
+        if(heading&&typeof edit.title==="string"){const link=card.querySelector(".yyt-service-cover-link");if(link)link.setAttribute("aria-label",edit.title+" ayrıntılarını aç");}
+        const details=Array.isArray(edit.items)?edit.items:({ 
+          "interaktif-oyunlar":["Sumo","Gladyatör Parkuru","Rodeo","Canlı Langırt","Ayak Dartı","Penaltı"],
+          "sisme-parkurlar":["Büyük macera parkurları","Engelli şişme parkurlar","Şişme kaydıraklar","Temalı şişme oyun alanları"],
+          "maskot-animasyon":["Sevimli maskot karakterleri","Transformers robot gösterileri","Palyaço ve yüz boyama","Mini Club ve çocuk dansları","Karşılama ve fotoğraf etkinlikleri"],
+          "sahne-gosterileri":["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"],
+          "eglenceli-yarismalar":["Halat çekme","Çuval yarışı","Takım ve aile yarışmaları","Çocuk oyunları"],
+          "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
+          "atolyeler-ikramlar":["Darbuka etkinlikleri","Ahşap oyunlar","Popcorn","Pamuk şeker","Çocuk atölyeleri"]
+        })[slug]||[];
+        let list=card.querySelector(".yyt-card-details");
+        if(!list){list=document.createElement("ul");list.className="yyt-card-details";list.style.cssText="padding:0 0 0 20px;margin:12px 16px 16px;text-align:left;font-size:14px;line-height:1.6";card.querySelector(".yyt-card-cta")?.before(list);}
+        list.replaceChildren();details.filter(v=>typeof v==="string"&&v.trim()).forEach(v=>{const li=document.createElement("li");li.textContent=v;list.append(li)});
+        if(edit.visible===false)card.style.display="none";
+      });
       const target=document.querySelector("#hizmetler .grid");
       if(target){
         (data.customServices||[]).forEach(item=>{
@@ -18,7 +39,7 @@
             const im=document.createElement("img");im.src=item.src;im.alt=item.name;im.className="service-photo";im.loading="lazy";card.append(im);
           }
           const title=document.createElement("h3");title.textContent=item.name;card.append(title);
-          const p=document.createElement("p");p.textContent=item.description||"";card.append(p);
+          const p=document.createElement("p");p.textContent=item.description||"";card.append(p);if(Array.isArray(item.items)){const ul=document.createElement("ul");ul.className="yyt-card-details";ul.style.cssText="padding:0 0 0 20px;margin:10px 16px;text-align:left;font-size:14px;line-height:1.6";item.items.forEach(t=>{if(typeof t==="string"){const li=document.createElement("li");li.textContent=t;ul.append(li);}});card.append(ul);}
           if(item.link?.startsWith("/")){card.onclick=()=>{location.href=item.link};const a=document.createElement("a");a.href=item.link;a.textContent="Detayları gör";card.append(a);}
           target.append(card);
         });
@@ -27,6 +48,10 @@
     const slug=location.pathname.split("/").pop().replace(/\.html$/,"");
     if(keys.includes(slug)){
       const main=document.querySelector("main");
+      const edit=(data.serviceTexts||{})[slug]||{};
+      const h=main?.querySelector("h1"),lead=main?.querySelector(".lead");
+      if(h&&typeof edit.title==="string")h.textContent=edit.title;
+      if(lead&&typeof edit.description==="string")lead.textContent=edit.description;
       applyImg(main?.querySelector(".hero-grid .photo img"),imgs["kapak-"+slug]);
       if(slug==="interaktif-oyunlar"){
         const pics=main?.querySelectorAll(".gallery .tile img");
