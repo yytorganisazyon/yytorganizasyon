@@ -4,6 +4,10 @@
     {
       "name": "Sevimli Tavşan",
       "src": "/assets/yyt/1798042992862-6ofxvj2.png"
+    },
+    {
+      "name": "Ayıcık Maskot",
+      "src": "/assets/yyt/1798043032611-32qenis.png"
     }
   ],
   "hiddenMascots": [],
@@ -12,5 +16,5 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T16:23:23.191Z"
+  "_lastUpdated": "2026-12-23T16:24:04.595Z"
 }
