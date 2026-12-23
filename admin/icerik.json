@@ -24,6 +24,10 @@
     {
       "name": "İnek",
       "src": "/assets/yyt/1798046004700-441uol3.png"
+    },
+    {
+      "name": "Ördek",
+      "src": "/assets/yyt/1798046054830-0o78iv6.png"
     }
   ],
   "hiddenMascots": [
@@ -34,6 +38,6 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T17:13:31.425Z",
+  "_lastUpdated": "2026-12-23T17:14:21.982Z",
   "serviceTexts": {}
 }
