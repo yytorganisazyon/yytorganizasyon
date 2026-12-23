@@ -46,6 +46,10 @@
     {
       "name": "Miki",
       "src": "/assets/yyt/1798064883527-or0pzyl.jpg"
+    },
+    {
+      "name": "Tek Kaydırak",
+      "src": "/assets/yyt/1798066691876-equ1gsv.png"
     }
   ],
   "hiddenMascots": [
@@ -56,6 +60,6 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T22:37:27.129Z",
+  "_lastUpdated": "2026-12-23T22:58:15.934Z",
   "serviceTexts": {}
 }
