@@ -1,5 +1,7 @@
 {
-  "images": {},
+  "images": {
+    "kart-3": "/assets/yyt/1798043882902-ownzmzn.png"
+  },
   "mascots": [
     {
       "name": "Sevimli Tavşan",
@@ -20,5 +22,5 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T16:35:45.034Z"
+  "_lastUpdated": "2026-12-23T16:38:08.712Z"
 }
