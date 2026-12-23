@@ -9,7 +9,7 @@ h1{font-size:24px;margin:0}h2{font-size:21px;margin:0 0 12px}p,small{line-height
 input,select{display:block;width:100%;border:1px solid #cfc2df;border-radius:10px;background:#fff;padding:12px;color:#2c1b43;font:inherit}
 button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inherit;cursor:pointer;background:#7232bf;color:white;margin-top:15px}button.secondary{background:#e9e1f2;color:#48256c}button.danger{background:#a3224d}button:disabled{opacity:.5;cursor:wait}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hidden{display:none!important}
-#status{white-space:pre-wrap;padding:12px 15px;border-radius:10px;background:#f0eafa;min-height:44px;color:#503270}
+#status{white-space:pre-wrap;padding:12px 15px;border-radius:10px;background:#f0eafa;min-height:44px;color:#503270;position:sticky;bottom:0;z-index:15;box-shadow:0 0 18px #47205a38;border:1px solid #a78bc6}
 .preview{width:100%;max-width:320px;max-height:260px;object-fit:contain;display:block;margin:12px auto;border-radius:12px;background:#f6f3fb}
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}.item{border:1px solid #e2d5f0;border-radius:12px;padding:12px}.item img{width:100%;height:145px;object-fit:contain;background:#faf8fc}.item strong{display:block;margin-top:6px}.item button{margin-top:6px;width:100%;padding:9px}
 .notice{font-size:13px}.tag{font-size:12px;background:#efe4fa;color:#642a9b;border-radius:8px;padding:4px 8px}
@@ -56,7 +56,7 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 <h2 style="margin-top:24px">Panelden eklenen fotoğraflar</h2><div id="serviceNew" class="gallery"></div>
 </section>
 <section class="panel"><h2>Yayımlama ve güvenlik</h2><p>Kaydettiğin değişiklikler GitHub'a gönderilir. Vercel'in otomatik yayını tamamlandıktan sonra canlı sitede görünür. GitHub'daki önceki sürümlere dönülebilir.</p><button class="secondary" id="logout">Bağlantıyı kapat</button></section>
-</div><div id="status" role="status" aria-live="polite">Panele erişmek için GitHub hesabını bağla.</div>
+</div><div id="status" role="status" aria-live="polite">Panele erişmek için GitHub hesabını bağla.</div><div id="publishCheck" class="panel hidden"><strong>Yayın kontrolü</strong><p id="publishMessage">GitHub kaydı kontrol ediliyor.</p><a href="/hizmetler/maskot-animasyon.html" target="_blank" rel="noopener">Maskotlar sayfasını kontrol et ↗</a> · <a href="/" target="_blank" rel="noopener">Ana sayfa ↗</a></div>
 </main>
 <script>
 (()=>{"use strict";
@@ -140,7 +140,21 @@ function renderMascots(){
  });
  if(!list.children.length)list.textContent="Henüz yeni maskot eklenmemiş.";
 }
-async function save(){const result=await api(CONFIG,"PUT",{message:"YYT yönetim panelinden içerik güncellendi",content:utf8b64(JSON.stringify(cfg,null,2)),sha:cfgSha,branch:"main"});cfgSha=result.content.sha;render();renderService();renderServiceCards()}
+async function save(){
+ cfg._lastUpdated = new Date().toISOString();
+ const expected=JSON.stringify(cfg);
+ const result=await api(CONFIG,"PUT",{message:"YYT panelden görsel ve hizmet düzenlemesi "+cfg._lastUpdated,content:utf8b64(JSON.stringify(cfg,null,2)),sha:cfgSha,branch:"main"});
+ if(!result?.content?.sha)throw Error("GitHub güncelleme yanıtı alınamadı.");
+ cfgSha=result.content.sha;
+ // Do not tell the owner a change was saved before comparing the remote file.
+ const verify=await api(CONFIG+"?ref=main&check="+Date.now());
+ const actual=JSON.parse(fromBase64(verify.content.replace(/\s/g,"")));
+ if(JSON.stringify(actual)!==expected)throw Error("GitHub doğrulaması başarısız. Dosyada değişiklik görülmedi.");
+ cfgSha=verify.sha;
+ render();renderService();renderServiceCards();
+ $("publishCheck").classList.remove("hidden");
+ $("publishMessage").textContent="GitHub kaydı doğrulandı. Vercel otomatik yayımlaması bağlıysa bu değişiklik siteye aktarılır. Sitede hâlâ eski fotoğraf varsa Vercel deployment durumunu kontrol et.";
+}
 function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=reject;reader.readAsDataURL(file)})}
 async function upload(file){
  if(!file)throw Error("Önce fotoğraf seç.");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("Sadece JPG, PNG ve WebP yükleyebilirsin.");
@@ -150,7 +164,7 @@ async function upload(file){
  await api(name,"PUT",{message:"YYT yönetici panelinden görsel yüklendi",content:await fileToBase64(file),branch:"main"});
  return "/"+name;
 }
-async function run(fn){const buttons=[...document.querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);say("İşlem yapılıyor…");try{await fn()}catch(e){say("İşlem yapılamadı: "+e.message+"\nTekrar denemeden önce sayfayı yenileyerek güncel bilgileri alabilirsin.");await refresh().catch(()=>{})}finally{buttons.forEach(b=>b.disabled=false)}}
+async function run(fn){const buttons=[...document.querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);say("GitHub bağlantısı kontrol ediliyor, işlem tamamlanmadı…");try{await fn()}catch(e){say("İŞLEM BAŞARISIZ: "+e.message+"\nFotoğraf değiştirilmedi/silinmedi. GitHub erişim anahtarı ve Contents: Read and write iznini kontrol et.");await refresh().catch(()=>{})}finally{buttons.forEach(b=>b.disabled=false)}}
 
 
 function renderServiceCards(){
