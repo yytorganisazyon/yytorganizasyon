@@ -19,10 +19,13 @@
       if(slug==="maskot-animasyon"){
         const gallery=main?.querySelector(".yyt-mascot-gallery");
         if(gallery){
+          const hidden=new Set((data.hiddenMascots||[]).map(n=>String(n).trim().toLocaleLowerCase("tr")));
+          [...gallery.querySelectorAll("figure")].forEach(fig=>{const name=fig.querySelector("figcaption")?.textContent?.trim().toLocaleLowerCase("tr");if(hidden.has(name))fig.remove();});
           (data.mascots||[]).forEach(item=>{
             if(!item||typeof item.name!=="string"||typeof item.src!=="string"||!item.src.startsWith("/assets/yyt/"))return;
             const entries=[...gallery.querySelectorAll("figure")];
             const existing=entries.find(fig=>fig.querySelector("figcaption")?.textContent?.trim().toLocaleLowerCase("tr")===item.name.trim().toLocaleLowerCase("tr"));
+            if(hidden.has(item.name.trim().toLocaleLowerCase("tr")))return;
             if(existing){const im=existing.querySelector("img");applyImg(im,item.src);}
             else{
               const fig=document.createElement("figure"),img=document.createElement("img"),cap=document.createElement("figcaption");
