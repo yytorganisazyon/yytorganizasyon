@@ -89,6 +89,8 @@
         const figure=img.closest("figure");
         const caption=figure?.querySelector("figcaption");
         if(caption)caption.textContent=name;
+        const tileTitle=img.closest(".tile")?.querySelector("h2, h3");
+        if(tileTitle)tileTitle.textContent=name;
         img.alt=name;
       }
     });
