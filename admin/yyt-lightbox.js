@@ -1,0 +1,56 @@
+/* YYT full-resolution image viewer: works on homepage, service pages and admin. */
+(function(){
+  "use strict";
+  if(window.__yytPhotoViewerLoaded)return;
+  window.__yytPhotoViewerLoaded=true;
+  function init(){
+    const style=document.createElement("style");
+    style.textContent=`
+      #yyt-photo-viewer{position:fixed;inset:0;z-index:2147483646;display:none;background:rgba(7,9,23,.96);color:white;align-items:center;justify-content:center;flex-direction:column;padding:54px 12px 64px}
+      #yyt-photo-viewer.yyt-visible{display:flex}
+      #yyt-photo-viewer .yyt-image-viewport{width:100%;height:100%;overflow:auto;display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y}
+      #yyt-photo-viewer .yyt-large-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:transform .15s ease;transform-origin:center center}
+      #yyt-photo-viewer .yyt-large-img.yyt-zoomed{max-width:none;max-height:none;cursor:zoom-out}
+      #yyt-photo-viewer .yyt-photo-toolbar{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
+      #yyt-photo-viewer button,#yyt-photo-viewer a{background:#ffffff20;color:#fff;border:1px solid #ffffff50;border-radius:10px;padding:10px 15px;font:600 15px system-ui;text-decoration:none;cursor:pointer}
+      #yyt-photo-viewer .yyt-caption{position:absolute;bottom:14px;left:16px;right:16px;text-align:center;font:14px system-ui;color:#f3eafa;max-height:40px;overflow:hidden}
+      main img:not(.yyt-ignore-zoom), #hizmetler img.service-photo, #dashboard img{cursor:zoom-in}
+      #hizmetler .grid>article img.service-photo{position:relative!important;z-index:20!important;pointer-events:auto!important}
+      body.yyt-viewer-open{overflow:hidden!important}
+      @media(max-width:550px){#yyt-photo-viewer{padding-top:64px}#yyt-photo-viewer button,#yyt-photo-viewer a{padding:9px 11px;font-size:14px}}
+    `;
+    document.head.append(style);
+    const dialog=document.createElement("div");dialog.id="yyt-photo-viewer";dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");dialog.setAttribute("aria-label","Fotoğraf büyük görünüm");
+    const toolbar=document.createElement("div");toolbar.className="yyt-photo-toolbar";
+    const zoom=document.createElement("button");zoom.type="button";zoom.textContent="Yakınlaştır";
+    const original=document.createElement("a");original.textContent="Orijinal fotoğraf";original.target="_blank";original.rel="noopener";
+    const close=document.createElement("button");close.type="button";close.textContent="Kapat ✕";close.setAttribute("aria-label","Kapat");
+    toolbar.append(zoom,original,close);
+    const viewport=document.createElement("div");viewport.className="yyt-image-viewport";
+    const big=document.createElement("img");big.className="yyt-large-img";big.alt="Büyük fotoğraf";viewport.append(big);
+    const caption=document.createElement("div");caption.className="yyt-caption";
+    dialog.append(toolbar,viewport,caption);document.body.append(dialog);
+    let lastFocus=null,scale=1;
+    function setZoom(v){scale=v;big.classList.toggle("yyt-zoomed",v>1);big.style.transform=v>1?"scale("+v+")":"";zoom.textContent=v>1?"Sığdır":"Yakınlaştır";}
+    function hide(){dialog.classList.remove("yyt-visible");document.body.classList.remove("yyt-viewer-open");big.removeAttribute("src");setZoom(1);lastFocus?.focus?.();}
+    function open(img){
+      const src=img.currentSrc||img.getAttribute("src");if(!src)return;
+      lastFocus=img;big.src=src;big.alt=img.alt||"Büyük fotoğraf";caption.textContent=img.alt||img.closest("figure")?.querySelector("figcaption")?.textContent||"Fotoğraf";
+      if(src.startsWith("data:")){original.style.display="none";original.removeAttribute("href");}
+      else{original.style.display="";original.href=src;}
+      setZoom(1);dialog.classList.add("yyt-visible");document.body.classList.add("yyt-viewer-open");close.focus();
+    }
+    close.addEventListener("click",hide);
+    zoom.addEventListener("click",()=>setZoom(scale>1?1:2));
+    big.addEventListener("click",()=>setZoom(scale>1?1:2));
+    dialog.addEventListener("click",e=>{if(e.target===dialog||e.target===viewport)hide()});
+    document.addEventListener("keydown",e=>{if(!dialog.classList.contains("yyt-visible"))return;if(e.key==="Escape"){e.preventDefault();hide()}});
+    document.addEventListener("click",e=>{
+      const img=e.target.closest?.("img");
+      if(!img||(!img.closest("main")&&!img.closest("#dashboard")))return;
+      if(img.closest("#yyt-photo-viewer")||img.classList.contains("yyt-ignore-zoom"))return;
+      e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();open(img);
+    },true);
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
