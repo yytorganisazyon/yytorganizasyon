@@ -35,5 +35,34 @@
         }
       }
     }
+
+    // Existing images in every service page can be replaced or hidden individually.
+    const nativeImages=[...document.querySelectorAll("main img")].filter(el=>!el.closest("[data-yyt-extra-gallery]"));
+    nativeImages.forEach((img,i)=>{
+      const code=slug+":"+i;
+      if((data.hiddenServiceImages||[]).includes(code)){img.closest("figure")?.remove()||img.remove();return;}
+      applyImg(img,(data.serviceImageOverrides||{})[code]);
+    });
+    if(keys.includes(slug)){
+      const added=(data.extraServiceImages||{})[slug]||[];
+      if(added.length){
+        const host=document.querySelector("main");
+        if(host){
+          const section=document.createElement("section");
+          section.className="panel";
+          section.dataset.yytExtraGallery="1";
+          section.style.marginTop="28px";
+          const title=document.createElement("h2");title.textContent="Diğer Fotoğraflar";section.append(title);
+          const gallery=document.createElement("div");gallery.className="yyt-admin-gallery";
+          gallery.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px";
+          added.forEach((item,i)=>{if(!item||!item.src?.startsWith("/assets/yyt/"))return;
+            const card=document.createElement("figure");card.style.cssText="margin:0;border-radius:14px;overflow:hidden;background:#f8f5fd;border:1px solid #e8dcef";
+            const image=document.createElement("img");image.src=item.src;image.alt=item.name||"Hizmet fotoğrafı";image.loading="lazy";image.style.cssText="width:100%;height:175px;object-fit:contain";
+            const caption=document.createElement("figcaption");caption.textContent=item.name||"Hizmet fotoğrafı";caption.style.cssText="padding:9px;font-weight:600";
+            card.append(image,caption);gallery.append(card);
+          });section.append(gallery);host.append(section);
+        }
+      }
+    }
   }).catch(e=>console.warn("YYT görsel ayarları yüklenemedi",e));
 })();
