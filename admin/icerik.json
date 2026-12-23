@@ -36,6 +36,10 @@
     {
       "name": "Aşçı",
       "src": "/assets/yyt/1798046124680-r4pnib7.png"
+    },
+    {
+      "name": "Miki Mine",
+      "src": "/assets/yyt/1798050338852-iuo9h6v.webp"
     }
   ],
   "hiddenMascots": [
@@ -46,6 +50,6 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T17:15:32.124Z",
+  "_lastUpdated": "2026-12-23T18:25:42.952Z",
   "serviceTexts": {}
 }
