@@ -316,4 +316,4 @@ $("uploadMascot").onclick=()=>run(async()=>{const name=$("mascotName").value.tri
  const src=await upload($("mascotPhoto").files[0]);const item=cfg.mascots.find(x=>x.name.toLocaleLowerCase("tr")===name.toLocaleLowerCase("tr"));if(item)item.src=src;else cfg.mascots.push({name,src});
  await save();$("mascotName").value="";$("mascotPhoto").value="";say(name+" kaydedildi. Vercel yayını tamamlanınca görünecek.")});
 })();
-</script></body></html>
+</script><script defer src="/admin/yyt-lightbox.js"></script></body></html>
