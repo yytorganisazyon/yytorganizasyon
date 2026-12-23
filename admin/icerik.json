@@ -8,6 +8,10 @@
     {
       "name": "Ayıcık Maskot",
       "src": "/assets/yyt/1798043032611-32qenis.png"
+    },
+    {
+      "name": "Sarı Mavi Maskot",
+      "src": "/assets/yyt/1798043739541-e9dkl1k.png"
     }
   ],
   "hiddenMascots": [],
@@ -16,5 +20,5 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T16:24:04.595Z"
+  "_lastUpdated": "2026-12-23T16:35:45.034Z"
 }
