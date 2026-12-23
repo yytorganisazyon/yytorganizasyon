@@ -13,7 +13,11 @@
       #yyt-photo-viewer .yyt-large-img.yyt-zoomed{max-width:none;max-height:none;cursor:zoom-out}
       #yyt-photo-viewer .yyt-photo-toolbar{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
       #yyt-photo-viewer button,#yyt-photo-viewer a{background:#ffffff20;color:#fff;border:1px solid #ffffff50;border-radius:10px;padding:10px 15px;font:600 15px system-ui;text-decoration:none;cursor:pointer}
-      #yyt-photo-viewer .yyt-photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;padding:14px 12px;font-size:26px;line-height:1;background:rgba(20,15,38,.62);border:1px solid #ffffff55;border-radius:12px;color:white;cursor:pointer}\n      #yyt-photo-viewer .yyt-photo-prev{left:8px}\n      #yyt-photo-viewer .yyt-photo-next{right:8px}\n      #yyt-photo-viewer .yyt-photo-nav[hidden]{display:none!important}\n      #yyt-photo-viewer .yyt-caption{position:absolute;bottom:14px;left:16px;right:16px;text-align:center;font:14px system-ui;color:#f3eafa;max-height:40px;overflow:hidden}
+      #yyt-photo-viewer .yyt-photo-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;padding:14px 12px;font-size:26px;line-height:1;background:rgba(20,15,38,.62);border:1px solid #ffffff55;border-radius:12px;color:white;cursor:pointer}
+      #yyt-photo-viewer .yyt-photo-prev{left:8px}
+      #yyt-photo-viewer .yyt-photo-next{right:8px}
+      #yyt-photo-viewer .yyt-photo-nav[hidden]{display:none!important}
+      #yyt-photo-viewer .yyt-caption{position:absolute;bottom:14px;left:16px;right:16px;text-align:center;font:14px system-ui;color:#f3eafa;max-height:40px;overflow:hidden}
       main img:not(.yyt-ignore-zoom), #hizmetler img.service-photo, #dashboard img{cursor:zoom-in}
       #hizmetler .grid>article img.service-photo{position:relative!important;z-index:20!important;pointer-events:auto!important}
       body.yyt-viewer-open{overflow:hidden!important}
@@ -33,8 +37,23 @@
     watermark.setAttribute("aria-hidden","true");
     watermark.style.cssText="display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-22deg);color:rgba(255,255,255,.30);font:bold clamp(20px,6vw,75px)/1.1 system-ui,sans-serif;letter-spacing:.12em;text-shadow:0 1px 4px #2226;text-align:center;white-space:pre-line;z-index:1;pointer-events:none;width:90%";
     const caption=document.createElement("div");caption.className="yyt-caption";
-    const prev=document.createElement("button"),next=document.createElement("button");\n    prev.type=next.type="button";prev.className="yyt-photo-nav yyt-photo-prev";next.className="yyt-photo-nav yyt-photo-next";\n    prev.textContent="❮";next.textContent="❯";prev.setAttribute("aria-label","Önceki maskot");next.setAttribute("aria-label","Sonraki maskot");\n    dialog.append(toolbar,viewport,watermark,prev,next,caption);document.body.append(dialog);
-    let lastFocus=null,scale=1,slides=[],active=0,touchX=null,touchY=null;\n    const isMascotPage=()=>location.pathname.includes("maskot-animasyon");\n    const visiblePhoto=img=>img&&img.getClientRects().length>0&&!img.closest("[data-yyt-hidden-mascot]")&&!img.closest("figure[style*=\\"display: none\\"]");\n    function showSlide(img){\n      const src=img.currentSrc||img.getAttribute("src");if(!src)return;\n      watermark.style.display=isMascotPage()?"block":"none";\n      big.src=src;big.alt=img.alt||"Maskot fotoğrafı";\n      caption.textContent=img.closest("figure")?.querySelector("figcaption")?.textContent||img.alt||"Maskot";\n      if(src.startsWith("data:")){original.style.display="none";original.removeAttribute("href")}\n      else{original.style.display="";original.href=src}\n      setZoom(1);prev.hidden=next.hidden=slides.length<2;\n    }\n    function step(direction){if(!slides.length)return;active=(active+direction+slides.length)%slides.length;showSlide(slides[active]);}
+    const prev=document.createElement("button"),next=document.createElement("button");
+    prev.type=next.type="button";prev.className="yyt-photo-nav yyt-photo-prev";next.className="yyt-photo-nav yyt-photo-next";
+    prev.textContent="❮";next.textContent="❯";prev.setAttribute("aria-label","Önceki maskot");next.setAttribute("aria-label","Sonraki maskot");
+    dialog.append(toolbar,viewport,watermark,prev,next,caption);document.body.append(dialog);
+    let lastFocus=null,scale=1,slides=[],active=0,touchX=null,touchY=null;
+    const isMascotPage=()=>location.pathname.includes("maskot-animasyon");
+    const visiblePhoto=img=>img&&img.getClientRects().length>0&&img.closest("figure")?.style.display!=="none"&&!img.closest("[data-yyt-hidden-mascot]");
+    function showSlide(img){
+      const src=img.currentSrc||img.getAttribute("src");if(!src)return;
+      watermark.style.display=isMascotPage()?"block":"none";
+      big.src=src;big.alt=img.alt||"Maskot fotoğrafı";
+      caption.textContent=img.closest("figure")?.querySelector("figcaption")?.textContent||img.alt||"Maskot";
+      if(src.startsWith("data:")){original.style.display="none";original.removeAttribute("href")}
+      else{original.style.display="";original.href=src}
+      setZoom(1);prev.hidden=next.hidden=slides.length<2;
+    }
+    function step(direction){if(!slides.length)return;active=(active+direction+slides.length)%slides.length;showSlide(slides[active]);}
     function setZoom(v){scale=v;big.classList.toggle("yyt-zoomed",v>1);big.style.transform=v>1?"scale("+v+")":"";zoom.textContent=v>1?"Sığdır":"Yakınlaştır";}
     function hide(){dialog.classList.remove("yyt-visible");document.body.classList.remove("yyt-viewer-open");big.removeAttribute("src");slides=[];setZoom(1);lastFocus?.focus?.();}
     function open(img){
@@ -46,7 +65,10 @@
       if(active<0){slides=[img];active=0;}
       showSlide(slides[active]);dialog.classList.add("yyt-visible");document.body.classList.add("yyt-viewer-open");close.focus();
     }
-    close.addEventListener("click",hide);\n    prev.addEventListener("click",()=>step(-1));next.addEventListener("click",()=>step(1));\n    viewport.addEventListener("touchstart",e=>{if(!isMascotPage()||scale>1||e.touches.length!==1){touchX=null;return}touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});\n    viewport.addEventListener("touchend",e=>{if(touchX===null||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)step(dx<0?1:-1)},{passive:true});
+    close.addEventListener("click",hide);
+    prev.addEventListener("click",()=>step(-1));next.addEventListener("click",()=>step(1));
+    viewport.addEventListener("touchstart",e=>{if(!isMascotPage()||scale>1||e.touches.length!==1){touchX=null;return}touchX=e.touches[0].clientX;touchY=e.touches[0].clientY},{passive:true});
+    viewport.addEventListener("touchend",e=>{if(touchX===null||!e.changedTouches.length)return;const dx=e.changedTouches[0].clientX-touchX,dy=e.changedTouches[0].clientY-touchY;touchX=null;if(Math.abs(dx)>55&&Math.abs(dx)>Math.abs(dy)*1.25)step(dx<0?1:-1)},{passive:true});
     zoom.addEventListener("click",()=>setZoom(scale>1?1:2));
     big.addEventListener("click",()=>setZoom(scale>1?1:2));
     dialog.addEventListener("click",e=>{if(e.target===dialog||e.target===viewport)hide()});
