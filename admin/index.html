@@ -35,13 +35,25 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 <section class="panel"><h2>Maskotlar</h2><p>Yeni maskot ekle ya da mevcut maskotun fotoğrafını değiştir. Aynı ismi kullanırsan Maskotlar sayfasındaki o maskot güncellenir.</p>
 <div class="grid"><div><label for="mascotName">Maskotun adı</label><input id="mascotName" placeholder="Örn. Sevimli Tavşan"></div><div><label for="mascotPhoto">Maskot fotoğrafı</label><input id="mascotPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
 <button id="uploadMascot">Maskotu kaydet ve yayımla</button><h2 style="margin-top:28px">Panelden eklenen maskotlar</h2><div id="mascots" class="gallery"></div></section>
+<section class="panel" id="allServicesPanel"><h2>Bütün Hizmetler – Fotoğraf Yönetimi</h2><p>Mevcut fotoğrafları gör, tek tek kaldır veya değiştir. Yeni hizmet görselleri ekle. Değişiklikler GitHub'a kaydedilir; siteden kaldırılan orijinal fotoğraflar geri getirilebilir.</p>
+<label for="serviceSelect">Hizmet kategorisi</label>
+<select id="serviceSelect">
+<option value="interaktif-oyunlar">İnteraktif Oyunlar</option><option value="sisme-parkurlar">Şişme Parkurlar</option><option value="maskot-animasyon">Maskot ve Animasyon</option><option value="sahne-gosterileri">Sahne Gösterileri</option><option value="eglenceli-yarismalar">Eğlenceli Yarışmalar</option><option value="geleneksel-etkinlikler">Geleneksel Etkinlikler</option><option value="atolyeler-ikramlar">Atölyeler ve İkramlar</option>
+</select>
+<h2 style="margin-top:22px">Sitedeki mevcut görseller</h2>
+<div id="serviceExisting" class="gallery"></div>
+<h2 style="margin-top:24px">Yeni görsel ekle</h2>
+<div class="grid"><div><label for="newServiceName">Görsel adı</label><input id="newServiceName" placeholder="Örn. Yeni Şişme Parkur"></div><div><label for="newServiceFile">Fotoğraf</label><input id="newServiceFile" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+<button id="addServiceImage">Hizmete yeni fotoğraf ekle</button>
+<h2 style="margin-top:24px">Panelden eklenen fotoğraflar</h2><div id="serviceNew" class="gallery"></div>
+</section>
 <section class="panel"><h2>Yayımlama ve güvenlik</h2><p>Kaydettiğin değişiklikler GitHub'a gönderilir. Vercel'in otomatik yayını tamamlandıktan sonra canlı sitede görünür. GitHub'daki önceki sürümlere dönülebilir.</p><button class="secondary" id="logout">Bağlantıyı kapat</button></section>
 </div><div id="status" role="status" aria-live="polite">Panele erişmek için GitHub hesabını bağla.</div>
 </main>
 <script>
 (()=>{"use strict";
 const REPO="yytorganisazyon/yytorganizasyon", CONFIG="admin/icerik.json";
-let token="",cfg={images:{},mascots:[]},cfgSha="";
+let token="",cfg={images:{},mascots:[]},cfgSha="",existingServiceImages={};
 const $=id=>document.getElementById(id);const say=t=>$("status").textContent=t;
 async function api(path,method="GET",body){
  const r=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{method,headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,cache:"no-store"});
@@ -51,14 +63,14 @@ async function api(path,method="GET",body){
 const utf8b64=t=>{let bytes=new TextEncoder().encode(t),v="";for(let i=0;i<bytes.length;i+=8192)v+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(v)};
 const fromBase64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
 async function refresh(){
- const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfgSha=res.sha;render();
+ const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfg.hiddenMascots||=[];cfg.hiddenServiceImages||=[];cfg.serviceImageOverrides||={};cfg.extraServiceImages||={};cfgSha=res.sha;render();await loadServiceImages();
 }
 function render(){
  const src=cfg.images[$("slot").value];$("slotpreview").classList.toggle("hidden",!src);if(src)$("slotpreview").src=src;
  const list=$("mascots");list.replaceChildren();
  cfg.mascots.forEach((m,i)=>{const card=document.createElement("div");card.className="item";const img=document.createElement("img");img.src=m.src;img.alt=m.name;const strong=document.createElement("strong");strong.textContent=m.name;const del=document.createElement("button");del.className="danger";del.textContent="Listeden kaldır";del.onclick=()=>run(async()=>{if(!confirm(m.name+" maskotunu panel listesinden kaldırmak istiyor musun?"))return;cfg.mascots.splice(i,1);await save();say("Maskot listeden kaldırıldı.")});card.append(img,strong,del);list.append(card)});
 }
-async function save(){const result=await api(CONFIG,"PUT",{message:"YYT yönetim panelinden içerik güncellendi",content:utf8b64(JSON.stringify(cfg,null,2)),sha:cfgSha,branch:"main"});cfgSha=result.content.sha;render()}
+async function save(){const result=await api(CONFIG,"PUT",{message:"YYT yönetim panelinden içerik güncellendi",content:utf8b64(JSON.stringify(cfg,null,2)),sha:cfgSha,branch:"main"});cfgSha=result.content.sha;render();renderService()}
 function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=reject;reader.readAsDataURL(file)})}
 async function upload(file){
  if(!file)throw Error("Önce fotoğraf seç.");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("Sadece JPG, PNG ve WebP yükleyebilirsin.");
@@ -69,6 +81,62 @@ async function upload(file){
  return "/"+name;
 }
 async function run(fn){const buttons=[...document.querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);say("İşlem yapılıyor…");try{await fn()}catch(e){say("İşlem yapılamadı: "+e.message+"\nTekrar denemeden önce sayfayı yenileyerek güncel bilgileri alabilirsin.");await refresh().catch(()=>{})}finally{buttons.forEach(b=>b.disabled=false)}}
+
+const serviceLabels={"interaktif-oyunlar":"İnteraktif Oyunlar","sisme-parkurlar":"Şişme Parkurlar","maskot-animasyon":"Maskot ve Animasyon","sahne-gosterileri":"Sahne Gösterileri","eglenceli-yarismalar":"Eğlenceli Yarışmalar","geleneksel-etkinlikler":"Geleneksel Etkinlikler","atolyeler-ikramlar":"Atölyeler ve İkramlar"};
+const imageName=(img,i)=>img.getAttribute("alt")||"Fotoğraf "+(i+1);
+async function loadServiceImages(){
+ const slug=$("serviceSelect").value;
+ $("serviceExisting").textContent="Fotoğraflar yükleniyor…";
+ try{
+ const r=await fetch("/hizmetler/"+slug+".html",{cache:"no-store"});
+ if(!r.ok)throw Error("Sayfa okunamadı.");
+ const doc=new DOMParser().parseFromString(await r.text(),"text/html");
+ existingServiceImages[slug]=[...doc.querySelectorAll("main img")].map((img,i)=>({name:imageName(img,i),src:img.getAttribute("src")||"",index:i}));
+ renderService();
+ }catch(e){$("serviceExisting").textContent="Görseller görüntülenemedi: "+e.message}
+}
+function imageCard(name,src){
+ const card=document.createElement("div");card.className="item";
+ const img=document.createElement("img");img.src=src;img.alt=name;img.loading="lazy";
+ const strong=document.createElement("strong");strong.textContent=name;card.append(img,strong);return card;
+}
+function actionButton(card,label,fn,danger=false){const b=document.createElement("button");b.textContent=label;b.className=danger?"danger":"secondary";b.onclick=fn;card.append(b)}
+function renderService(){
+ const slug=$("serviceSelect").value,root=$("serviceExisting");root.replaceChildren();
+ const native=existingServiceImages[slug]||[];
+ if(!native.length){root.textContent="Bu hizmette henüz fotoğraf bulunmuyor. Aşağıdan ekleyebilirsin."}
+ native.forEach(item=>{
+  const key=slug+":"+item.index;
+  const hidden=cfg.hiddenServiceImages.includes(key);
+  const src=cfg.serviceImageOverrides[key]||item.src;
+  const card=imageCard(item.name,src);
+  if(hidden){const note=document.createElement("small");note.textContent="Sitede gizli";card.append(note)}
+  actionButton(card,"Fotoğrafı değiştir",()=>{const input=document.createElement("input");input.type="file";input.accept="image/jpeg,image/png,image/webp";input.onchange=()=>run(async()=>{const next=await upload(input.files[0]);cfg.serviceImageOverrides[key]=next;cfg.hiddenServiceImages=cfg.hiddenServiceImages.filter(v=>v!==key);await save();say("Fotoğraf değiştirildi.");renderService()});input.click()});
+  actionButton(card,hidden?"Geri getir":"Siteden kaldır",()=>run(async()=>{
+    if(!hidden && !confirm(item.name+" fotoğrafını siteden kaldırmak istiyor musun?"))return;
+    cfg.hiddenServiceImages=cfg.hiddenServiceImages.filter(v=>v!==key);
+    if(!hidden)cfg.hiddenServiceImages.push(key);
+    await save();renderService();say(hidden?"Fotoğraf geri getirildi.":"Fotoğraf siteden kaldırıldı.")
+  }),!hidden);
+  root.append(card);
+ });
+ const addedRoot=$("serviceNew");addedRoot.replaceChildren();
+ (cfg.extraServiceImages[slug]||[]).forEach((item,i)=>{
+  const card=imageCard(item.name,item.src);
+  actionButton(card,"Fotoğrafı değiştir",()=>{const input=document.createElement("input");input.type="file";input.accept="image/jpeg,image/png,image/webp";input.onchange=()=>run(async()=>{item.src=await upload(input.files[0]);await save();renderService();say("Fotoğraf değiştirildi.")});input.click()});
+  actionButton(card,"Sil",()=>run(async()=>{if(!confirm(item.name+" fotoğrafını siteden kaldırmak istiyor musun?"))return;cfg.extraServiceImages[slug].splice(i,1);await save();renderService();say("Fotoğraf kaldırıldı.")}),true);
+  addedRoot.append(card)
+ });
+ if(!(cfg.extraServiceImages[slug]||[]).length)addedRoot.textContent="Bu bölümde yeni eklenmiş fotoğraf bulunmuyor.";
+}
+$("serviceSelect").onchange=loadServiceImages;
+$("addServiceImage").onclick=()=>run(async()=>{
+ const slug=$("serviceSelect").value, name=$("newServiceName").value.trim()||"Yeni hizmet fotoğrafı";
+ const src=await upload($("newServiceFile").files[0]);
+ cfg.extraServiceImages[slug]||=[];cfg.extraServiceImages[slug].push({name,src});
+ await save();renderService();$("newServiceName").value="";$("newServiceFile").value="";
+ say("Yeni fotoğraf "+serviceLabels[slug]+" hizmetine eklendi.");
+});
 $("connect").onclick=()=>run(async()=>{token=$("token").value.trim();if(!token)throw Error("Erişim anahtarını gir.");await refresh();$("token").value="";$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");say("Bağlantı başarılı. Fotoğraflarını yönetebilirsin.")});
 $("logout").onclick=()=>{token="";cfg={images:{},mascots:[]};cfgSha="";$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");say("Bağlantı kapatıldı.")};
 $("slot").onchange=render;
