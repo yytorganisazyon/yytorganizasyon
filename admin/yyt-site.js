@@ -84,26 +84,36 @@
       const code=slug+":"+i;
       if((data.hiddenServiceImages||[]).includes(code)){img.closest("figure")?.remove()||img.remove();return;}
       applyImg(img,(data.serviceImageOverrides||{})[code]);
+      const name=(data.serviceImageNames||{})[code];
+      if(typeof name==="string"){
+        const figure=img.closest("figure");
+        const caption=figure?.querySelector("figcaption");
+        if(caption)caption.textContent=name;
+        img.alt=name;
+      }
     });
     if(keys.includes(slug)){
       const added=(data.extraServiceImages||{})[slug]||[];
-      if(added.length){
-        const host=document.querySelector("main");
-        if(host){
-          const section=document.createElement("section");
-          section.className="panel";
-          section.dataset.yytExtraGallery="1";
-          section.style.marginTop="28px";
-          const title=document.createElement("h2");title.textContent="Diğer Fotoğraflar";section.append(title);
-          const gallery=document.createElement("div");gallery.className="yyt-admin-gallery";
-          gallery.style.cssText="display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px";
-          added.forEach((item,i)=>{if(!item||!item.src?.startsWith("/assets/yyt/"))return;
-            const card=document.createElement("figure");card.style.cssText="margin:0;border-radius:14px;overflow:hidden;background:#f8f5fd;border:1px solid #e8dcef";
-            const image=document.createElement("img");image.src=item.src;image.alt=item.name||"Hizmet fotoğrafı";image.loading="lazy";image.style.cssText="width:100%;height:175px;object-fit:contain";
-            const caption=document.createElement("figcaption");caption.textContent=item.name||"Hizmet fotoğrafı";caption.style.cssText="padding:9px;font-weight:600";
-            card.append(image,caption);gallery.append(card);
-          });section.append(gallery);host.append(section);
+      const main=document.querySelector("main");
+      if(main&&added.length){
+        let gallery=main.querySelector(".yyt-service-gallery");
+        if(!gallery&&slug==="interaktif-oyunlar")gallery=main.querySelector(".gallery");
+        if(!gallery){
+          const section=document.createElement("section");section.className="panel yyt-service-generated";
+          gallery=document.createElement("div");gallery.className="yyt-service-gallery";
+          section.append(gallery);main.querySelector("h1")?.after(section);
         }
+        added.forEach(item=>{
+          if(!item||!item.src?.startsWith("/assets/yyt/"))return;
+          const card=document.createElement("figure");
+          card.className="yyt-service-photo-card";
+          card.dataset.yytExtraGallery="1";
+          const image=document.createElement("img");
+          image.src=item.src;image.alt=item.name||"Hizmet fotoğrafı";image.loading="lazy";
+          const caption=document.createElement("figcaption");
+          caption.textContent=item.name||"Hizmet fotoğrafı";
+          card.append(image,caption);gallery.append(card);
+        });
       }
     }
   }).catch(e=>console.warn("YYT görsel ayarları yüklenemedi",e));
