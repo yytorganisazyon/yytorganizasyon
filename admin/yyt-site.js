@@ -13,10 +13,10 @@
           const card=document.createElement("article");
           card.className="yyt-service-clickable yyt-managed-service";
           card.style.cursor="pointer";
-          const small=document.createElement("small");small.textContent="HİZMETLER";
+          
           if(item.src?.startsWith("/assets/yyt/")){
-            const im=document.createElement("img");im.src=item.src;im.alt=item.name;im.className="service-photo";im.loading="lazy";card.append(small,im);
-          }else card.append(small);
+            const im=document.createElement("img");im.src=item.src;im.alt=item.name;im.className="service-photo";im.loading="lazy";card.append(im);
+          }
           const title=document.createElement("h3");title.textContent=item.name;card.append(title);
           const p=document.createElement("p");p.textContent=item.description||"";card.append(p);
           if(item.link?.startsWith("/")){card.onclick=()=>{location.href=item.link};const a=document.createElement("a");a.href=item.link;a.textContent="Detayları gör";card.append(a);}
@@ -37,7 +37,7 @@
         const gallery=main?.querySelector(".yyt-mascot-gallery");
         if(gallery){
           const hidden=new Set((data.hiddenMascots||[]).map(n=>String(n).trim().toLocaleLowerCase("tr")));
-          [...gallery.querySelectorAll("figure")].forEach(fig=>{const name=fig.querySelector("figcaption")?.textContent?.trim().toLocaleLowerCase("tr");if(hidden.has(name))fig.remove();});
+          [...main.querySelectorAll("figure")].forEach(fig=>{const name=fig.querySelector("figcaption")?.textContent?.trim().toLocaleLowerCase("tr");if(name&&hidden.has(name)){fig.style.display="none";fig.dataset.yytHiddenMascot="1";}});
           (data.mascots||[]).forEach(item=>{
             if(!item||typeof item.name!=="string"||typeof item.src!=="string"||!item.src.startsWith("/assets/yyt/"))return;
             const entries=[...gallery.querySelectorAll("figure")];
