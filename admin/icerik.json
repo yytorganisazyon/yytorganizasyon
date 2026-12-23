@@ -14,6 +14,10 @@
     {
       "name": "Sarı Mavi Maskot",
       "src": "/assets/yyt/1798043739541-e9dkl1k.png"
+    },
+    {
+      "name": "Civciv",
+      "src": "/assets/yyt/1798044156951-1j8myf0.png"
     }
   ],
   "hiddenMascots": [],
@@ -22,5 +26,6 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T16:38:08.712Z"
+  "_lastUpdated": "2026-12-23T16:42:42.223Z",
+  "serviceTexts": {}
 }
