@@ -56,7 +56,7 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 <h2 style="margin-top:24px">Panelden eklenen fotoğraflar</h2><div id="serviceNew" class="gallery"></div>
 </section>
 <section class="panel"><h2>Yayımlama ve güvenlik</h2><p>Kaydettiğin değişiklikler GitHub'a gönderilir. Vercel'in otomatik yayını tamamlandıktan sonra canlı sitede görünür. GitHub'daki önceki sürümlere dönülebilir.</p><button class="secondary" id="logout">Bağlantıyı kapat</button></section>
-</div><div id="status" role="status" aria-live="polite">Panele erişmek için GitHub hesabını bağla.</div><div id="publishCheck" class="panel hidden"><strong>Yayın kontrolü</strong><p id="publishMessage">GitHub kaydı kontrol ediliyor.</p><a href="/hizmetler/maskot-animasyon.html" target="_blank" rel="noopener">Maskotlar sayfasını kontrol et ↗</a> · <a href="/" target="_blank" rel="noopener">Ana sayfa ↗</a></div>
+</div><div id="status" role="status" aria-live="polite">Panele erişmek için GitHub hesabını bağla.</div><div id="publishCheck" class="panel hidden"><strong>Yayın kontrolü</strong><p id="publishMessage">GitHub kaydı kontrol ediliyor.</p><button id="checkLive" class="secondary">Canlı siteye geçti mi? Kontrol et</button><p id="liveResult"></p><a href="/hizmetler/maskot-animasyon.html" target="_blank" rel="noopener">Maskotlar sayfasını kontrol et ↗</a> · <a href="/" target="_blank" rel="noopener">Ana sayfa ↗</a></div>
 </main>
 <script>
 (()=>{"use strict";
@@ -246,6 +246,17 @@ function renderService(){
  });
  if(!(cfg.extraServiceImages[slug]||[]).length)addedRoot.textContent="Bu bölümde yeni eklenmiş fotoğraf bulunmuyor.";
 }
+
+$("checkLive").onclick=()=>run(async()=>{
+ const r=await fetch("/admin/icerik.json?check="+Date.now(),{cache:"no-store"});
+ if(!r.ok)throw Error("Canlı sitenin ayar dosyası okunamadı. Vercel dağıtımını kontrol et.");
+ const remote=await r.json();
+ const match=remote._lastUpdated&&remote._lastUpdated===cfg._lastUpdated;
+ $("liveResult").textContent=match?
+ "✅ Canlı site en son kaydı kullanıyor. Maskotlar sayfasını yenile.":
+ "⚠️ GitHub güncel ama canlı site eski sürümde. Vercel projesinde Deployments bölümünü kontrol et; yeni dağıtımın 'Ready' olması gerekiyor.";
+ say(match?"Canlı site güncel.":"GitHub kaydı yapıldı; Vercel dağıtımı henüz güncel değil.");
+});
 $("serviceSelect").onchange=loadServiceImages;
 $("addServiceImage").onclick=()=>run(async()=>{
  const slug=$("serviceSelect").value, name=$("newServiceName").value.trim()||"Yeni hizmet fotoğrafı";
