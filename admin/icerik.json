@@ -20,6 +20,10 @@
     {
       "name": "Sonicc",
       "src": "/assets/yyt/1798044400335-0imqego.png"
+    },
+    {
+      "name": "İnek",
+      "src": "/assets/yyt/1798046004700-441uol3.png"
     }
   ],
   "hiddenMascots": [
@@ -30,6 +34,6 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T16:47:05.341Z",
+  "_lastUpdated": "2026-12-23T17:13:31.425Z",
   "serviceTexts": {}
 }
