@@ -74,7 +74,7 @@ async function api(path,method="GET",body){
 const utf8b64=t=>{let bytes=new TextEncoder().encode(t),v="";for(let i=0;i<bytes.length;i+=8192)v+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(v)};
 const fromBase64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
 async function refresh(){
- const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfg.hiddenMascots||=[];cfg.hiddenServiceImages||=[];cfg.serviceImageOverrides||={};cfg.extraServiceImages||={};cfg.hiddenServices||=[];cfg.customServices||=[];cfg.serviceTexts||={};cfgSha=res.sha;await loadNativeMascots();render();renderServiceCards();renderHomeBoxes();await loadServiceImages();
+ const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfg.hiddenMascots||=[];cfg.hiddenServiceImages||=[];cfg.serviceImageOverrides||={};cfg.serviceImageNames||={};cfg.extraServiceImages||={};cfg.hiddenServices||=[];cfg.customServices||=[];cfg.serviceTexts||={};cfgSha=res.sha;await loadNativeMascots();render();renderServiceCards();renderHomeBoxes();await loadServiceImages();
 }
 
 async function loadNativeMascots(){
@@ -268,8 +268,16 @@ function renderService(){
   const key=slug+":"+item.index;
   const hidden=cfg.hiddenServiceImages.includes(key);
   const src=cfg.serviceImageOverrides[key]||item.src;
-  const card=imageCard(item.name,src);
+  const card=imageCard(cfg.serviceImageNames[key]??item.name,src);
   if(hidden){const note=document.createElement("small");note.textContent="Sitede gizli";card.append(note)}
+  actionButton(card,"İsmini değiştir",()=>run(async()=>{
+    const current=cfg.serviceImageNames[key]??item.name;
+    const next=prompt("Fotoğrafın altında yazacak isim:",current);
+    if(next===null)return;
+    if(!next.trim())throw Error("Fotoğraf adı boş olamaz.");
+    cfg.serviceImageNames[key]=next.trim().slice(0,100);
+    await save();say("Fotoğraf adı kaydedildi.");
+  }));
   actionButton(card,"Fotoğrafı değiştir",()=>{const input=document.createElement("input");input.type="file";input.accept="image/jpeg,image/png,image/webp";input.onchange=()=>run(async()=>{const next=await upload(input.files[0]);cfg.serviceImageOverrides[key]=next;cfg.hiddenServiceImages=cfg.hiddenServiceImages.filter(v=>v!==key);await save();say("Fotoğraf değiştirildi.");renderService()});input.click()});
   actionButton(card,hidden?"Geri getir":"Siteden kaldır",()=>run(async()=>{
     if(!hidden && !confirm(item.name+" fotoğrafını siteden kaldırmak istiyor musun?"))return;
@@ -282,6 +290,13 @@ function renderService(){
  const addedRoot=$("serviceNew");addedRoot.replaceChildren();
  (cfg.extraServiceImages[slug]||[]).forEach((item,i)=>{
   const card=imageCard(item.name,item.src);
+  actionButton(card,"İsmini değiştir",()=>run(async()=>{
+    const next=prompt("Fotoğrafın altında yazacak isim:",item.name);
+    if(next===null)return;
+    if(!next.trim())throw Error("Fotoğraf adı boş olamaz.");
+    item.name=next.trim().slice(0,100);
+    await save();say("Fotoğraf adı kaydedildi.");
+  }));
   actionButton(card,"Fotoğrafı değiştir",()=>{const input=document.createElement("input");input.type="file";input.accept="image/jpeg,image/png,image/webp";input.onchange=()=>run(async()=>{item.src=await upload(input.files[0]);await save();renderService();say("Fotoğraf değiştirildi.")});input.click()});
   actionButton(card,"Sil",()=>run(async()=>{if(!confirm(item.name+" fotoğrafını siteden kaldırmak istiyor musun?"))return;cfg.extraServiceImages[slug].splice(i,1);await save();renderService();say("Fotoğraf kaldırıldı.")}),true);
   addedRoot.append(card)
@@ -301,7 +316,8 @@ $("checkLive").onclick=()=>run(async()=>{
 });
 $("serviceSelect").onchange=loadServiceImages;
 $("addServiceImage").onclick=()=>run(async()=>{
- const slug=$("serviceSelect").value, name=$("newServiceName").value.trim()||"Yeni hizmet fotoğrafı";
+ const slug=$("serviceSelect").value, name=$("newServiceName").value.trim();
+ if(!name)throw Error("Fotoğrafın ismini yaz.");
  const src=await upload($("newServiceFile").files[0]);
  cfg.extraServiceImages[slug]||=[];cfg.extraServiceImages[slug].push({name,src});
  await save();renderService();$("newServiceName").value="";$("newServiceFile").value="";
