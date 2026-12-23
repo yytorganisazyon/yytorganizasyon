@@ -32,6 +32,10 @@
     {
       "name": "Haşhaş Kafa",
       "src": "/assets/yyt/1798046098580-ike440h.png"
+    },
+    {
+      "name": "Aşçı",
+      "src": "/assets/yyt/1798046124680-r4pnib7.png"
     }
   ],
   "hiddenMascots": [
@@ -42,6 +46,6 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T17:15:06.184Z",
+  "_lastUpdated": "2026-12-23T17:15:32.124Z",
   "serviceTexts": {}
 }
