@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="tr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>YYT Yönetim Paneli</title>
+<style>
+:root{font-family:system-ui,-apple-system,sans-serif;color:#2c1b43;background:#f7f3fc}*{box-sizing:border-box}body{margin:0}
+header{padding:16px 20px;background:linear-gradient(110deg,#54209d,#bb3387);color:white}header .wrap{max-width:980px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}a{color:inherit}
+main{max-width:980px;margin:24px auto;padding:0 16px 70px}.panel{background:white;border:1px solid #e6d8f0;border-radius:16px;padding:22px;margin:18px 0;box-shadow:0 7px 24px #3110500c}
+h1{font-size:24px;margin:0}h2{font-size:21px;margin:0 0 12px}p,small{line-height:1.55;color:#645575}label{display:block;font-weight:700;margin:13px 0 6px}
+input,select{display:block;width:100%;border:1px solid #cfc2df;border-radius:10px;background:#fff;padding:12px;color:#2c1b43;font:inherit}
+button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inherit;cursor:pointer;background:#7232bf;color:white;margin-top:15px}button.secondary{background:#e9e1f2;color:#48256c}button.danger{background:#a3224d}button:disabled{opacity:.5;cursor:wait}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}.hidden{display:none!important}
+#status{white-space:pre-wrap;padding:12px 15px;border-radius:10px;background:#f0eafa;min-height:44px;color:#503270}
+.preview{width:100%;max-width:320px;max-height:260px;object-fit:contain;display:block;margin:12px auto;border-radius:12px;background:#f6f3fb}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}.item{border:1px solid #e2d5f0;border-radius:12px;padding:12px}.item img{width:100%;height:145px;object-fit:contain;background:#faf8fc}.item strong{display:block;margin-top:6px}.item button{margin-top:6px;width:100%;padding:9px}
+.notice{font-size:13px}.tag{font-size:12px;background:#efe4fa;color:#642a9b;border-radius:8px;padding:4px 8px}
+@media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:17px}.header{display:block}header .wrap{display:block}h1{font-size:21px}}
+</style></head><body>
+<header><div class="wrap"><div><h1>YYT Animasyon Organizasyon</h1><div>Yönetici Paneli</div></div><a href="/" target="_blank" rel="noopener">Siteyi aç ↗</a></div></header>
+<main>
+<section id="login" class="panel"><h2>Güvenli GitHub bağlantısı</h2><p>Yalnızca site sahibi, kendi GitHub erişim anahtarıyla değişiklik yapabilir. Anahtar bu sayfada kaydedilmez; sekmeyi kapatınca silinir.</p>
+<label for="token">GitHub erişim anahtarı</label><input id="token" type="password" autocomplete="off" placeholder="github_pat_...">
+<button id="connect">Bağlan ve yönetimi aç</button>
+<p class="notice">Anahtar oluşturmak için <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a> sayfasını aç. Repository access: <strong>Only select repositories → yytorganizasyon</strong>. Permissions → Repository permissions → <strong>Contents: Read and write</strong>. Başka izin vermene gerek yok. Tokeni başkasıyla paylaşma.</p></section>
+<div id="dashboard" class="hidden">
+<section class="panel"><h2>Fotoğraf yükle veya değiştir</h2><p>Ana sayfa hizmet kartını, hizmet sayfası kapak görselini veya Sumo/Gladyatör fotoğrafını değiştirebilirsin.</p>
+<div class="grid"><div><label for="slot">Görselin yeri</label><select id="slot">
+<optgroup label="Ana sayfa hizmet kartları">
+<option value="kart-1">1. Hizmet – İnteraktif Oyunlar</option><option value="kart-2">2. Hizmet – Şişme Parkurlar</option><option value="kart-3">3. Hizmet – Maskotlar</option><option value="kart-4">4. Hizmet – Sahne Gösterileri</option><option value="kart-5">5. Hizmet – Yarışmalar</option><option value="kart-6">6. Hizmet – Geleneksel</option><option value="kart-7">7. Hizmet – Atölyeler</option>
+</optgroup><optgroup label="Hizmetlerin iç sayfaları">
+<option value="sumo">Sumo fotoğrafı</option><option value="gladyator">Gladyatör fotoğrafı</option>
+<option value="kapak-interaktif-oyunlar">İnteraktif Oyunlar kapak</option><option value="kapak-sisme-parkurlar">Şişme Parkurlar kapak</option><option value="kapak-maskot-animasyon">Maskotlar kapak</option><option value="kapak-sahne-gosterileri">Sahne Gösterileri kapak</option><option value="kapak-eglenceli-yarismalar">Yarışmalar kapak</option><option value="kapak-geleneksel-etkinlikler">Geleneksel kapak</option><option value="kapak-atolyeler-ikramlar">Atölyeler kapak</option>
+</optgroup></select></div><div><label for="photo">Yeni fotoğraf (JPG, PNG, WebP)</label><input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></div></div>
+<img id="slotpreview" class="preview hidden" alt="Seçili görselin önizlemesi"><button id="uploadSlot">Fotoğrafı kaydet ve yayımla</button>
+<button class="secondary" id="resetSlot">Bu alanı eski fotoğrafa döndür</button></section>
+<section class="panel"><h2>Maskotlar</h2><p>Yeni maskot ekle ya da mevcut maskotun fotoğrafını değiştir. Aynı ismi kullanırsan Maskotlar sayfasındaki o maskot güncellenir.</p>
+<div class="grid"><div><label for="mascotName">Maskotun adı</label><input id="mascotName" placeholder="Örn. Sevimli Tavşan"></div><div><label for="mascotPhoto">Maskot fotoğrafı</label><input id="mascotPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+<button id="uploadMascot">Maskotu kaydet ve yayımla</button><h2 style="margin-top:28px">Panelden eklenen maskotlar</h2><div id="mascots" class="gallery"></div></section>
+<section class="panel"><h2>Yayımlama ve güvenlik</h2><p>Kaydettiğin değişiklikler GitHub'a gönderilir. Vercel'in otomatik yayını tamamlandıktan sonra canlı sitede görünür. GitHub'daki önceki sürümlere dönülebilir.</p><button class="secondary" id="logout">Bağlantıyı kapat</button></section>
+</div><div id="status" role="status" aria-live="polite">Panele erişmek için GitHub hesabını bağla.</div>
+</main>
+<script>
+(()=>{"use strict";
+const REPO="yytorganisazyon/yytorganizasyon", CONFIG="admin/icerik.json";
+let token="",cfg={images:{},mascots:[]},cfgSha="";
+const $=id=>document.getElementById(id);const say=t=>$("status").textContent=t;
+async function api(path,method="GET",body){
+ const r=await fetch("https://api.github.com/repos/"+REPO+"/contents/"+path,{method,headers:{"Authorization":"Bearer "+token,"Accept":"application/vnd.github+json","X-GitHub-Api-Version":"2022-11-28",...(body?{"Content-Type":"application/json"}:{})},body:body?JSON.stringify(body):undefined,cache:"no-store"});
+ if(!r.ok){let v=await r.json().catch(()=>({}));throw Error(v.message||"GitHub hatası "+r.status);}
+ return r.json();
+}
+const utf8b64=t=>{let bytes=new TextEncoder().encode(t),v="";for(let i=0;i<bytes.length;i+=8192)v+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(v)};
+const fromBase64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
+async function refresh(){
+ const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfgSha=res.sha;render();
+}
+function render(){
+ const src=cfg.images[$("slot").value];$("slotpreview").classList.toggle("hidden",!src);if(src)$("slotpreview").src=src;
+ const list=$("mascots");list.replaceChildren();
+ cfg.mascots.forEach((m,i)=>{const card=document.createElement("div");card.className="item";const img=document.createElement("img");img.src=m.src;img.alt=m.name;const strong=document.createElement("strong");strong.textContent=m.name;const del=document.createElement("button");del.className="danger";del.textContent="Listeden kaldır";del.onclick=()=>run(async()=>{if(!confirm(m.name+" maskotunu panel listesinden kaldırmak istiyor musun?"))return;cfg.mascots.splice(i,1);await save();say("Maskot listeden kaldırıldı.")});card.append(img,strong,del);list.append(card)});
+}
+async function save(){const result=await api(CONFIG,"PUT",{message:"YYT yönetim panelinden içerik güncellendi",content:utf8b64(JSON.stringify(cfg,null,2)),sha:cfgSha,branch:"main"});cfgSha=result.content.sha;render()}
+function fileToBase64(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onload=()=>resolve(String(reader.result).split(",")[1]);reader.onerror=reject;reader.readAsDataURL(file)})}
+async function upload(file){
+ if(!file)throw Error("Önce fotoğraf seç.");if(!["image/jpeg","image/png","image/webp"].includes(file.type))throw Error("Sadece JPG, PNG ve WebP yükleyebilirsin.");
+ if(file.size>8*1024*1024)throw Error("Dosya 8 MB'den büyük. Lütfen daha küçük kaydet.");
+ const ext=file.type==="image/png"?"png":file.type==="image/webp"?"webp":"jpg";
+ const name="assets/yyt/"+Date.now()+"-"+Math.random().toString(36).slice(2,9)+"."+ext;
+ await api(name,"PUT",{message:"YYT yönetici panelinden görsel yüklendi",content:await fileToBase64(file),branch:"main"});
+ return "/"+name;
+}
+async function run(fn){const buttons=[...document.querySelectorAll("button")];buttons.forEach(b=>b.disabled=true);say("İşlem yapılıyor…");try{await fn()}catch(e){say("İşlem yapılamadı: "+e.message+"\nTekrar denemeden önce sayfayı yenileyerek güncel bilgileri alabilirsin.");await refresh().catch(()=>{})}finally{buttons.forEach(b=>b.disabled=false)}}
+$("connect").onclick=()=>run(async()=>{token=$("token").value.trim();if(!token)throw Error("Erişim anahtarını gir.");await refresh();$("token").value="";$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");say("Bağlantı başarılı. Fotoğraflarını yönetebilirsin.")});
+$("logout").onclick=()=>{token="";cfg={images:{},mascots:[]};cfgSha="";$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");say("Bağlantı kapatıldı.")};
+$("slot").onchange=render;
+$("uploadSlot").onclick=()=>run(async()=>{const key=$("slot").value;cfg.images[key]=await upload($("photo").files[0]);await save();$("photo").value="";say("Fotoğraf GitHub'a kaydedildi. Vercel'de yayınlanınca sitede görünecek.")});
+$("resetSlot").onclick=()=>run(async()=>{delete cfg.images[$("slot").value];await save();say("Bu alan eski fotoğrafa döndürüldü.")});
+$("uploadMascot").onclick=()=>run(async()=>{const name=$("mascotName").value.trim();if(!name)throw Error("Maskot adını gir.");if(name.length>70)throw Error("Maskot adı fazla uzun.");
+ const src=await upload($("mascotPhoto").files[0]);const item=cfg.mascots.find(x=>x.name.toLocaleLowerCase("tr")===name.toLocaleLowerCase("tr"));if(item)item.src=src;else cfg.mascots.push({name,src});
+ await save();$("mascotName").value="";$("mascotPhoto").value="";say(name+" kaydedildi. Vercel yayını tamamlanınca görünecek.")});
+})();
+</script></body></html>
