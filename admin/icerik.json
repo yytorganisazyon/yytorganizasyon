@@ -16,6 +16,10 @@
     {
       "name": "Civciv",
       "src": "/assets/yyt/1798044156951-1j8myf0.png"
+    },
+    {
+      "name": "Sonicc",
+      "src": "/assets/yyt/1798044400335-0imqego.png"
     }
   ],
   "hiddenMascots": [],
@@ -24,6 +28,6 @@
   "extraServiceImages": {},
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-23T16:44:58.323Z",
+  "_lastUpdated": "2026-12-23T16:46:47.452Z",
   "serviceTexts": {}
 }
