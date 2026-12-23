@@ -29,9 +29,9 @@
     const viewport=document.createElement("div");viewport.className="yyt-image-viewport";
     const big=document.createElement("img");big.className="yyt-large-img";big.alt="Büyük fotoğraf";viewport.append(big);
     const watermark=document.createElement("div");
-    watermark.textContent="YYT  ANİMASYON";
+    watermark.textContent="YYT\nANİMASYON";
     watermark.setAttribute("aria-hidden","true");
-    watermark.style.cssText="display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-22deg);color:rgba(255,255,255,.30);font:bold clamp(20px,6vw,75px)/1.1 system-ui,sans-serif;letter-spacing:.12em;text-shadow:0 1px 4px #2226;text-align:center;z-index:1;pointer-events:none;width:90%";
+    watermark.style.cssText="display:none;position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-22deg);color:rgba(255,255,255,.30);font:bold clamp(20px,6vw,75px)/1.1 system-ui,sans-serif;letter-spacing:.12em;text-shadow:0 1px 4px #2226;text-align:center;white-space:pre-line;z-index:1;pointer-events:none;width:90%";
     const caption=document.createElement("div");caption.className="yyt-caption";
     dialog.append(toolbar,viewport,watermark,caption);document.body.append(dialog);
     let lastFocus=null,scale=1;
