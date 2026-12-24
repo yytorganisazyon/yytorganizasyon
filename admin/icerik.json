@@ -97,12 +97,16 @@
       {
         "name": "Gladyatör Arena",
         "src": "/assets/yyt/1798136356758-2odfch2.png"
+      },
+      {
+        "name": "Sumo Güreşi",
+        "src": "/assets/yyt/1798136725200-82jv2sv.jpg"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T18:23:24.579Z",
+  "_lastUpdated": "2026-12-24T18:25:28.199Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
