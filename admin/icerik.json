@@ -89,19 +89,23 @@
       },
       {
         "name": "Futbol Sahası",
-        "src": "/assets/yyt/1798136246474-6iv2fco.png"
+        "src": "/assets/yyt/1798136246474-6iv2fco.png",
+        "description": "Şişme Futbol Sahası; çevresi şişme bariyerlerle çevrili oyun alanında çocukların ve yetişkinlerin futbol oynayabildiği eğlenceli bir etkinliktir. Takımlar karşılıklı maç yapabilir, paslaşabilir ve gol atma heyecanını yaşayabilir. Okul şenlikleri, spor günleri, festivaller ve aile organizasyonları için uygundur."
       },
       {
         "name": "Canlı Langırt",
-        "src": "/assets/yyt/1798136288304-o2vt0ij.png"
+        "src": "/assets/yyt/1798136288304-o2vt0ij.png",
+        "description": "Canlı Langırt; masa langırtının insanlarla oynanan büyük boy eğlenceli versiyonudur. Oyuncular bellerine bağlı iplerle kendi sıralarında yanlara hareket ederek topu takım arkadaşlarına ulaştırmaya ve rakip kaleye gol atmaya çalışır. Yetişkin grupları, takım etkinlikleri, festivaller ve eğlenceli turnuvalar için tercih edilebilir."
       },
       {
         "name": "Gladyatör Arena",
-        "src": "/assets/yyt/1798136356758-2odfch2.png"
+        "src": "/assets/yyt/1798136356758-2odfch2.png",
+        "description": "Gladyatör Arena; katılımcıların şişme mücadele platformunda dengelerini koruyarak rakiplerini yenmeye çalıştığı eğlenceli bir yarışma oyunudur. Yumuşak oyun ekipmanlarıyla yapılan karşılaşmalar, çocuk ve yetişkin gruplarında hareketli, rekabet dolu anlar yaşatır. Festival, şenlik ve kurumsal etkinliklerde uygulanabilir."
       },
       {
         "name": "Sumo Güreşi",
-        "src": "/assets/yyt/1798136725200-82jv2sv.jpg"
+        "src": "/assets/yyt/1798136725200-82jv2sv.jpg",
+        "description": "Sumo Güreşi; katılımcıların özel yumuşak sumo kostümleri giyerek korumalı minder üzerinde karşılıklı mücadele ettiği eğlenceli bir oyundur. Oyuncular birbirlerini minderin dışına çıkarmaya veya dengelerini bozmaya çalışır. Çocuklar ve yetişkinlere uygun ekipman seçenekleriyle şenliklerde, festivallerde ve grup etkinliklerinde keyifli yarışmalar düzenlenebilir."
       },
       {
         "name": "Rodeo – Yetişkinler ve Çocuklar İçin",
