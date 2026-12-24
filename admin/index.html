@@ -32,6 +32,20 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 </optgroup></select></div><div><label for="photo">Yeni fotoğraf (JPG, PNG, WebP)</label><input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></div></div>
 <img id="slotpreview" class="preview hidden" alt="Seçili görselin önizlemesi"><button id="uploadSlot">Fotoğrafı kaydet ve yayımla</button>
 <button class="secondary" id="resetSlot">Bu alanı eski fotoğrafa döndür</button></section>
+<section class="panel" id="parkurUploadPanel">
+<h2>Şişme Oyun Parkurlarımız – Fotoğraf Yükle</h2>
+<p>Maskotlardaki gibi, her parkuru ayrı fotoğraf kutucuğu olarak ekle. Fotoğrafı seç, adını yaz, kaydet. Fotoğraflar parkur sayfasında yan yana görünecek ve büyütülünce sağa sola kaydırılacak.</p>
+<div class="grid"><div><label for="parkurPhotoName">Parkurun adı</label><input id="parkurPhotoName" placeholder="Örn. Tek Kaydırak"></div><div><label for="parkurPhotoFile">Parkurun fotoğrafı</label><input id="parkurPhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+<button id="uploadParkurPhoto">Parkur Fotoğrafını Ekle ve Yayımla</button>
+<h2 style="margin-top:25px">Yüklediğim Şişme Oyun Parkurları</h2><div id="parkurPhotoCards" class="gallery"></div>
+</section>
+<section class="panel" id="interactiveUploadPanel">
+<h2>İnteraktif Şişme Oyunlarımız – Fotoğraf Yükle</h2>
+<p>Sumo, gladyatör, canlı langırt, dart veya diğer oyunların fotoğraflarını tek tek yükle. Her fotoğrafın altında yalnızca verdiğin oyun adı görünecek.</p>
+<div class="grid"><div><label for="interactivePhotoName">Oyunun adı</label><input id="interactivePhotoName" placeholder="Örn. Canlı Langırt"></div><div><label for="interactivePhotoFile">Oyunun fotoğrafı</label><input id="interactivePhotoFile" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
+<button id="uploadInteractivePhoto">İnteraktif Oyun Fotoğrafını Ekle ve Yayımla</button>
+<h2 style="margin-top:25px">Yüklediğim İnteraktif Şişme Oyunlar</h2><div id="interactivePhotoCards" class="gallery"></div>
+</section>
 <section class="panel" id="mascotManagementPanel"><h2>Maskotlarımız – Fotoğraf Yönetimi</h2><p>Yeni maskot ekle ya da mevcut maskotun fotoğrafını değiştir. Aynı ismi kullanırsan Maskotlar sayfasındaki o maskot güncellenir.</p>
 <div class="grid"><div><label for="mascotName">Maskotun adı</label><input id="mascotName" placeholder="Örn. Sevimli Tavşan"></div><div><label for="mascotPhoto">Maskot fotoğrafı</label><input id="mascotPhoto" type="file" accept="image/jpeg,image/png,image/webp"></div></div>
 <button id="uploadMascot">Maskotu kaydet ve yayımla</button><h2 style="margin-top:28px">Sitede var olan maskotlar</h2><p>Burada mevcut maskotların fotoğraflarını görebilir, değiştirebilir, siteden kaldırabilir ve geri getirebilirsin.</p><div id="nativeMascots" class="gallery"></div><h2 style="margin-top:28px">Sonradan eklenen maskotlar</h2><div id="mascots" class="gallery"></div></section>
@@ -74,7 +88,7 @@ async function api(path,method="GET",body){
 const utf8b64=t=>{let bytes=new TextEncoder().encode(t),v="";for(let i=0;i<bytes.length;i+=8192)v+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(v)};
 const fromBase64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
 async function refresh(){
- const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfg.hiddenMascots||=[];cfg.hiddenServiceImages||=[];cfg.serviceImageOverrides||={};cfg.serviceImageNames||={};cfg.extraServiceImages||={};cfg.hiddenServices||=[];cfg.customServices||=[];cfg.serviceTexts||={};cfgSha=res.sha;await loadNativeMascots();render();renderServiceCards();renderHomeBoxes();await loadServiceImages();
+ const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfg.hiddenMascots||=[];cfg.hiddenServiceImages||=[];cfg.serviceImageOverrides||={};cfg.serviceImageNames||={};cfg.extraServiceImages||={};cfg.hiddenServices||=[];cfg.customServices||=[];cfg.serviceTexts||={};cfgSha=res.sha;await loadNativeMascots();render();renderServiceCards();renderHomeBoxes();renderDedicatedUploads();await loadServiceImages();
 }
 
 async function loadNativeMascots(){
@@ -154,7 +168,7 @@ async function save(){
  const actual=JSON.parse(fromBase64(verify.content.replace(/\s/g,"")));
  if(JSON.stringify(actual)!==expected)throw Error("GitHub doğrulaması başarısız. Dosyada değişiklik görülmedi.");
  cfgSha=verify.sha;
- render();renderService();renderServiceCards();renderHomeBoxes();
+ render();renderService();renderServiceCards();renderHomeBoxes();renderDedicatedUploads();
  $("publishCheck").classList.remove("hidden");
  $("publishMessage").textContent="GitHub kaydı doğrulandı. Vercel otomatik yayımlaması bağlıysa bu değişiklik siteye aktarılır. Sitede hâlâ eski fotoğraf varsa Vercel deployment durumunu kontrol et.";
 }
@@ -326,6 +340,54 @@ $("checkLive").onclick=()=>run(async()=>{
  "⚠️ GitHub güncel ama canlı site eski sürümde. Vercel projesinde Deployments bölümünü kontrol et; yeni dağıtımın 'Ready' olması gerekiyor.";
  say(match?"Canlı site güncel.":"GitHub kaydı yapıldı; Vercel dağıtımı henüz güncel değil.");
 });
+function renderDedicatedUploads(){
+ for(const entry of [
+  {slug:"sisme-parkurlar",root:"parkurPhotoCards"},
+  {slug:"interaktif-oyunlar",root:"interactivePhotoCards"}
+ ]){
+  const host=$(entry.root);host.replaceChildren();
+  const pictures=(cfg.extraServiceImages||{})[entry.slug]||[];
+  pictures.forEach((item,i)=>{
+   const card=imageCard(item.name,item.src);
+   actionButton(card,"İsmini değiştir",()=>run(async()=>{
+    const name=prompt("Fotoğrafın altında görünecek isim:",item.name);
+    if(name===null)return;
+    if(!name.trim())throw Error("Fotoğraf ismini yaz.");
+    item.name=name.trim().slice(0,100);
+    await save();say("Fotoğrafın ismi kaydedildi.");
+   }));
+   actionButton(card,"Fotoğrafı değiştir",()=>{
+    const input=document.createElement("input");input.type="file";input.accept="image/jpeg,image/png,image/webp";
+    input.onchange=()=>run(async()=>{item.src=await upload(input.files[0]);await save();say("Fotoğraf değiştirildi.")});
+    input.click();
+   });
+   actionButton(card,"Sil",()=>run(async()=>{
+    if(!confirm(item.name+" fotoğrafını kaldırmak istiyor musun?"))return;
+    cfg.extraServiceImages[entry.slug].splice(i,1);await save();say("Fotoğraf kaldırıldı.");
+   }),true);
+   host.append(card);
+  });
+  if(!pictures.length){
+   const empty=document.createElement("div");empty.className="item";
+   empty.textContent="Henüz fotoğraf yok. Yukarıdaki kutulardan ilk fotoğrafını ekle.";
+   host.append(empty);
+  }
+ }
+}
+async function saveDedicatedPhoto(slug,nameId,fileId){
+ const title=$(nameId).value.trim();
+ if(!title)throw Error("Önce fotoğrafın adını yaz.");
+ const file=$(fileId).files[0];
+ if(!file)throw Error("Önce fotoğraf seç.");
+ const src=await upload(file);
+ cfg.extraServiceImages[slug]||=[];
+ cfg.extraServiceImages[slug].push({name:title.slice(0,100),src});
+ await save();
+ $(nameId).value="";$(fileId).value="";
+ say("Fotoğraf "+serviceLabels[slug]+" bölümüne eklendi ve GitHub'da doğrulandı.");
+}
+$("uploadParkurPhoto").onclick=()=>run(()=>saveDedicatedPhoto("sisme-parkurlar","parkurPhotoName","parkurPhotoFile"));
+$("uploadInteractivePhoto").onclick=()=>run(()=>saveDedicatedPhoto("interaktif-oyunlar","interactivePhotoName","interactivePhotoFile"));
 $("serviceSelect").onchange=loadServiceImages;
 $("addServiceImage").onclick=()=>run(async()=>{
  const slug=$("serviceSelect").value, name=$("newServiceName").value.trim();
