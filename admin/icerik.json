@@ -53,7 +53,9 @@
   "hiddenMascots": [
     "yyt mavi maskot"
   ],
-  "hiddenServiceImages": [],
+  "hiddenServiceImages": [
+    "interaktif-oyunlar:1"
+  ],
   "serviceImageOverrides": {},
   "extraServiceImages": {
     "sisme-parkurlar": [
@@ -100,7 +102,7 @@
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T18:19:20.055Z",
+  "_lastUpdated": "2026-12-24T18:23:24.579Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
