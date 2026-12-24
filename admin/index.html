@@ -98,7 +98,7 @@ const fromBase64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCo
 const requestedService=new URLSearchParams(location.search).get("service");
 if(requestedService&&[...$("serviceSelect").options].some(option=>option.value===requestedService))$("serviceSelect").value=requestedService;
 async function refresh(){
- const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfg.hiddenMascots||=[];cfg.hiddenServiceImages||=[];cfg.serviceImageOverrides||={};cfg.serviceImageNames||={};cfg.extraServiceImages||={};cfg.hiddenServices||=[];cfg.customServices||=[];cfg.serviceTexts||={};cfgSha=res.sha;await loadNativeMascots();render();renderServiceCards();renderHomeBoxes();renderDedicatedUploads();await loadServiceImages();
+ const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfg.hiddenMascots||=[];cfg.hiddenServiceImages||=[];cfg.serviceImageOverrides||={};cfg.serviceImageNames||={};cfg.extraServiceImages||={};cfg.hiddenServices||=[];cfg.customServices||=[];cfg.serviceTexts||={};cfgSha=res.sha;await loadNativeMascots();render();renderServiceCards();renderHomeBoxes();renderDedicatedUploads();const preferredService=new URLSearchParams(location.search).get("hizmet");if(preferredService&&[...$("serviceSelect").options].some(option=>option.value===preferredService))$("serviceSelect").value=preferredService;await loadServiceImages();
 }
 
 async function loadNativeMascots(){
