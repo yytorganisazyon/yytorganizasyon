@@ -70,12 +70,16 @@
       {
         "name": "Şut - Penaltı",
         "src": "/assets/yyt/1798075239984-i60elj6.png"
+      },
+      {
+        "name": "Ayak Dartı",
+        "src": "/assets/yyt/1798076053970-78mddga.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T01:33:52.687Z",
+  "_lastUpdated": "2026-12-24T01:34:18.503Z",
   "serviceTexts": {},
   "serviceImageNames": {}
 }
