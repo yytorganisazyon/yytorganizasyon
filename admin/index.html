@@ -68,7 +68,7 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 <label for="customItems">Ana sayfada görünecek alt hizmetler (her satıra bir tane)</label><textarea id="customItems" rows="4" style="width:100%;border:1px solid #cfc2df;border-radius:10px;padding:12px;font:inherit" placeholder="Örneğin: Sumo&#10;Gladyatör&#10;Rodeo"></textarea><label for="customLink">Detay bağlantısı (isteğe bağlı)</label><input id="customLink" placeholder="/hizmetler/maskot-animasyon.html">
 <button id="addCustomService">Yeni hizmeti ekle</button>
 <h2 style="margin-top:24px">Eklediğim hizmetler</h2><div id="customServiceCards" class="gallery"></div>
-</section><section class="panel" id="allServicesPanel"><h2>Bütün Hizmetler – Fotoğraf Yönetimi</h2><p>Mevcut fotoğrafları gör, tek tek kaldır veya değiştir. Yeni hizmet görselleri ekle. Değişiklikler GitHub'a kaydedilir; siteden kaldırılan orijinal fotoğraflar geri getirilebilir.</p>
+</section><section class="panel" id="allServicesPanel"><h2>Bütün Hizmetler – Fotoğraf Yönetimi</h2><p id="robotUploadHelp" style="display:none;padding:12px;background:#f1e8ff;border-left:4px solid #7734ba;border-radius:8px"><strong>Robotlar ve Dev Kuklalar:</strong> Gönderdiğiniz sarı robot, kırmızı-beyaz dev kukla ve rengârenk dev kukla fotoğraflarını aşağıdaki <strong>Mevcut fotoğraflar</strong> bölümündeki eşleşen kartlara <strong>Fotoğrafı Değiştir</strong> seçeneğiyle yükleyebilirsiniz. Böylece başlıklar ve açıklamalar korunur.</p><p>Mevcut fotoğrafları gör, tek tek kaldır veya değiştir. Yeni hizmet görselleri ekle. Değişiklikler GitHub'a kaydedilir; siteden kaldırılan orijinal fotoğraflar geri getirilebilir.</p>
 <label for="serviceSelect">Hizmet kategorisi</label>
 <select id="serviceSelect">
 <option value="interaktif-oyunlar">İnteraktif Oyunlar</option><option value="sisme-parkurlar">Şişme Oyun Parkurları</option><option value="maskot-animasyon">Maskotlarımız</option><option value="sahne-gosterileri">Sahne Gösterileri</option><option value="eglenceli-yarismalar">Eğlenceli Yarışmalar</option><option value="geleneksel-etkinlikler">Geleneksel Etkinlikler</option><option value="atolyeler-ikramlar">Atölyeler ve İkramlar</option><option value="robotlar-dev-kuklalar">Robotlar ve Dev Kuklalar</option>
@@ -95,6 +95,8 @@ async function api(path,method="GET",body){
 }
 const utf8b64=t=>{let bytes=new TextEncoder().encode(t),v="";for(let i=0;i<bytes.length;i+=8192)v+=String.fromCharCode(...bytes.subarray(i,i+8192));return btoa(v)};
 const fromBase64=t=>new TextDecoder().decode(Uint8Array.from(atob(t),c=>c.charCodeAt(0)));
+const requestedService=new URLSearchParams(location.search).get("service");
+if(requestedService&&[...$("serviceSelect").options].some(option=>option.value===requestedService))$("serviceSelect").value=requestedService;
 async function refresh(){
  const res=await api(CONFIG+"?ref=main");cfg=JSON.parse(fromBase64(res.content.replace(/\s/g,"")));cfg.images||={};cfg.mascots||=[];cfg.hiddenMascots||=[];cfg.hiddenServiceImages||=[];cfg.serviceImageOverrides||={};cfg.serviceImageNames||={};cfg.extraServiceImages||={};cfg.hiddenServices||=[];cfg.customServices||=[];cfg.serviceTexts||={};cfgSha=res.sha;await loadNativeMascots();render();renderServiceCards();renderHomeBoxes();renderDedicatedUploads();await loadServiceImages();
 }
@@ -277,9 +279,15 @@ function updateServiceCategory(){
  // Mascot management belongs only to Mascots, not to other categories.
  $("mascotManagementPanel").classList.toggle("hidden",slug!=="maskot-animasyon");
 }
+function robotUploadHelpVisibility(){
+ const slug=$("serviceSelect").value;
+ const help=$("robotUploadHelp");
+ if(help)help.style.display=slug==="robotlar-dev-kuklalar"?"block":"none";
+}
 async function loadServiceImages(){
  const slug=$("serviceSelect").value;
  updateServiceCategory();
+ robotUploadHelpVisibility();
  $("serviceExisting").textContent="Fotoğraflar yükleniyor…";
  try{
  const r=await fetch("/hizmetler/"+slug+".html",{cache:"no-store"});
