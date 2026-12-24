@@ -64,6 +64,10 @@
       {
         "name": "Miki Mini parkur",
         "src": "/assets/yyt/1798076014638-vqfr6yr.png"
+      },
+      {
+        "name": "Minions Çift Kaydıraklı",
+        "src": "/assets/yyt/1798076191792-xjdgd9i.png"
       }
     ],
     "interaktif-oyunlar": [
@@ -79,7 +83,7 @@
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T01:34:18.503Z",
+  "_lastUpdated": "2026-12-24T01:36:36.524Z",
   "serviceTexts": {},
   "serviceImageNames": {}
 }
