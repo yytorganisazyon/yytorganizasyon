@@ -17,7 +17,11 @@
       #yyt-photo-viewer .yyt-photo-prev{left:8px}
       #yyt-photo-viewer .yyt-photo-next{right:8px}
       #yyt-photo-viewer .yyt-photo-nav[hidden]{display:none!important}
-      #yyt-photo-viewer .yyt-caption{position:absolute;bottom:14px;left:16px;right:16px;text-align:center;font:14px system-ui;color:#f3eafa;max-height:40px;overflow:hidden}
+      #yyt-photo-viewer .yyt-caption{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(92%,800px);text-align:center;font:600 15px/1.45 system-ui;color:#f3eafa;max-height:28vh;overflow-y:auto;background:rgba(12,11,28,.85);border-radius:13px;padding:11px 14px;z-index:4}
+      #yyt-photo-viewer .yyt-caption strong{display:block;font-size:17px;margin-bottom:3px}
+      #yyt-photo-viewer .yyt-caption p{font:400 14px/1.48 system-ui;margin:4px 0 0}
+      #yyt-photo-viewer.yyt-has-description{padding-bottom:min(30vh,215px)}
+      @media(max-width:550px){#yyt-photo-viewer.yyt-has-description{padding-bottom:min(34vh,240px)}#yyt-photo-viewer .yyt-caption{max-height:30vh;font-size:13px;padding:9px 12px}#yyt-photo-viewer .yyt-caption strong{font-size:15px}#yyt-photo-viewer .yyt-caption p{font-size:13px}}
       main img:not(.yyt-ignore-zoom), #hizmetler img.service-photo, #dashboard img{cursor:zoom-in}
       #hizmetler .grid>article img.service-photo{position:relative!important;z-index:20!important;pointer-events:auto!important}
       body.yyt-viewer-open{overflow:hidden!important}
@@ -51,14 +55,19 @@
       const src=img.currentSrc||img.getAttribute("src");if(!src)return;
       watermark.style.display=isMascotPage()?"block":"none";
       big.src=src;big.alt=img.alt||"Maskot fotoğrafı";
-      caption.textContent=img.closest("figure")?.querySelector("figcaption")?.textContent||img.alt||"Maskot";
+      const name=img.closest("figure")?.querySelector("figcaption")?.textContent||img.alt||"Fotoğraf";
+      const description=(img.dataset.yytDescription||"").trim();
+      caption.replaceChildren();
+      const heading=document.createElement("strong");heading.textContent=name;caption.append(heading);
+      if(description){const detail=document.createElement("p");detail.textContent=description;caption.append(detail);}
+      dialog.classList.toggle("yyt-has-description",!!description);
       if(src.startsWith("data:")){original.style.display="none";original.removeAttribute("href")}
       else{original.style.display="";original.href=src}
       setZoom(1);prev.hidden=next.hidden=slides.length<2;
     }
     function step(direction){if(!slides.length)return;active=(active+direction+slides.length)%slides.length;showSlide(slides[active]);}
     function setZoom(v){scale=v;big.classList.toggle("yyt-zoomed",v>1);big.style.transform=v>1?"scale("+v+")":"";zoom.textContent=v>1?"Sığdır":"Yakınlaştır";}
-    function hide(){dialog.classList.remove("yyt-visible");document.body.classList.remove("yyt-viewer-open");big.removeAttribute("src");slides=[];setZoom(1);lastFocus?.focus?.();}
+    function hide(){dialog.classList.remove("yyt-visible","yyt-has-description");document.body.classList.remove("yyt-viewer-open");big.removeAttribute("src");slides=[];setZoom(1);lastFocus?.focus?.();}
     function open(img){
       lastFocus=img;
       if(isServicePage()){
