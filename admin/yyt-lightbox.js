@@ -17,11 +17,11 @@
       #yyt-photo-viewer .yyt-photo-prev{left:8px}
       #yyt-photo-viewer .yyt-photo-next{right:8px}
       #yyt-photo-viewer .yyt-photo-nav[hidden]{display:none!important}
-      #yyt-photo-viewer .yyt-caption{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(92%,800px);text-align:center;font:600 15px/1.45 system-ui;color:#f3eafa;max-height:28vh;overflow-y:auto;background:rgba(12,11,28,.85);border-radius:13px;padding:11px 14px;z-index:4}
-      #yyt-photo-viewer .yyt-caption strong{display:block;font-size:17px;margin-bottom:3px}
-      #yyt-photo-viewer .yyt-caption p{font:400 14px/1.48 system-ui;margin:4px 0 0}
-      #yyt-photo-viewer.yyt-has-description{padding-bottom:min(30vh,215px)}
-      @media(max-width:550px){#yyt-photo-viewer.yyt-has-description{padding-bottom:min(34vh,240px)}#yyt-photo-viewer .yyt-caption{max-height:30vh;font-size:13px;padding:9px 12px}#yyt-photo-viewer .yyt-caption strong{font-size:15px}#yyt-photo-viewer .yyt-caption p{font-size:13px}}
+      #yyt-photo-viewer .yyt-caption{position:absolute;bottom:12px;left:50%;transform:translateX(-50%);width:min(95%,940px);text-align:center;font:600 20px/1.6 system-ui;color:#fff;max-height:37vh;overflow-y:auto;background:rgba(5,7,19,.97);border:2px solid rgba(255,255,255,.27);border-radius:16px;padding:17px 22px;z-index:4;box-shadow:0 10px 30px #000b}
+      #yyt-photo-viewer .yyt-caption strong{display:block;font-size:clamp(22px,3vw,29px);font-weight:900;line-height:1.3;margin-bottom:8px;color:#fff}
+      #yyt-photo-viewer .yyt-caption p{font:600 19px/1.65 system-ui;margin:5px 0 0;color:#fff;letter-spacing:.01em}
+      #yyt-photo-viewer.yyt-has-description{padding-bottom:min(39vh,300px)}
+      @media(max-width:550px){#yyt-photo-viewer.yyt-has-description{padding-bottom:min(43vh,330px)}#yyt-photo-viewer .yyt-caption{width:97%;max-height:40vh;padding:15px 13px;border-radius:13px;font-size:20px}#yyt-photo-viewer .yyt-caption strong{font-size:23px;margin-bottom:7px}#yyt-photo-viewer .yyt-caption p{font-size:18px;line-height:1.6;font-weight:600}}
       main img:not(.yyt-ignore-zoom), #hizmetler img.service-photo, #dashboard img{cursor:zoom-in}
       #hizmetler .grid>article img.service-photo{position:relative!important;z-index:20!important;pointer-events:auto!important}
       body.yyt-viewer-open{overflow:hidden!important}
