@@ -76,11 +76,13 @@
     "interaktif-oyunlar": [
       {
         "name": "Şut - Penaltı",
-        "src": "/assets/yyt/1798075239984-i60elj6.png"
+        "src": "/assets/yyt/1798075239984-i60elj6.png",
+        "description": "Şut ve Penaltı Oyunu; katılımcıların futbol topuyla kaleye şut çekerek isabetli gol atmaya çalıştığı interaktif bir etkinliktir. Çocuklar ve yetişkinler sırayla penaltı kullanabilir; okul şenlikleri, spor günleri ve festival alanlarında heyecanlı bir yarışma ortamı oluşturur."
       },
       {
         "name": "Ayak Dartı",
-        "src": "/assets/yyt/1798076053970-78mddga.png"
+        "src": "/assets/yyt/1798076053970-78mddga.png",
+        "description": "Ayak Dartı; katılımcıların topa ayaklarıyla vurarak büyük dart hedefinde puan toplamaya çalıştığı eğlenceli bir beceri oyunudur. Hedefe isabet ettirme, dikkat ve koordinasyonu bir araya getirir. Okul etkinliklerinde, festivallerde ve aile yarışmalarında kullanılabilir."
       }
     ]
   },
@@ -90,6 +92,8 @@
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
-    "sisme-parkurlar:0": "Megaboy Büyük Parkur; bir tırmanma alanı, iki kaydırak ve zıp zıp oyun bölümlerinden oluşur. Çocukların farklı oyun aktivitelerini bir arada deneyimleyebileceği, okul şenlikleri, festivaller ve geniş katılımlı organizasyonlar için uygun bir eğlence alanıdır."
+    "sisme-parkurlar:0": "Megaboy Büyük Parkur; bir tırmanma alanı, iki kaydırak ve zıp zıp oyun bölümlerinden oluşur. Çocukların farklı oyun aktivitelerini bir arada deneyimleyebileceği, okul şenlikleri, festivaller ve geniş katılımlı organizasyonlar için uygun bir eğlence alanıdır.",
+    "interaktif-oyunlar:0": "Sumo Oyunu; katılımcıların yumuşak sumo kostümleri giyerek birbirleriyle eğlenceli mücadele ettiği interaktif bir yarışmadır. Okul şenliklerinde, festivallerde, otel etkinliklerinde ve yetişkin gruplarına yönelik organizasyonlarda keyifli bir rekabet ortamı oluşturur.",
+    "interaktif-oyunlar:1": "Gladyatör Oyunu; katılımcıların yumuşak bir platform üzerinde dengelerini koruyarak birbirleriyle mücadele ettiği hareketli bir oyundur. İki oyuncunun karşılaştığı bu etkinlik, şenliklerde, festivallerde ve grup organizasyonlarında eğlenceli anlar yaşatır."
   }
 }
