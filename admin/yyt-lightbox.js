@@ -17,12 +17,12 @@
       #yyt-photo-viewer .yyt-photo-prev{left:8px}
       #yyt-photo-viewer .yyt-photo-next{right:8px}
       #yyt-photo-viewer .yyt-photo-nav[hidden]{display:none!important}
-      #yyt-photo-viewer .yyt-caption{position:absolute;bottom:8px;left:50%;transform:translateX(-50%);width:min(97%,980px);text-align:left;font:700 24px/1.65 system-ui;color:#fff;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#070a14;border:2px solid #ffffff8c;border-radius:16px;padding:20px 22px;z-index:4;box-shadow:0 10px 32px #000e}
+      #yyt-photo-viewer .yyt-caption{position:absolute;bottom:8dvh;left:50%;transform:translateX(-50%);width:min(97%,980px);text-align:left;font:700 24px/1.65 system-ui;color:#fff;max-height:48dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#070a14;border:2px solid #ffffff8c;border-radius:16px;padding:20px 22px;z-index:4;box-shadow:0 10px 32px #000e}
       #yyt-photo-viewer .yyt-caption strong{display:block;font-size:clamp(28px,4vw,34px);font-weight:900;line-height:1.3;margin-bottom:10px;color:#fff}
       #yyt-photo-viewer .yyt-caption p{font:700 23px/1.65 system-ui;margin:6px 0 0;color:#fff;letter-spacing:0}
       #yyt-photo-viewer.yyt-has-description{padding-bottom:50dvh}
-      @media(max-width:650px){#yyt-photo-viewer.yyt-has-description{padding-bottom:55dvh}#yyt-photo-viewer .yyt-caption{width:98%;max-height:52dvh;padding:16px 17px;border-radius:12px;font-size:25px}#yyt-photo-viewer .yyt-caption strong{font-size:29px;margin-bottom:10px}#yyt-photo-viewer .yyt-caption p{font-size:24px;line-height:1.55;font-weight:700}}
-      @media(max-height:480px){#yyt-photo-viewer.yyt-has-description{padding-bottom:59dvh}#yyt-photo-viewer .yyt-caption{max-height:57dvh;padding:10px 15px}#yyt-photo-viewer .yyt-caption strong{font-size:27px}#yyt-photo-viewer .yyt-caption p{font-size:23px}}
+      @media(max-width:650px){#yyt-photo-viewer.yyt-has-description{padding-bottom:55dvh}#yyt-photo-viewer .yyt-caption{bottom:7dvh;width:98%;max-height:46dvh;padding:16px 17px;border-radius:12px;font-size:25px}#yyt-photo-viewer .yyt-caption strong{font-size:29px;margin-bottom:10px}#yyt-photo-viewer .yyt-caption p{font-size:24px;line-height:1.55;font-weight:700}}
+      @media(max-height:480px){#yyt-photo-viewer.yyt-has-description{padding-bottom:59dvh}#yyt-photo-viewer .yyt-caption{bottom:4dvh;max-height:49dvh;padding:10px 15px}#yyt-photo-viewer .yyt-caption strong{font-size:27px}#yyt-photo-viewer .yyt-caption p{font-size:23px}}
       main img:not(.yyt-ignore-zoom), #hizmetler img.service-photo, #dashboard img{cursor:zoom-in}
       #hizmetler .grid>article img.service-photo{position:relative!important;z-index:20!important;pointer-events:auto!important}
       body.yyt-viewer-open{overflow:hidden!important}
