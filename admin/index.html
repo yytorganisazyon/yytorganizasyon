@@ -14,7 +14,7 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}.item{border:1px solid #e2d5f0;border-radius:12px;padding:12px}.item img{width:100%;height:145px;object-fit:contain;background:#faf8fc}.item strong{display:block;margin-top:6px}.item button{margin-top:6px;width:100%;padding:9px}
 .notice{font-size:13px}.tag{font-size:12px;background:#efe4fa;color:#642a9b;border-radius:8px;padding:4px 8px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:17px}.header{display:block}header .wrap{display:block}h1{font-size:21px}}
-</style></head><body>
+ .yyt-upload-jump{display:block;background:#f1e7fc;border:2px solid #a778d5;border-radius:13px;padding:15px;text-decoration:none;color:#4b187c;font-weight:800;text-align:center;line-height:1.4}.yyt-upload-jump:hover{background:#e5d0fb}#parkurUploadPanel,#interactiveUploadPanel{scroll-margin-top:30px}\n</style></head><body>
 <header><div class="wrap"><div><h1>YYT Animasyon Organizasyon</h1><div>Yönetici Paneli</div></div><a href="/" target="_blank" rel="noopener">Siteyi aç ↗</a></div></header>
 <main>
 <section id="login" class="panel"><h2>Güvenli GitHub bağlantısı</h2><p>Yalnızca site sahibi, kendi GitHub erişim anahtarıyla değişiklik yapabilir. Anahtar bu sayfada kaydedilmez; sekmeyi kapatınca silinir.</p>
@@ -32,6 +32,14 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 </optgroup></select></div><div><label for="photo">Yeni fotoğraf (JPG, PNG, WebP)</label><input type="file" accept="image/jpeg,image/png,image/webp" id="photo"></div></div>
 <img id="slotpreview" class="preview hidden" alt="Seçili görselin önizlemesi"><button id="uploadSlot">Fotoğrafı kaydet ve yayımla</button>
 <button class="secondary" id="resetSlot">Bu alanı eski fotoğrafa döndür</button></section>
+<section class="panel" id="photoUploadShortcuts">
+<h2>Fotoğraflarımı Tek Tek Yükle</h2>
+<p>Hangi hizmete fotoğraf ekleyeceğini seç. Her fotoğrafın altına kendi ürün adını yazabilirsin.</p>
+<div class="grid">
+<a class="yyt-upload-jump" href="#parkurUploadPanel">Şişme Oyun Parkurlarımız – Fotoğraf Ekle</a>
+<a class="yyt-upload-jump" href="#interactiveUploadPanel">İnteraktif Şişme Oyunlarımız – Fotoğraf Ekle</a>
+</div>
+</section>
 <section class="panel" id="parkurUploadPanel">
 <h2>Şişme Oyun Parkurlarımız – Fotoğraf Yükle</h2>
 <p>Maskotlardaki gibi, her parkuru ayrı fotoğraf kutucuğu olarak ekle. Fotoğrafı seç, adını yaz, kaydet. Fotoğraflar parkur sayfasında yan yana görünecek ve büyütülünce sağa sola kaydırılacak.</p>
