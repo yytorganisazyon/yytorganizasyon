@@ -9,9 +9,9 @@
       #yyt-photo-viewer{position:fixed;inset:0;z-index:2147483646;display:none;background:rgba(7,9,23,.96);color:white;align-items:center;justify-content:flex-start;flex-direction:column;padding:60px 12px 14px;gap:0}
       #yyt-photo-viewer.yyt-visible{display:flex}
       #yyt-photo-viewer .yyt-image-viewport{width:100%;height:auto;min-height:0;flex:1 1 auto;overflow:auto;display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y}
-      #yyt-photo-viewer.yyt-has-description .yyt-image-viewport{flex:0 0 auto;height:47dvh;max-height:47dvh}
-      @media(max-width:650px){#yyt-photo-viewer.yyt-has-description .yyt-image-viewport{height:40dvh;max-height:40dvh}}
-      @media(max-height:480px){#yyt-photo-viewer.yyt-has-description .yyt-image-viewport{height:35dvh;max-height:35dvh}}
+      #yyt-photo-viewer.yyt-has-description .yyt-image-viewport{flex:0 0 auto;height:auto;max-height:48dvh;overflow:visible}
+      @media(max-width:650px){#yyt-photo-viewer.yyt-has-description .yyt-image-viewport{height:auto;max-height:42dvh}}
+      @media(max-height:480px){#yyt-photo-viewer.yyt-has-description .yyt-image-viewport{height:auto;max-height:32dvh}}
       #yyt-photo-viewer .yyt-large-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:transform .15s ease;transform-origin:center center}
       #yyt-photo-viewer .yyt-large-img.yyt-zoomed{max-width:none;max-height:none;cursor:zoom-out}
       #yyt-photo-viewer .yyt-photo-toolbar{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
@@ -23,9 +23,9 @@
       #yyt-photo-viewer .yyt-caption{position:static;flex:0 0 auto;transform:none;width:min(97%,980px);text-align:left;font:700 24px/1.65 system-ui;color:#fff;max-height:44dvh;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;background:#070a14;border:2px solid #ffffff8c;border-radius:16px;padding:16px 22px;margin:6px 0 0;z-index:4;box-shadow:0 10px 32px #000e}
       #yyt-photo-viewer .yyt-caption strong{display:block;font-size:clamp(28px,4vw,34px);font-weight:900;line-height:1.3;margin-bottom:10px;color:#fff}
       #yyt-photo-viewer .yyt-caption p{font:700 23px/1.65 system-ui;margin:6px 0 0;color:#fff;letter-spacing:0}
-      #yyt-photo-viewer.yyt-has-description{padding-bottom:14px}
-      @media(max-width:650px){#yyt-photo-viewer.yyt-has-description{padding-bottom:10px}#yyt-photo-viewer .yyt-caption{width:98%;max-height:46dvh;padding:14px 17px;border-radius:12px;font-size:25px}#yyt-photo-viewer .yyt-caption strong{font-size:29px;margin-bottom:10px}#yyt-photo-viewer .yyt-caption p{font-size:24px;line-height:1.55;font-weight:700}}
-      @media(max-height:480px){#yyt-photo-viewer.yyt-has-description{padding-bottom:8px}#yyt-photo-viewer .yyt-caption{max-height:44dvh;padding:10px 15px}#yyt-photo-viewer .yyt-caption strong{font-size:27px}#yyt-photo-viewer .yyt-caption p{font-size:23px}}
+      #yyt-photo-viewer.yyt-has-description{padding-bottom:14px;justify-content:center}#yyt-photo-viewer.yyt-has-description .yyt-large-img{max-height:48dvh}
+      @media(max-width:650px){#yyt-photo-viewer.yyt-has-description{padding-bottom:10px}#yyt-photo-viewer.yyt-has-description .yyt-large-img{max-height:42dvh}#yyt-photo-viewer .yyt-caption{width:98%;max-height:46dvh;padding:14px 17px;border-radius:12px;font-size:25px}#yyt-photo-viewer .yyt-caption strong{font-size:29px;margin-bottom:10px}#yyt-photo-viewer .yyt-caption p{font-size:24px;line-height:1.55;font-weight:700}}
+      @media(max-height:480px){#yyt-photo-viewer.yyt-has-description{padding-bottom:8px}#yyt-photo-viewer.yyt-has-description .yyt-large-img{max-height:32dvh}#yyt-photo-viewer .yyt-caption{max-height:44dvh;padding:10px 15px}#yyt-photo-viewer .yyt-caption strong{font-size:27px}#yyt-photo-viewer .yyt-caption p{font-size:23px}}
       main img:not(.yyt-ignore-zoom), #hizmetler img.service-photo, #dashboard img{cursor:zoom-in}
       #hizmetler .grid>article img.service-photo{position:relative!important;z-index:20!important;pointer-events:auto!important}
       body.yyt-viewer-open{overflow:hidden!important}
