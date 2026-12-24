@@ -121,5 +121,30 @@
         });
       }
     }
+    // Arrange interactive-game photos without changing their images or descriptions.
+    // Keep Rodeo first, followed by the uploaded Sumo and Gladiator photos.
+    if(slug==="interaktif-oyunlar"){
+      const gallery=document.querySelector("main .yyt-service-gallery, main .gallery");
+      if(gallery){
+        const wanted=[
+          "Rodeo – Yetişkinler ve Çocuklar İçin",
+          "Sumo Güreşi",
+          "Gladyatör Arena",
+          "Şut - Penaltı",
+          "Futbol Sahası",
+          "Ayak Dartı",
+          "Canlı Langırt"
+        ];
+        const cards=[...gallery.children].filter(el=>el.matches("figure,article.tile"));
+        const norm=value=>String(value||"").trim().toLocaleLowerCase("tr");
+        const rank=el=>{
+          const label=norm(el.querySelector("figcaption,h2,h3")?.textContent);
+          const found=wanted.findIndex(name=>norm(name)===label);
+          return found<0?wanted.length:found;
+        };
+        cards.sort((a,b)=>rank(a)-rank(b));
+        cards.forEach(card=>gallery.append(card));
+      }
+    }
   }).catch(e=>console.warn("YYT görsel ayarları yüklenemedi",e));
 })();
