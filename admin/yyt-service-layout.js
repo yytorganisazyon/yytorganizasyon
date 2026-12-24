@@ -30,6 +30,16 @@ function boot(){
  .yyt-service-photo-card img{display:block;width:100%;height:220px;max-height:none;object-fit:contain;background:#faf8fe}
  .yyt-service-photo-card figcaption{font-weight:750;padding:12px 8px;font-size:16px;color:#402258}
  @media(max-width:600px){.yyt-service-gallery{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.yyt-service-photo-card img{height:165px}.yyt-service-photo-card figcaption{font-size:13px}}
+ /* Only Sumo and Gladiator receive larger, full-width image cards. */
+ body.yyt-service-clean.yyt-interactive-page .yyt-service-gallery>figure:nth-child(-n+2){grid-column:span 1}
+ body.yyt-service-clean.yyt-interactive-page .yyt-service-gallery>figure:nth-child(-n+2) img{height:360px;max-height:none;object-fit:contain;object-position:center;background:#faf8fe}
+ body.yyt-service-clean.yyt-interactive-page .yyt-service-gallery>figure:nth-child(-n+2) figcaption{font-size:19px;padding:14px}
+ @media(max-width:650px){
+  body.yyt-service-clean.yyt-interactive-page .yyt-service-gallery>figure:nth-child(-n+2){grid-column:1/-1}
+  body.yyt-service-clean.yyt-interactive-page .yyt-service-gallery>figure:nth-child(-n+2) img{height:320px}
+  body.yyt-service-clean.yyt-interactive-page .yyt-service-gallery>figure:nth-child(-n+2) figcaption{font-size:19px}
+ }
+
  `;
  document.head.append(css);
  const current=location.pathname.split("/").pop().replace(/\.html$/,"");
@@ -38,6 +48,7 @@ function boot(){
  const main=document.querySelector("main");
  if(!main)return;
  if(current==="interaktif-oyunlar"){
+  document.body.classList.add("yyt-interactive-page");
   const gallery=main.querySelector(".gallery");
   if(!gallery)return;
   gallery.classList.add("yyt-service-gallery");
