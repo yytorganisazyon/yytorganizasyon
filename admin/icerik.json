@@ -54,7 +54,8 @@
     "yyt mavi maskot"
   ],
   "hiddenServiceImages": [
-    "interaktif-oyunlar:1"
+    "interaktif-oyunlar:1",
+    "interaktif-oyunlar:0"
   ],
   "serviceImageOverrides": {},
   "extraServiceImages": {
@@ -106,7 +107,7 @@
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T18:25:28.199Z",
+  "_lastUpdated": "2026-12-24T18:27:49.566Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
