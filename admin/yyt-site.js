@@ -84,6 +84,8 @@
       const code=slug+":"+i;
       if((data.hiddenServiceImages||[]).includes(code)){img.closest("figure")?.remove()||img.remove();return;}
       applyImg(img,(data.serviceImageOverrides||{})[code]);
+      const detailed=(data.serviceImageDescriptions||{})[code];
+      if(typeof detailed==="string"&&detailed.trim())img.dataset.yytDescription=detailed.trim();
       const name=(data.serviceImageNames||{})[code];
       if(typeof name==="string"){
         const figure=img.closest("figure");
@@ -112,6 +114,7 @@
           card.dataset.yytExtraGallery="1";
           const image=document.createElement("img");
           image.src=item.src;image.alt=item.name||"Hizmet fotoğrafı";image.loading="lazy";
+          if(typeof item.description==="string"&&item.description.trim())image.dataset.yytDescription=item.description.trim();
           const caption=document.createElement("figcaption");
           caption.textContent=item.name||"Hizmet fotoğrafı";
           card.append(image,caption);gallery.append(card);
