@@ -60,12 +60,16 @@
       {
         "name": "Tek Kaydırak",
         "src": "/assets/yyt/1798066691876-equ1gsv.png"
+      },
+      {
+        "name": "Ayak Dartı",
+        "src": "/assets/yyt/1798075187222-oi7rmbf.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T00:55:37.370Z",
+  "_lastUpdated": "2026-12-24T01:19:52.363Z",
   "serviceTexts": {},
   "serviceImageNames": {}
 }
