@@ -83,12 +83,16 @@
         "name": "Ayak Dartı",
         "src": "/assets/yyt/1798076053970-78mddga.png",
         "description": "Ayak Dartı; katılımcıların topa ayaklarıyla vurarak büyük dart hedefinde puan toplamaya çalıştığı eğlenceli bir beceri oyunudur. Hedefe isabet ettirme, dikkat ve koordinasyonu bir araya getirir. Okul etkinliklerinde, festivallerde ve aile yarışmalarında kullanılabilir."
+      },
+      {
+        "name": "Futbol Sahası",
+        "src": "/assets/yyt/1798136246474-6iv2fco.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T17:36:57.207Z",
+  "_lastUpdated": "2026-12-24T18:17:30.671Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
