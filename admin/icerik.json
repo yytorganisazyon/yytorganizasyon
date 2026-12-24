@@ -62,10 +62,6 @@
         "src": "/assets/yyt/1798066691876-equ1gsv.png"
       },
       {
-        "name": "Ayak Dartı",
-        "src": "/assets/yyt/1798075187222-oi7rmbf.png"
-      },
-      {
         "name": "Miki Mini parkur",
         "src": "/assets/yyt/1798076014638-vqfr6yr.png"
       }
@@ -79,7 +75,7 @@
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T01:33:38.673Z",
+  "_lastUpdated": "2026-12-24T01:33:52.687Z",
   "serviceTexts": {},
   "serviceImageNames": {}
 }
