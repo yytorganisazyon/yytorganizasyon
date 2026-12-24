@@ -41,6 +41,15 @@
         #yyt-photo-viewer.yyt-interactive-feature .yyt-large-img{max-height:50dvh}
         #yyt-photo-viewer.yyt-interactive-feature .yyt-caption{max-height:29dvh}
       }
+      /* Rodeo only: no reserved blank image area between the photo and description. */
+      #yyt-photo-viewer.yyt-rodeo-detail{justify-content:center;gap:0}
+      #yyt-photo-viewer.yyt-rodeo-detail .yyt-image-viewport{flex:0 0 auto;height:auto;min-height:0;max-height:46dvh;overflow:visible;align-items:flex-end}
+      #yyt-photo-viewer.yyt-rodeo-detail .yyt-large-img{max-height:46dvh;display:block}
+      #yyt-photo-viewer.yyt-rodeo-detail .yyt-caption{margin-top:0}
+      @media(max-width:650px){
+        #yyt-photo-viewer.yyt-rodeo-detail .yyt-image-viewport{max-height:42dvh}
+        #yyt-photo-viewer.yyt-rodeo-detail .yyt-large-img{max-height:42dvh}
+      }
       main img:not(.yyt-ignore-zoom), #hizmetler img.service-photo, #dashboard img{cursor:zoom-in}
       #hizmetler .grid>article img.service-photo{position:relative!important;z-index:20!important;pointer-events:auto!important}
       body.yyt-viewer-open{overflow:hidden!important}
@@ -83,13 +92,15 @@
       // These are the two original interactive-game images, not the other gallery entries.
       const isFeaturedInteractive=currentSlug()==="interaktif-oyunlar"&&[...document.querySelectorAll("main .gallery figure img")].slice(0,2).includes(img);
       dialog.classList.toggle("yyt-interactive-feature",isFeaturedInteractive);
+      const isRodeo=currentSlug()==="interaktif-oyunlar"&&name.toLocaleLowerCase("tr").includes("rodeo");
+      dialog.classList.toggle("yyt-rodeo-detail",isRodeo);
       if(src.startsWith("data:")){original.style.display="none";original.removeAttribute("href")}
       else{original.style.display="";original.href=src}
       setZoom(1);prev.hidden=next.hidden=slides.length<2;
     }
     function step(direction){if(!slides.length)return;active=(active+direction+slides.length)%slides.length;showSlide(slides[active]);}
     function setZoom(v){scale=v;big.classList.toggle("yyt-zoomed",v>1);big.style.transform=v>1?"scale("+v+")":"";zoom.textContent=v>1?"Sığdır":"Yakınlaştır";}
-    function hide(){dialog.classList.remove("yyt-visible","yyt-has-description","yyt-interactive-feature");document.body.classList.remove("yyt-viewer-open");big.removeAttribute("src");slides=[];setZoom(1);lastFocus?.focus?.();}
+    function hide(){dialog.classList.remove("yyt-visible","yyt-has-description","yyt-interactive-feature","yyt-rodeo-detail");document.body.classList.remove("yyt-viewer-open");big.removeAttribute("src");slides=[];setZoom(1);lastFocus?.focus?.();}
     function open(img){
       lastFocus=img;
       if(isServicePage()){
