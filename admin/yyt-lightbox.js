@@ -74,11 +74,11 @@
     prev.textContent="❮";next.textContent="❯";prev.setAttribute("aria-label","Önceki fotoğraf");next.setAttribute("aria-label","Sonraki fotoğraf");
     dialog.append(toolbar,viewport,watermark,prev,next,caption);document.body.append(dialog);
     let lastFocus=null,scale=1,slides=[],active=0,touchX=null,touchY=null;
-    const serviceSlugs=["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar"];
+    const serviceSlugs=["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar"];
     const currentSlug=()=>location.pathname.split("/").pop().replace(/\.html$/,"");
     const isServicePage=()=>serviceSlugs.includes(currentSlug());
     const isMascotPage=()=>currentSlug()==="maskot-animasyon";
-    const visiblePhoto=img=>img&&img.getClientRects().length>0&&img.closest("figure")?.style.display!=="none"&&!img.closest("[data-yyt-hidden-mascot]")&&!img.closest("[hidden]");
+    const visiblePhoto=img=>img&&!img.src.startsWith("data:image/gif")&&img.getClientRects().length>0&&img.closest("figure")?.style.display!=="none"&&!img.closest("[data-yyt-hidden-mascot]")&&!img.closest("[hidden]");
     function showSlide(img){
       const src=img.currentSrc||img.getAttribute("src");if(!src)return;
       watermark.style.display=isMascotPage()?"block":"none";
@@ -134,7 +134,7 @@
           return;
         }
       }
-      if(img.closest("#yyt-photo-viewer")||img.classList.contains("yyt-ignore-zoom"))return;
+      if(img.src.startsWith("data:image/gif")||img.closest("#yyt-photo-viewer")||img.classList.contains("yyt-ignore-zoom"))return;
       e.preventDefault();e.stopImmediatePropagation();e.stopPropagation();open(img);
     },true);
   }
