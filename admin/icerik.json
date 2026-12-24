@@ -91,12 +91,16 @@
       {
         "name": "Canlı Langırt",
         "src": "/assets/yyt/1798136288304-o2vt0ij.png"
+      },
+      {
+        "name": "Gladyatör Arena",
+        "src": "/assets/yyt/1798136356758-2odfch2.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T18:18:13.643Z",
+  "_lastUpdated": "2026-12-24T18:19:20.055Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
