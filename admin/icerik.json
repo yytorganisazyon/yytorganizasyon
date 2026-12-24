@@ -1,7 +1,8 @@
 {
   "images": {
     "kart-3": "/assets/yyt/1798065444136-onwq60b.png",
-    "kart-2": "/assets/yyt/1798071528913-58l4hjm.png"
+    "kart-2": "/assets/yyt/1798071528913-58l4hjm.png",
+    "kart-1": "/assets/yyt/1798073733867-4j5sl4k.png"
   },
   "mascots": [
     {
@@ -64,7 +65,7 @@
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T00:18:52.640Z",
+  "_lastUpdated": "2026-12-24T00:55:37.370Z",
   "serviceTexts": {},
   "serviceImageNames": {}
 }
