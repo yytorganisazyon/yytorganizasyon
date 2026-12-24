@@ -65,11 +65,17 @@
         "name": "Ayak Dartı",
         "src": "/assets/yyt/1798075187222-oi7rmbf.png"
       }
+    ],
+    "interaktif-oyunlar": [
+      {
+        "name": "Şut - Penaltı",
+        "src": "/assets/yyt/1798075239984-i60elj6.png"
+      }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T01:19:52.363Z",
+  "_lastUpdated": "2026-12-24T01:20:44.182Z",
   "serviceTexts": {},
   "serviceImageNames": {}
 }
