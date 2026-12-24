@@ -37,7 +37,19 @@ function boot(){
  document.body.classList.add("yyt-service-clean");
  const main=document.querySelector("main");
  if(!main)return;
- if(current==="interaktif-oyunlar")return; // Existing image grid is already a gallery.
+ if(current==="interaktif-oyunlar"){
+  const gallery=main.querySelector(".gallery");
+  if(!gallery)return;
+  gallery.classList.add("yyt-service-gallery");
+  [...gallery.querySelectorAll("article.tile")].forEach(tile=>{
+   const img=tile.querySelector("img");if(!img)return;
+   const fig=document.createElement("figure");fig.className="yyt-service-photo-card";
+   const caption=document.createElement("figcaption");
+   caption.textContent=tile.querySelector("h2,h3")?.textContent?.trim()||img.alt||"Oyun";
+   fig.append(img,caption);tile.replaceWith(fig);
+  });
+  return;
+ }
  const oldPhoto=main.querySelector(".hero-grid figure.photo");
  const section=document.createElement("section");
  section.className="panel yyt-service-generated";
