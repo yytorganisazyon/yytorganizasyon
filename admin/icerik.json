@@ -59,15 +59,18 @@
     "sisme-parkurlar": [
       {
         "name": "Tek Kaydırak",
-        "src": "/assets/yyt/1798066691876-equ1gsv.png"
+        "src": "/assets/yyt/1798066691876-equ1gsv.png",
+        "description": "Tek Kaydırak, çocukların kayma eğlencesini yaşayabileceği şişme oyun ekipmanıdır. Doğum günleri, okul etkinlikleri ve çocuk şenlikleri için tercih edilebilecek eğlenceli bir seçenektir."
       },
       {
         "name": "Miki Mini parkur",
-        "src": "/assets/yyt/1798076014638-vqfr6yr.png"
+        "src": "/assets/yyt/1798076014638-vqfr6yr.png",
+        "description": "Miki Mini Parkur, sevimli karakter teması ve renkli görünümüyle özellikle küçük yaş gruplarının ilgisini çeken bir oyun alanıdır. Doğum günü organizasyonlarında, anaokulu etkinliklerinde ve çocuk şenliklerinde kullanılabilir."
       },
       {
         "name": "Minions Çift Kaydıraklı",
-        "src": "/assets/yyt/1798076191792-xjdgd9i.png"
+        "src": "/assets/yyt/1798076191792-xjdgd9i.png",
+        "description": "Minions Çift Kaydıraklı Parkur, renkli karakter teması ve iki kaydırağıyla çocukların ilgisini çeken bir eğlence alanıdır. Okul şenliklerinde, doğum günlerinde ve çeşitli çocuk organizasyonlarında kullanılabilir."
       }
     ],
     "interaktif-oyunlar": [
@@ -85,5 +88,8 @@
   "customServices": [],
   "_lastUpdated": "2026-12-24T17:36:57.207Z",
   "serviceTexts": {},
-  "serviceImageNames": {}
+  "serviceImageNames": {},
+  "serviceImageDescriptions": {
+    "sisme-parkurlar:0": "Megaboy Büyük Parkur; bir tırmanma alanı, iki kaydırak ve zıp zıp oyun bölümlerinden oluşur. Çocukların farklı oyun aktivitelerini bir arada deneyimleyebileceği, okul şenlikleri, festivaller ve geniş katılımlı organizasyonlar için uygun bir eğlence alanıdır."
+  }
 }
