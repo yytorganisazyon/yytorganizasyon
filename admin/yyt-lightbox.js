@@ -9,6 +9,9 @@
       #yyt-photo-viewer{position:fixed;inset:0;z-index:2147483646;display:none;background:rgba(7,9,23,.96);color:white;align-items:center;justify-content:flex-start;flex-direction:column;padding:60px 12px 14px;gap:0}
       #yyt-photo-viewer.yyt-visible{display:flex}
       #yyt-photo-viewer .yyt-image-viewport{width:100%;height:auto;min-height:0;flex:1 1 auto;overflow:auto;display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y}
+      #yyt-photo-viewer.yyt-has-description .yyt-image-viewport{flex:0 0 auto;height:47dvh;max-height:47dvh}
+      @media(max-width:650px){#yyt-photo-viewer.yyt-has-description .yyt-image-viewport{height:40dvh;max-height:40dvh}}
+      @media(max-height:480px){#yyt-photo-viewer.yyt-has-description .yyt-image-viewport{height:35dvh;max-height:35dvh}}
       #yyt-photo-viewer .yyt-large-img{max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;transition:transform .15s ease;transform-origin:center center}
       #yyt-photo-viewer .yyt-large-img.yyt-zoomed{max-width:none;max-height:none;cursor:zoom-out}
       #yyt-photo-viewer .yyt-photo-toolbar{position:absolute;top:12px;right:12px;display:flex;gap:8px;z-index:2}
