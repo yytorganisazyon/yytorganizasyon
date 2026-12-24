@@ -16,6 +16,7 @@ function boot(){
  #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/eglenceli-yarismalar.html"]{order:5}
  #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/geleneksel-etkinlikler.html"]{order:6}
  #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/atolyeler-ikramlar.html"]{order:7}
+ #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/robotlar-dev-kuklalar.html"]{order:8}
  #hizmetler .grid>article.yyt-service-clickable.yyt-managed-service{order:8}
  #hizmetler .grid>article.yyt-service-clickable h3{margin:12px!important}
  #hizmetler .grid>article.yyt-service-clickable img{cursor:pointer}
