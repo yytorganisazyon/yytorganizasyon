@@ -64,6 +64,10 @@
       {
         "name": "Ayak Dartı",
         "src": "/assets/yyt/1798075187222-oi7rmbf.png"
+      },
+      {
+        "name": "Miki Mini parkur",
+        "src": "/assets/yyt/1798076014638-vqfr6yr.png"
       }
     ],
     "interaktif-oyunlar": [
@@ -75,7 +79,7 @@
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T01:20:44.182Z",
+  "_lastUpdated": "2026-12-24T01:33:38.673Z",
   "serviceTexts": {},
   "serviceImageNames": {}
 }
