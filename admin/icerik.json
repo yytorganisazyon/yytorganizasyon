@@ -102,12 +102,16 @@
       {
         "name": "Sumo Güreşi",
         "src": "/assets/yyt/1798136725200-82jv2sv.jpg"
+      },
+      {
+        "name": "Rodeo",
+        "src": "/assets/yyt/1798138573431-xv9cttb.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T18:27:49.566Z",
+  "_lastUpdated": "2026-12-24T18:56:18.129Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
