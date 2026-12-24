@@ -172,8 +172,8 @@ async function run(fn){const buttons=[...document.querySelectorAll("button")];bu
 
 
 const homeDefaults={
-"interaktif-oyunlar":{title:"İnteraktif Oyunlar",description:"Rodeo, canlı langırt, sumo, gladyatör, ayak dartı ve penaltı.",items:["Sumo","Gladyatör Parkuru","Rodeo","Canlı Langırt","Ayak Dartı","Penaltı"]},
-"sisme-parkurlar":{title:"Şişme Oyun Parkurları",description:"Büyük macera parkurları, engelli parkurlar ve şişme kaydıraklar.",items:["Büyük macera parkurları","Engelli şişme parkurlar","Şişme kaydıraklar","Temalı şişme oyun alanları"]},
+"interaktif-oyunlar":{title:"İnteraktif Şişme Oyunlarımız",description:"Rodeo, canlı langırt, sumo, gladyatör, ayak dartı ve penaltı.",items:["Sumo","Gladyatör Parkuru","Rodeo","Canlı Langırt","Ayak Dartı","Penaltı"]},
+"sisme-parkurlar":{title:"Şişme Oyun Parkurlarımız",description:"Büyük macera parkurları, engelli parkurlar ve şişme kaydıraklar.",items:["Büyük macera parkurları","Engelli şişme parkurlar","Şişme kaydıraklar","Temalı şişme oyun alanları"]},
 "maskot-animasyon":{title:"Maskotlarımız",description:"Sevimli maskotlarımızı keşfedin. Fotoğraflarına dokunarak tek tek inceleyin.",items:["Sevimli Tavşan","Ayıcık Maskot","Sarı Mavi Maskot","Civciv","Sonicc","İnek","Ördek","Haşhaş Kafa","Aşçı","Miki Mine","Miki"]},
 "sahne-gosterileri":{title:"Sahne Gösterileri",description:"Zeybek, halk oyunları, davul şov, kaşık ve kılıç kalkan.",items:["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"]},
 "eglenceli-yarismalar":{title:"Eğlenceli Yarışmalar",description:"Halat çekme, çuval yarışı ve aile oyunları.",items:["Halat çekme","Çuval yarışı","Takım ve aile yarışmaları","Çocuk oyunları"]},
@@ -241,7 +241,7 @@ $("addCustomService").onclick=()=>run(async()=>{
  $("customName").value="";$("customDescription").value="";$("customLink").value="";$("customItems").value="";$("customPhoto").value="";
  say("Yeni hizmet kartı ana sayfaya eklendi.");
 });
-const serviceLabels={"interaktif-oyunlar":"İnteraktif Oyunlar","sisme-parkurlar":"Şişme Oyun Parkurları","maskot-animasyon":"Maskotlarımız","sahne-gosterileri":"Sahne Gösterileri","eglenceli-yarismalar":"Eğlenceli Yarışmalar","geleneksel-etkinlikler":"Geleneksel Etkinlikler","atolyeler-ikramlar":"Atölyeler ve İkramlar"};
+const serviceLabels={"interaktif-oyunlar":"İnteraktif Şişme Oyunlarımız","sisme-parkurlar":"Şişme Oyun Parkurlarımız","maskot-animasyon":"Maskotlarımız","sahne-gosterileri":"Sahne Gösterileri","eglenceli-yarismalar":"Eğlenceli Yarışmalar","geleneksel-etkinlikler":"Geleneksel Etkinlikler","atolyeler-ikramlar":"Atölyeler ve İkramlar"};
 const imageName=(img,i)=>img.getAttribute("alt")||"Fotoğraf "+(i+1);
 function updateServiceCategory(){
  const slug=$("serviceSelect").value,label=serviceLabels[slug]||"Hizmet";
