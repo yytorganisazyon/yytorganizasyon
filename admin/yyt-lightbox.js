@@ -26,6 +26,21 @@
       #yyt-photo-viewer.yyt-has-description{padding-bottom:14px;justify-content:center}#yyt-photo-viewer.yyt-has-description .yyt-large-img{max-height:48dvh}
       @media(max-width:650px){#yyt-photo-viewer.yyt-has-description{padding-bottom:10px}#yyt-photo-viewer.yyt-has-description .yyt-large-img{max-height:42dvh}#yyt-photo-viewer .yyt-caption{width:98%;max-height:46dvh;padding:14px 17px;border-radius:12px;font-size:25px}#yyt-photo-viewer .yyt-caption strong{font-size:29px;margin-bottom:10px}#yyt-photo-viewer .yyt-caption p{font-size:24px;line-height:1.55;font-weight:700}}
       @media(max-height:480px){#yyt-photo-viewer.yyt-has-description{padding-bottom:8px}#yyt-photo-viewer.yyt-has-description .yyt-large-img{max-height:32dvh}#yyt-photo-viewer .yyt-caption{max-height:44dvh;padding:10px 15px}#yyt-photo-viewer .yyt-caption strong{font-size:27px}#yyt-photo-viewer .yyt-caption p{font-size:23px}}
+      /* Only in the expanded view: Sumo and Gladiator use a taller photo area. */
+      #yyt-photo-viewer.yyt-interactive-feature .yyt-image-viewport{flex:0 0 auto;height:61dvh;max-height:61dvh;overflow:hidden}
+      #yyt-photo-viewer.yyt-interactive-feature .yyt-large-img{max-height:61dvh;width:auto;max-width:100%;object-fit:contain}
+      #yyt-photo-viewer.yyt-interactive-feature .yyt-caption{max-height:24dvh}
+      @media(max-width:650px){
+        #yyt-photo-viewer.yyt-interactive-feature{padding-top:54px}
+        #yyt-photo-viewer.yyt-interactive-feature .yyt-image-viewport{height:55dvh;max-height:55dvh}
+        #yyt-photo-viewer.yyt-interactive-feature .yyt-large-img{max-height:55dvh}
+        #yyt-photo-viewer.yyt-interactive-feature .yyt-caption{max-height:30dvh}
+      }
+      @media(max-height:480px){
+        #yyt-photo-viewer.yyt-interactive-feature .yyt-image-viewport{height:50dvh;max-height:50dvh}
+        #yyt-photo-viewer.yyt-interactive-feature .yyt-large-img{max-height:50dvh}
+        #yyt-photo-viewer.yyt-interactive-feature .yyt-caption{max-height:29dvh}
+      }
       main img:not(.yyt-ignore-zoom), #hizmetler img.service-photo, #dashboard img{cursor:zoom-in}
       #hizmetler .grid>article img.service-photo{position:relative!important;z-index:20!important;pointer-events:auto!important}
       body.yyt-viewer-open{overflow:hidden!important}
@@ -65,13 +80,16 @@
       const heading=document.createElement("strong");heading.textContent=name;caption.append(heading);
       if(description){const detail=document.createElement("p");detail.textContent=description;caption.append(detail);}
       dialog.classList.toggle("yyt-has-description",!!description);
+      // These are the two original interactive-game images, not the other gallery entries.
+      const isFeaturedInteractive=currentSlug()==="interaktif-oyunlar"&&[...document.querySelectorAll("main .gallery figure img")].slice(0,2).includes(img);
+      dialog.classList.toggle("yyt-interactive-feature",isFeaturedInteractive);
       if(src.startsWith("data:")){original.style.display="none";original.removeAttribute("href")}
       else{original.style.display="";original.href=src}
       setZoom(1);prev.hidden=next.hidden=slides.length<2;
     }
     function step(direction){if(!slides.length)return;active=(active+direction+slides.length)%slides.length;showSlide(slides[active]);}
     function setZoom(v){scale=v;big.classList.toggle("yyt-zoomed",v>1);big.style.transform=v>1?"scale("+v+")":"";zoom.textContent=v>1?"Sığdır":"Yakınlaştır";}
-    function hide(){dialog.classList.remove("yyt-visible","yyt-has-description");document.body.classList.remove("yyt-viewer-open");big.removeAttribute("src");slides=[];setZoom(1);lastFocus?.focus?.();}
+    function hide(){dialog.classList.remove("yyt-visible","yyt-has-description","yyt-interactive-feature");document.body.classList.remove("yyt-viewer-open");big.removeAttribute("src");slides=[];setZoom(1);lastFocus?.focus?.();}
     function open(img){
       lastFocus=img;
       if(isServicePage()){
