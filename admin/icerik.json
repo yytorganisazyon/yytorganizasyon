@@ -128,12 +128,16 @@
       {
         "name": "Çubukta Waffle İkramı",
         "src": "/assets/yyt/1798163350831-cfoza9b.png"
+      },
+      {
+        "name": "Bardakta Meyveli Waffle İkramı",
+        "src": "/assets/yyt/1798163372439-exx7h3g.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-25T01:49:14.508Z",
+  "_lastUpdated": "2026-12-25T01:49:35.777Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
