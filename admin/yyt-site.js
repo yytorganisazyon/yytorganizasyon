@@ -8,7 +8,14 @@
       document.querySelectorAll("#hizmetler .grid>article").forEach((card,i)=>{
         const slug=keys[i], edit=(data.serviceTexts||{})[slug]||{};
         let cardImage=card.querySelector("img.service-photo");
-        if(!cardImage&&slug==="ahsap-oyunlar"&&imgs["kart-"+(i+1)]?.startsWith("/assets/yyt/")){cardImage=document.createElement("img");cardImage.className="service-photo";cardImage.alt="Ahşap Oyunlar";cardImage.loading="lazy";card.prepend(cardImage)}
+        if(!cardImage&&["ahsap-oyunlar","atolyeler-ikramlar"].includes(slug)&&typeof imgs["kart-"+(i+1)]==="string"&&imgs["kart-"+(i+1)].startsWith("/assets/yyt/")){
+          cardImage=document.createElement("img");
+          cardImage.className="service-photo";
+          cardImage.alt=slug==="atolyeler-ikramlar"?"İkramlıklarımız":"Ahşap Oyunlar";
+          cardImage.loading="lazy";
+          const placeholder=slug==="atolyeler-ikramlar"?card.querySelector(".yyt-ikram-home-cover"):null;
+          if(placeholder)placeholder.replaceWith(cardImage);else card.prepend(cardImage);
+        }
         applyImg(cardImage,imgs["kart-"+(i+1)]);
         if((data.hiddenServices||[]).includes(slug))card.style.display="none";
         const heading=card.querySelector("h3"),description=card.querySelector("p");
@@ -22,7 +29,7 @@
           "sahne-gosterileri":["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"],
           "eglenceli-yarismalar":["Halat çekme","Çuval yarışı","Takım ve aile yarışmaları","Çocuk oyunları"],
           "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
-          "atolyeler-ikramlar":["Darbuka etkinlikleri","Ahşap oyunlar","Popcorn","Pamuk şeker","Çocuk atölyeleri"]
+          "atolyeler-ikramlar":["Pamuk Şeker","Popcorn (Patlamış Mısır)","Çubukta Waffle","Bardakta Meyveli Waffle","Çubukta Patates","Osmanlı Macunu","Osmanlı Ramazan Şerbeti","Limonata","Dondurma"]
         })[slug]||[];
         let list=card.querySelector(".yyt-card-details");
         if(!list){list=document.createElement("ul");list.className="yyt-card-details";list.style.cssText="padding:0 0 0 20px;margin:12px 16px 16px;text-align:left;font-size:14px;line-height:1.6";card.querySelector(".yyt-card-cta")?.before(list);}
