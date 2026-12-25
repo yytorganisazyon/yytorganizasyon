@@ -2,7 +2,8 @@
   "images": {
     "kart-3": "/assets/yyt/1798065444136-onwq60b.png",
     "kart-2": "/assets/yyt/1798071528913-58l4hjm.png",
-    "kart-1": "/assets/yyt/1798133812503-8ap3hx6.png"
+    "kart-1": "/assets/yyt/1798133812503-8ap3hx6.png",
+    "kart-4": "/assets/yyt/1798157731766-qj9i95y.png"
   },
   "mascots": [
     {
@@ -116,7 +117,7 @@
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-24T18:56:18.129Z",
+  "_lastUpdated": "2026-12-25T00:15:35.558Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
