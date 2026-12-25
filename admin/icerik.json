@@ -124,12 +124,16 @@
       {
         "name": "Popcorn (Patlamış Mısır) İkramı",
         "src": "/assets/yyt/1798163335851-l7edewe.png"
+      },
+      {
+        "name": "Çubukta Waffle İkramı",
+        "src": "/assets/yyt/1798163350831-cfoza9b.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-25T01:48:59.798Z",
+  "_lastUpdated": "2026-12-25T01:49:14.508Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
