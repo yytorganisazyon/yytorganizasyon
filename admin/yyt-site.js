@@ -7,7 +7,9 @@
     if(location.pathname==="/" || location.pathname.endsWith("/index.html")){
       document.querySelectorAll("#hizmetler .grid>article").forEach((card,i)=>{
         const slug=keys[i], edit=(data.serviceTexts||{})[slug]||{};
-        applyImg(card.querySelector("img.service-photo"),imgs["kart-"+(i+1)]);
+        let cardImage=card.querySelector("img.service-photo");
+        if(!cardImage&&slug==="ahsap-oyunlar"&&imgs["kart-"+(i+1)]?.startsWith("/assets/yyt/")){cardImage=document.createElement("img");cardImage.className="service-photo";cardImage.alt="Ahşap Oyunlar";cardImage.loading="lazy";card.prepend(cardImage)}
+        applyImg(cardImage,imgs["kart-"+(i+1)]);
         if((data.hiddenServices||[]).includes(slug))card.style.display="none";
         const heading=card.querySelector("h3"),description=card.querySelector("p");
         if(heading&&typeof edit.title==="string")heading.textContent=edit.title;
@@ -18,9 +20,8 @@
           "sisme-parkurlar":["Büyük macera parkurları","Engelli şişme parkurlar","Şişme kaydıraklar","Temalı şişme oyun alanları"],
           "maskot-animasyon":(data.mascots||[]).filter(m=>!(data.hiddenMascots||[]).includes(String(m.name||"").toLocaleLowerCase("tr"))).map(m=>m.name),
           "sahne-gosterileri":["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"],
-          "eglenceli-yarismalar":["Çocuk ve Aile Yarışmaları","Halat Çekme","Çuval Yarışı","Limbo","Balon Yarışmaları","Müzikli Yarışmalar","Takım Yarışmaları"],
-          "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Halk Oyunları Gösterileri","Geleneksel Çocuk Oyunları","Darbuka Atölyesi","Ramazan Etkinlikleri"],
-          "ahsap-oyunlar":["Çivi Futbolu","Dev Jenga","Çek Bırak","Ahşap Hokey","Halka Atma","Hedef Tutturma","Denge Oyunları"],
+          "eglenceli-yarismalar":["Halat çekme","Çuval yarışı","Takım ve aile yarışmaları","Çocuk oyunları"],
+          "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
           "atolyeler-ikramlar":["Darbuka etkinlikleri","Ahşap oyunlar","Popcorn","Pamuk şeker","Çocuk atölyeleri"]
         })[slug]||[];
         let list=card.querySelector(".yyt-card-details");

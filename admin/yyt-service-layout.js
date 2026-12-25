@@ -1,7 +1,7 @@
 /* YYT service catalog layout: clean covers, direct service navigation, gallery-first detail pages. */
 (function(){
 "use strict";
-const slugs=["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","ahsap-oyunlar"];
+const slugs=["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar"];
 function boot(){
  const css=document.createElement("style");
  css.textContent=`
@@ -37,7 +37,6 @@ function boot(){
  document.head.append(css);
  const current=location.pathname.split("/").pop().replace(/\.html$/,"");
  if(!slugs.includes(current)||current==="maskot-animasyon")return;
- if(document.querySelector("main[data-yyt-category-page]"))return;
  document.body.classList.add("yyt-service-clean");
  const main=document.querySelector("main");
  if(!main)return;
