@@ -1,6 +1,6 @@
 /* YYT publicly displayed images edited by the owner's admin panel. */
 (function(){
-  const keys = ["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar"];
+  const keys = ["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar","ahsap-oyunlar"];
   const applyImg = (node, src) => { if(node && typeof src==="string" && src.startsWith("/assets/yyt/")) { node.src=src;node.removeAttribute("onerror"); } };
   fetch("/admin/icerik.json?version="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No config");return r.json()}).then(data=>{
     const imgs=data.images||{};
@@ -18,8 +18,9 @@
           "sisme-parkurlar":["Büyük macera parkurları","Engelli şişme parkurlar","Şişme kaydıraklar","Temalı şişme oyun alanları"],
           "maskot-animasyon":(data.mascots||[]).filter(m=>!(data.hiddenMascots||[]).includes(String(m.name||"").toLocaleLowerCase("tr"))).map(m=>m.name),
           "sahne-gosterileri":["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"],
-          "eglenceli-yarismalar":["Halat çekme","Çuval yarışı","Takım ve aile yarışmaları","Çocuk oyunları"],
-          "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
+          "eglenceli-yarismalar":["Çocuk ve Aile Yarışmaları","Halat Çekme","Çuval Yarışı","Limbo","Balon Yarışmaları","Müzikli Yarışmalar","Takım Yarışmaları"],
+          "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Halk Oyunları Gösterileri","Geleneksel Çocuk Oyunları","Darbuka Atölyesi","Ramazan Etkinlikleri"],
+          "ahsap-oyunlar":["Çivi Futbolu","Dev Jenga","Çek Bırak","Ahşap Hokey","Halka Atma","Hedef Tutturma","Denge Oyunları"],
           "atolyeler-ikramlar":["Darbuka etkinlikleri","Ahşap oyunlar","Popcorn","Pamuk şeker","Çocuk atölyeleri"]
         })[slug]||[];
         let list=card.querySelector(".yyt-card-details");

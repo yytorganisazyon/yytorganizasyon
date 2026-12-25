@@ -1,7 +1,7 @@
 /* YYT service catalog layout: clean covers, direct service navigation, gallery-first detail pages. */
 (function(){
 "use strict";
-const slugs=["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar"];
+const slugs=["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","ahsap-oyunlar"];
 function boot(){
  const css=document.createElement("style");
  css.textContent=`
@@ -13,11 +13,12 @@ function boot(){
  #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/interaktif-oyunlar.html"]{order:2}
  #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/maskot-animasyon.html"]{order:3}
  #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/sahne-gosterileri.html"]{order:5}
- #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/eglenceli-yarismalar.html"]{order:7}
+ #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/eglenceli-yarismalar.html"]{order:9}
  #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/geleneksel-etkinlikler.html"]{order:8}
  #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/atolyeler-ikramlar.html"]{order:6}
  #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/robotlar-dev-kuklalar.html"]{order:4}
- #hizmetler .grid>article.yyt-service-clickable.yyt-managed-service{order:8}
+ #hizmetler .grid>article.yyt-service-clickable[data-service-link="/hizmetler/ahsap-oyunlar.html"]{order:7}
+ #hizmetler .grid>article.yyt-service-clickable.yyt-managed-service{order:10}
  #hizmetler .grid>article.yyt-service-clickable h3{margin:12px!important}
  #hizmetler .grid>article.yyt-service-clickable img{cursor:pointer}
  body.yyt-service-clean main>.crumb,
@@ -36,6 +37,7 @@ function boot(){
  document.head.append(css);
  const current=location.pathname.split("/").pop().replace(/\.html$/,"");
  if(!slugs.includes(current)||current==="maskot-animasyon")return;
+ if(document.querySelector("main[data-yyt-category-page]"))return;
  document.body.classList.add("yyt-service-clean");
  const main=document.querySelector("main");
  if(!main)return;
