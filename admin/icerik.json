@@ -140,12 +140,16 @@
       {
         "name": "Osmanlı Macunu İkramı",
         "src": "/assets/yyt/1798163427974-z9ub62n.png"
+      },
+      {
+        "name": "Osmanlı Ramazan Şerbeti İkramı",
+        "src": "/assets/yyt/1798163450058-am929kc.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-25T01:50:31.437Z",
+  "_lastUpdated": "2026-12-25T01:50:54.423Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
