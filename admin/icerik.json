@@ -120,12 +120,16 @@
       {
         "name": "Pamuk Şeker İkramı",
         "src": "/assets/yyt/1798163264118-iwgisvz.png"
+      },
+      {
+        "name": "Popcorn (Patlamış Mısır) İkramı",
+        "src": "/assets/yyt/1798163335851-l7edewe.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-25T01:47:48.335Z",
+  "_lastUpdated": "2026-12-25T01:48:59.798Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
