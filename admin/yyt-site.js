@@ -107,7 +107,26 @@
           gallery=document.createElement("div");gallery.className="yyt-service-gallery";
           section.append(gallery);main.querySelector("h1")?.after(section);
         }
-        added.forEach(item=>{
+        if(slug==="atolyeler-ikramlar"&&main.querySelector(".yyt-ikram-card")){
+          // Admin uploads are assigned to the nine existing treat cards instead of creating duplicates.
+          const cards=[...main.querySelectorAll(".yyt-ikram-card")];
+          const norm=v=>String(v||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9]+/g," ").trim();
+          const used=new Set();
+          added.forEach((item,i)=>{
+            if(!item||!item.src?.startsWith("/assets/yyt/"))return;
+            let card=cards.find(c=>!used.has(c)&&norm(c.querySelector("figcaption")?.textContent)===norm(item.name));
+            if(!card)card=cards.find(c=>!used.has(c)&&norm(c.querySelector("figcaption")?.textContent).includes(norm(item.name))&&norm(item.name));
+            if(!card)card=cards[i]&&!used.has(cards[i])?cards[i]:cards.find(c=>!used.has(c));
+            if(!card)return;
+            used.add(card);
+            const existing=card.querySelector(".yyt-ikram-placeholder, img");
+            const img=document.createElement("img");
+            img.src=item.src;img.alt=card.querySelector("figcaption")?.textContent||item.name||"İkram fotoğrafı";
+            img.loading="lazy";img.style.cssText="width:100%;height:220px;object-fit:cover;display:block;cursor:zoom-in";
+            img.dataset.yytDescription=item.description||card.querySelector("p")?.textContent||"";
+            existing?.replaceWith(img);
+          });
+        }else added.forEach(item=>{
           if(!item||!item.src?.startsWith("/assets/yyt/"))return;
           const card=document.createElement("figure");
           card.className="yyt-service-photo-card";
