@@ -148,12 +148,16 @@
       {
         "name": "Limonata İkramı",
         "src": "/assets/yyt/1798163468709-dba0qhs.png"
+      },
+      {
+        "name": "Dondurma İkramı",
+        "src": "/assets/yyt/1798163483956-nujuilh.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-25T01:51:12.072Z",
+  "_lastUpdated": "2026-12-25T01:51:28.371Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
