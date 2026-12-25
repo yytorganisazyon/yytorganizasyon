@@ -144,12 +144,16 @@
       {
         "name": "Osmanlı Ramazan Şerbeti İkramı",
         "src": "/assets/yyt/1798163450058-am929kc.png"
+      },
+      {
+        "name": "Limonata İkramı",
+        "src": "/assets/yyt/1798163468709-dba0qhs.png"
       }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-25T01:50:54.423Z",
+  "_lastUpdated": "2026-12-25T01:51:12.072Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
