@@ -115,11 +115,17 @@
         "src": "/assets/yyt/1798138573431-xv9cttb.png",
         "description": "Rodeo oyunu, hem çocuklar hem de yetişkinler için eğlenceli bir denge ve dayanıklılık etkinliğidir. Katılımcılar mekanik boğanın üzerinde mümkün olduğunca uzun süre dengede kalmaya çalışır. Yaş grubuna ve katılımcılara uygun hız ve zorluk ayarıyla okul şenliklerinde, festivallerde, otel etkinliklerinde ve aile organizasyonlarında keyifli bir yarışma ortamı oluşturur."
       }
+    ],
+    "atolyeler-ikramlar": [
+      {
+        "name": "Pamuk Şeker İkramı",
+        "src": "/assets/yyt/1798163264118-iwgisvz.png"
+      }
     ]
   },
   "hiddenServices": [],
   "customServices": [],
-  "_lastUpdated": "2026-12-25T01:42:57.990Z",
+  "_lastUpdated": "2026-12-25T01:47:48.335Z",
   "serviceTexts": {},
   "serviceImageNames": {},
   "serviceImageDescriptions": {
