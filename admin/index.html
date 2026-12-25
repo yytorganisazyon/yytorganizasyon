@@ -38,7 +38,14 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 <div class="grid">
 <a class="yyt-upload-jump" href="#parkurUploadPanel">Şişme Oyun Parkurlarımız – Fotoğraf Ekle</a>
 <a class="yyt-upload-jump" href="#interactiveUploadPanel">İnteraktif Şişme Oyunlarımız – Fotoğraf Ekle</a>
+<a class="yyt-upload-jump" href="#ikramUploadPanel">İkramlıklarımız – 9 Fotoğraf Kutusu</a>
 </div>
+</section>
+<section class="panel" id="ikramUploadPanel" style="scroll-margin-top:25px">
+<h2>İkramlıklarımız – Fotoğraf Yükle</h2>
+<p>Her ikramlık için ayrı kutudan fotoğraf seçip kaydet. Mevcut ürün adı ve açıklaması korunur.</p>
+<div id="ikramPhotoCards" class="gallery" style="grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr))"></div>
+<p><a href="/hizmetler/atolyeler-ikramlar.html" target="_blank" rel="noopener">İkramlıklar sayfasını aç ↗</a></p>
 </section>
 <section class="panel" id="parkurUploadPanel">
 <h2>Şişme Oyun Parkurlarımız – Fotoğraf Yükle</h2>
@@ -307,7 +314,7 @@ function actionButton(card,label,fn,danger=false){const b=document.createElement
 function renderService(){
  const slug=$("serviceSelect").value,root=$("serviceExisting");updateServiceCategory();root.replaceChildren();
  const native=existingServiceImages[slug]||[];
- if(!native.length){root.textContent=(serviceLabels[slug]||"Bu hizmet")+" bölümünde henüz fotoğraf bulunmuyor. Aşağıdan ekleyebilirsin."}
+ if(slug===ikramSlug){const jump=document.createElement("a");jump.className="yyt-upload-jump";jump.href="#ikramUploadPanel";jump.textContent="İkramlıklarımız – 9 ayrı fotoğraf yükleme kutusunu aç";root.append(jump);}else if(!native.length){root.textContent=(serviceLabels[slug]||"Bu hizmet")+" bölümünde henüz fotoğraf bulunmuyor. Aşağıdan ekleyebilirsin."}
  native.forEach(item=>{
   const key=slug+":"+item.index;
   const hidden=cfg.hiddenServiceImages.includes(key);
@@ -358,7 +365,39 @@ $("checkLive").onclick=()=>run(async()=>{
  "⚠️ GitHub güncel ama canlı site eski sürümde. Vercel projesinde Deployments bölümünü kontrol et; yeni dağıtımın 'Ready' olması gerekiyor.";
  say(match?"Canlı site güncel.":"GitHub kaydı yapıldı; Vercel dağıtımı henüz güncel değil.");
 });
+const ikramNames=["Pamuk Şeker İkramı","Popcorn (Patlamış Mısır) İkramı","Çubukta Waffle İkramı","Bardakta Meyveli Waffle İkramı","Çubukta Patates İkramı","Osmanlı Macunu İkramı","Osmanlı Ramazan Şerbeti İkramı","Limonata İkramı","Dondurma İkramı"];
+const ikramSlug="atolyeler-ikramlar";
+const ikramNorm=value=>String(value||"").toLocaleLowerCase("tr-TR").normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/ı/g,"i").replace(/[^a-z0-9]+/g," ").trim().replace(/ ikrami$/,"");
+function renderIkramUploads(){
+ const host=$("ikramPhotoCards");host.replaceChildren();
+ const pictures=cfg.extraServiceImages[ikramSlug]||[];
+ ikramNames.forEach((name,index)=>{
+  const existing=pictures.find(item=>ikramNorm(item.name)===ikramNorm(name));
+  const card=document.createElement("div");card.className="item";
+  const heading=document.createElement("strong");heading.textContent=name;
+  const preview=document.createElement("div");preview.style.cssText="height:155px;display:grid;place-items:center;background:#f8f3fc;border:1px dashed #bba0dd;border-radius:9px;margin-top:10px;overflow:hidden";
+  function show(src){preview.replaceChildren();if(!src){preview.textContent="Fotoğraf henüz yüklenmedi";return;}const img=document.createElement("img");img.src=src;img.alt=name;img.style.cssText="width:100%;height:155px;object-fit:contain";preview.append(img);}
+  show(existing?.src);
+  const label=document.createElement("label");label.htmlFor="ikram-file-"+index;label.textContent="Fotoğraf seç";
+  const input=document.createElement("input");input.id=label.htmlFor;input.type="file";input.accept="image/jpeg,image/png,image/webp";
+  input.onchange=()=>{const file=input.files[0];if(!file){show(existing?.src);return;}const reader=new FileReader();reader.onload=()=>show(String(reader.result));reader.readAsDataURL(file);};
+  card.append(heading,preview,label,input);
+  actionButton(card,existing?"Yeni fotoğrafı kaydet":"Fotoğrafı kaydet ve yayımla",()=>run(async()=>{
+   const src=await upload(input.files[0]);
+   const list=cfg.extraServiceImages[ikramSlug]||[];
+   cfg.extraServiceImages[ikramSlug]=list.filter(item=>ikramNorm(item.name)!==ikramNorm(name));
+   cfg.extraServiceImages[ikramSlug].push({...existing,name,src});
+   await save();say(name+" fotoğrafı GitHub'a kaydedildi ve doğrulandı.");
+  }));
+  if(existing)actionButton(card,"Fotoğrafı kaldır",()=>run(async()=>{
+   if(!confirm(name+" fotoğrafını kaldırmak istiyor musun?"))return;
+   cfg.extraServiceImages[ikramSlug]=(cfg.extraServiceImages[ikramSlug]||[]).filter(item=>ikramNorm(item.name)!==ikramNorm(name));await save();say(name+" fotoğrafı kaldırıldı.");
+  }),true);
+  host.append(card);
+ });
+}
 function renderDedicatedUploads(){
+ renderIkramUploads();
  for(const entry of [
   {slug:"sisme-parkurlar",root:"parkurPhotoCards"},
   {slug:"interaktif-oyunlar",root:"interactivePhotoCards"}
@@ -415,7 +454,7 @@ $("addServiceImage").onclick=()=>run(async()=>{
  await save();renderService();$("newServiceName").value="";$("newServiceFile").value="";
  say("Yeni fotoğraf "+serviceLabels[slug]+" hizmetine eklendi.");
 });
-$("connect").onclick=()=>run(async()=>{token=$("token").value.trim();if(!token)throw Error("Erişim anahtarını gir.");await refresh();$("token").value="";$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");say("Bağlantı başarılı. Fotoğraflarını yönetebilirsin.")});
+$("connect").onclick=()=>run(async()=>{token=$("token").value.trim();if(!token)throw Error("Erişim anahtarını gir.");await refresh();$("token").value="";$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");say("Bağlantı başarılı. Fotoğraflarını yönetebilirsin.");if(location.hash==="#ikramUploadPanel")$("ikramUploadPanel").scrollIntoView()});
 $("logout").onclick=()=>{token="";cfg={images:{},mascots:[]};cfgSha="";$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");say("Bağlantı kapatıldı.")};
 $("slot").onchange=render;
 $("ikramCoverSlot").onclick=()=>{$("slot").value="kart-7";render();$("photo").focus()};
