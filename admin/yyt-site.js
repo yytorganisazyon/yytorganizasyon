@@ -1,6 +1,6 @@
 /* YYT publicly displayed images edited by the owner's admin panel. */
 (function(){
-  const keys = ["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar","ahsap-oyunlar"];
+  const keys = ["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar","ahsap-oyunlar","teknik-ekipman"];
   const applyImg = (node, src) => { if(node && typeof src==="string" && src.startsWith("/assets/yyt/")) { node.src=src;node.removeAttribute("onerror"); } };
   fetch("/admin/icerik.json?version="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No config");return r.json()}).then(data=>{
     const imgs=data.images||{};
@@ -29,6 +29,7 @@
           "sahne-gosterileri":["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"],
           "eglenceli-yarismalar":["Klasik yarışmalar","Yetenek ve beceri yarışmaları","Çocuk ve aile yarışmaları","Yaratıcı atölyeler"],
           "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
+          "teknik-ekipman":["Sahne Temini","LED Ekran Temini","Ses Sistemi Temini","Sis Makinesi ve Sis Efekti","Kuru Buz Efekti"],
           "atolyeler-ikramlar":["Pamuk Şeker","Popcorn (Patlamış Mısır)","Çubukta Waffle","Bardakta Meyveli Waffle","Çubukta Patates","Osmanlı Macunu","Osmanlı Ramazan Şerbeti","Limonata","Dondurma"]
         })[slug]||[];
         let list=card.querySelector(".yyt-card-details");
@@ -61,7 +62,7 @@
       const h=main?.querySelector("h1"),lead=main?.querySelector(".lead");
       if(h&&typeof edit.title==="string")h.textContent=edit.title;
       if(lead&&typeof edit.description==="string")lead.textContent=edit.description;
-      if(!["robotlar-dev-kuklalar","eglenceli-yarismalar"].includes(slug))applyImg(main?.querySelector(".hero-grid .photo img, .yyt-service-photo-card img"),imgs["kapak-"+slug]);
+      if(!["robotlar-dev-kuklalar","eglenceli-yarismalar","teknik-ekipman"].includes(slug))applyImg(main?.querySelector(".hero-grid .photo img, .yyt-service-photo-card img"),imgs["kapak-"+slug]);
       if(slug==="interaktif-oyunlar"){
         const pics=main?.querySelectorAll(".gallery .tile img");
         applyImg(pics?.[0],imgs.sumo);
@@ -94,7 +95,7 @@
       if((data.hiddenServiceImages||[]).includes(code)){img.closest("figure")?.remove()||img.remove();return;}
       applyImg(img,(data.serviceImageOverrides||{})[code]);
       const detailed=(data.serviceImageDescriptions||{})[code];
-      if(typeof detailed==="string"&&detailed.trim()){img.dataset.yytDescription=detailed.trim();if(slug==="robotlar-dev-kuklalar"){const p=img.closest("figure")?.querySelector("p");if(p)p.textContent=detailed.trim();}}
+      if(typeof detailed==="string"&&detailed.trim()){img.dataset.yytDescription=detailed.trim();if(["robotlar-dev-kuklalar","teknik-ekipman"].includes(slug)){const p=img.closest("figure")?.querySelector("p");if(p)p.textContent=detailed.trim();}}
       const name=(data.serviceImageNames||{})[code];
       if(typeof name==="string"){
         const figure=img.closest("figure");
