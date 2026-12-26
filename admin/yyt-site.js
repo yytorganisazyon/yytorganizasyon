@@ -145,7 +145,14 @@
           if(typeof item.description==="string"&&item.description.trim())image.dataset.yytDescription=item.description.trim();
           const caption=document.createElement("figcaption");
           caption.textContent=item.name||"Hizmet fotoğrafı";
-          card.append(image,caption);gallery.append(card);
+          card.append(image,caption);
+          if(slug==="ahsap-oyunlar" && item.description?.trim()){
+            const description=document.createElement("p");
+            description.className="yyt-wood-game-description";
+            description.textContent=item.description.trim();
+            card.append(description);
+          }
+          gallery.append(card);
         });
       }
     }

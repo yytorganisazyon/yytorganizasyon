@@ -158,6 +158,38 @@
         "name": "Dondurma İkramı",
         "src": "/assets/yyt/1798163483956-nujuilh.png"
       }
+    ],
+    "ahsap-oyunlar": [
+      {
+        "name": "Dev Jenga – Çocuklar ve Yetişkinler",
+        "src": "/assets/yyt/ahsap-dev-jenga.webp",
+        "description": "Büyük ahşap blokları kuleyi devirmeden sırayla çekip en üste yerleştirin. Çocukların ve yetişkinlerin birlikte oynayabileceği, dikkat ve denge gerektiren eğlenceli bir yarışma."
+      },
+      {
+        "name": "Çek Bırak Oyunu",
+        "src": "/assets/yyt/ahsap-cek-birak.webp",
+        "description": "İki oyuncu, lastik yardımıyla ahşap disklerini orta bölümdeki açıklıktan rakip sahaya geçirmeye çalışır. Hız, refleks ve el-göz koordinasyonunu bir araya getirir."
+      },
+      {
+        "name": "Çivi Futbolu",
+        "src": "/assets/yyt/ahsap-civi-futbolu.webp",
+        "description": "Ahşap futbol sahasında engeller arasından topu rakip kaleye ulaştırmaya çalışın. İki kişilik bu beceri oyunu çocuklar ve yetişkinler için keyifli bir rekabet sunar."
+      },
+      {
+        "name": "Dart Oyunu",
+        "src": "/assets/yyt/ahsap-dart.webp",
+        "description": "Katılımcılar hedef tahtasına isabetli atışlar yaparak puan toplamaya çalışır. Yaşa uygun ekipmanla düzenlenen eğlenceli bir dikkat ve isabet yarışmasıdır."
+      },
+      {
+        "name": "Hedef Tutturma",
+        "src": "/assets/yyt/ahsap-hedef-tutturma.webp",
+        "description": "Renkli topları ahşap hedefteki açıklıklardan geçirmeye çalışarak puan toplayın. Çocukların ve ailelerin birlikte katılabileceği eğlenceli bir beceri oyunu."
+      },
+      {
+        "name": "Halka Atma",
+        "src": "/assets/yyt/ahsap-halka-atma.webp",
+        "description": "Halkaları ahşap hedef çubuklarına geçirerek puan kazanmayı amaçlayan klasik bir oyun. Piknikler, okul şenlikleri ve aile etkinlikleri için idealdir."
+      }
     ]
   },
   "hiddenServices": [],

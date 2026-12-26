@@ -74,7 +74,7 @@
     prev.textContent="❮";next.textContent="❯";prev.setAttribute("aria-label","Önceki fotoğraf");next.setAttribute("aria-label","Sonraki fotoğraf");
     dialog.append(toolbar,viewport,watermark,prev,next,caption);document.body.append(dialog);
     let lastFocus=null,scale=1,slides=[],active=0,touchX=null,touchY=null;
-    const serviceSlugs=["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar"];
+    const serviceSlugs=["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar","ahsap-oyunlar"];
     const currentSlug=()=>location.pathname.split("/").pop().replace(/\.html$/,"");
     const isServicePage=()=>serviceSlugs.includes(currentSlug());
     const isMascotPage=()=>currentSlug()==="maskot-animasyon";
