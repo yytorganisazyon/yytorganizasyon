@@ -29,7 +29,7 @@
           "sahne-gosterileri":["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"],
           "eglenceli-yarismalar":["Klasik yarışmalar","Yetenek ve beceri yarışmaları","Çocuk ve aile yarışmaları","Yaratıcı atölyeler"],
           "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
-          "teknik-ekipman":["Sahne Temini","LED Ekran Temini","Ses Sistemi Temini","Sis Makinesi ve Sis Efekti","Kuru Buz Efekti"],
+          "teknik-ekipman":["Sahne Temini","18 m² LED Ekran","Ses Sistemi Temini","Sis Makinesi ve Sis Efekti","Kuru Buz Makinesi ve Efekt Gösterimi","Açılışlara Zincir Balon Süsleme"],
           "atolyeler-ikramlar":["Pamuk Şeker","Popcorn (Patlamış Mısır)","Çubukta Waffle","Bardakta Meyveli Waffle","Çubukta Patates","Osmanlı Macunu","Osmanlı Ramazan Şerbeti","Limonata","Dondurma"]
         })[slug]||[];
         let list=card.querySelector(".yyt-card-details");
