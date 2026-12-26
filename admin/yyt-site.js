@@ -1,6 +1,6 @@
 /* YYT publicly displayed images edited by the owner's admin panel. */
 (function(){
-  const keys = ["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar","ahsap-oyunlar","teknik-ekipman"];
+  const keys = ["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar","ahsap-oyunlar","teknik-ekipman","yoresel-gosteriler"];
   const applyImg = (node, src) => { if(node && typeof src==="string" && src.startsWith("/assets/yyt/")) { node.src=src;node.removeAttribute("onerror"); } };
   fetch("/admin/icerik.json?version="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No config");return r.json()}).then(data=>{
     const imgs=data.images||{};
@@ -26,9 +26,10 @@
           "interaktif-oyunlar":["Sumo","Gladyatör Parkuru","Rodeo","Canlı Langırt","Ayak Dartı","Penaltı"],
           "sisme-parkurlar":["Büyük macera parkurları","Engelli şişme parkurlar","Şişme kaydıraklar","Temalı şişme oyun alanları"],
           "maskot-animasyon":(data.mascots||[]).filter(m=>!(data.hiddenMascots||[]).includes(String(m.name||"").toLocaleLowerCase("tr"))).map(m=>m.name),
-          "sahne-gosterileri":["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"],
+          "sahne-gosterileri":["Bubble Show","Jonglör","Tahta Bacak","İllüzyonist","Vantrolog","Kukla","Ateşbaz"],
           "eglenceli-yarismalar":["Klasik yarışmalar","Yetenek ve beceri yarışmaları","Çocuk ve aile yarışmaları","Yaratıcı atölyeler"],
           "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
+          "yoresel-gosteriler":["Takım Elbiseli Modern Kaşık Ekibi","Erkek Zeybek Ekibi","Karma Zeybek Ekibi","Şenlik Bando Ekibi","Mehter Takımı","Sıra Gecesi ve Halay Ekibi","Roman Dans Ekibi","Kılıç Kalkan Ekibi","Takım Elbiseli Zeybek Ekibi","Zeybek Eğitimi","Oyun Havası Eğitimi","Halay Eğitimi","Roman Havası Eğitimi"],
           "teknik-ekipman":["Sahne Temini","18 m² LED Ekran","Ses Sistemi Temini","Sis Makinesi ve Sis Efekti","Kuru Buz Makinesi ve Efekt Gösterimi","Açılışlara Zincir Balon Süsleme"],
           "atolyeler-ikramlar":["Pamuk Şeker","Popcorn (Patlamış Mısır)","Çubukta Waffle","Bardakta Meyveli Waffle","Çubukta Patates","Osmanlı Macunu","Osmanlı Ramazan Şerbeti","Limonata","Dondurma"]
         })[slug]||[];
@@ -62,7 +63,7 @@
       const h=main?.querySelector("h1"),lead=main?.querySelector(".lead");
       if(h&&typeof edit.title==="string")h.textContent=edit.title;
       if(lead&&typeof edit.description==="string")lead.textContent=edit.description;
-      if(!["robotlar-dev-kuklalar","eglenceli-yarismalar","teknik-ekipman"].includes(slug))applyImg(main?.querySelector(".hero-grid .photo img, .yyt-service-photo-card img"),imgs["kapak-"+slug]);
+      if(!["robotlar-dev-kuklalar","eglenceli-yarismalar","teknik-ekipman","yoresel-gosteriler"].includes(slug))applyImg(main?.querySelector(".hero-grid .photo img, .yyt-service-photo-card img"),imgs["kapak-"+slug]);
       if(slug==="interaktif-oyunlar"){
         const pics=main?.querySelectorAll(".gallery .tile img");
         applyImg(pics?.[0],imgs.sumo);
@@ -95,7 +96,7 @@
       if((data.hiddenServiceImages||[]).includes(code)){img.closest("figure")?.remove()||img.remove();return;}
       applyImg(img,(data.serviceImageOverrides||{})[code]);
       const detailed=(data.serviceImageDescriptions||{})[code];
-      if(typeof detailed==="string"&&detailed.trim()){img.dataset.yytDescription=detailed.trim();if(["robotlar-dev-kuklalar","teknik-ekipman"].includes(slug)){const p=img.closest("figure")?.querySelector("p");if(p)p.textContent=detailed.trim();}}
+      if(typeof detailed==="string"&&detailed.trim()){img.dataset.yytDescription=detailed.trim();if(["robotlar-dev-kuklalar","teknik-ekipman","yoresel-gosteriler"].includes(slug)){const p=img.closest("figure")?.querySelector("p");if(p)p.textContent=detailed.trim();}}
       const name=(data.serviceImageNames||{})[code];
       if(typeof name==="string"){
         const figure=img.closest("figure");
