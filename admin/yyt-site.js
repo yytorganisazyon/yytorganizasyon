@@ -27,7 +27,7 @@
           "sisme-parkurlar":["Büyük macera parkurları","Engelli şişme parkurlar","Şişme kaydıraklar","Temalı şişme oyun alanları"],
           "maskot-animasyon":(data.mascots||[]).filter(m=>!(data.hiddenMascots||[]).includes(String(m.name||"").toLocaleLowerCase("tr"))).map(m=>m.name),
           "sahne-gosterileri":["Zeybek gösterileri","Halk oyunları ekipleri","Davul şov","Kaşık oyunları","Kılıç kalkan gösterileri"],
-          "eglenceli-yarismalar":["Halat çekme","Çuval yarışı","Takım ve aile yarışmaları","Çocuk oyunları"],
+          "eglenceli-yarismalar":["Klasik yarışmalar","Yetenek ve beceri yarışmaları","Çocuk ve aile yarışmaları","Yaratıcı atölyeler"],
           "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
           "atolyeler-ikramlar":["Pamuk Şeker","Popcorn (Patlamış Mısır)","Çubukta Waffle","Bardakta Meyveli Waffle","Çubukta Patates","Osmanlı Macunu","Osmanlı Ramazan Şerbeti","Limonata","Dondurma"]
         })[slug]||[];
@@ -61,7 +61,7 @@
       const h=main?.querySelector("h1"),lead=main?.querySelector(".lead");
       if(h&&typeof edit.title==="string")h.textContent=edit.title;
       if(lead&&typeof edit.description==="string")lead.textContent=edit.description;
-      if(slug!=="robotlar-dev-kuklalar")applyImg(main?.querySelector(".hero-grid .photo img, .yyt-service-photo-card img"),imgs["kapak-"+slug]);
+      if(!["robotlar-dev-kuklalar","eglenceli-yarismalar"].includes(slug))applyImg(main?.querySelector(".hero-grid .photo img, .yyt-service-photo-card img"),imgs["kapak-"+slug]);
       if(slug==="interaktif-oyunlar"){
         const pics=main?.querySelectorAll(".gallery .tile img");
         applyImg(pics?.[0],imgs.sumo);
