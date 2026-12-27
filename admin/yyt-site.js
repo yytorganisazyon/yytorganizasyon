@@ -266,24 +266,8 @@
   let selectedAges=readAges(),showAll=false,ageButtons=[],filterNotice,showAllButton;
   const matchAges=values=>!selectedAges.length||!values||selectedAges.some(v=>values.includes(v));
   function applyFilter(){
-    let matched=0,total=0;
-    buttons.forEach((item,b)=>{
-      if(!b.isConnected)return;
-      const card=b.parentElement;
-      const slug=home?slugOf(card.getAttribute("data-service-link")||card.querySelector("a[href^='/hizmetler/']")?.getAttribute("href")):currentSlug;
-      const values=home?categoryAges[slug]:recommendedFor(slug,item.name);
-      const matches=matchAges(values);
-      const visibleByAdmin=card.style.display!=="none"&&!card.closest("[data-yyt-hidden-mascot]")&&!card.hidden&&!!card.parentElement?.getClientRects().length;
-      if(visibleByAdmin){total++;if(matches)matched++}
-      card.classList.toggle("yyt-age-filtered",!matches&&!showAll);
-    });
-    if(filterNotice){
-      const text=selectedAges.length?(showAll?"Tüm hizmetler gösteriliyor.":matched?"Seçiminize göre önerilen "+matched+" "+(home?"hizmet kategorisi.":"hizmet."):"Bu kategoride seçiminize göre öneri bulunamadı."):"";
-      if(filterNotice.textContent!==text)filterNotice.textContent=text;
-      filterNotice.hidden=!text;
-      showAllButton.hidden=!selectedAges.length||matched===total;
-      const label=showAll?"Önerileri göster":"Tüm hizmetleri göster";if(showAllButton.textContent!==label)showAllButton.textContent=label;
-    }
+    // Age selections are only quote details, never a catalog filter.
+    buttons.forEach((item,b)=>{if(b.isConnected)b.parentElement.classList.remove("yyt-age-filtered")});
   }
   function syncAgeUI(){
     ageButtons=ageButtons.filter(b=>b.isConnected);
@@ -421,11 +405,6 @@
     open.onclick=floating.onclick=()=>{render();if(!cart.open)cart.showModal()};
     cart.addEventListener("click",e=>{if(e.target===cart){const r=cart.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cart.close()}});
     const root=document.querySelector(home?"#hizmetler":"main");
-    if(root){
-      const picker=makeAgePicker(false);
-      if(home){const grid=root.querySelector(".grid");if(grid)grid.before(picker);else root.prepend(picker)}
-      else {const heading=root.querySelector("h1");if(heading)heading.after(picker);else root.prepend(picker)}
-    }
     scan();render();syncAgeUI();
     if(root)new MutationObserver(()=>{scan();buttons.forEach((_,b)=>{if(!b.isConnected)buttons.delete(b)});applyFilter()}).observe(root,{childList:true,subtree:true,characterData:true});
     window.addEventListener("storage",e=>{if(e.key===key){items=read();render()}if(e.key===ageKey){selectedAges=readAges();showAll=false;syncAgeUI()}});
