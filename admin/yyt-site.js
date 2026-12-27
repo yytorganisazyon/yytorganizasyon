@@ -191,7 +191,106 @@
   "use strict";
   const path=location.pathname, home=path==="/"||path==="/index.html", service=/^\/hizmetler\/[^/]+(?:\.html)?\/?$/.test(path);
   if(!home&&!service)return;
-  const key="yyt.quote.cart.v1";
+  const key="yyt.quote.cart.v1", ageKey="yyt.quote.audience.v1";
+  const ageOptions=[["0-3","0–3 yaş"],["4-6","4–6 yaş"],["7-12","7–12 yaş"],["13-17","13–17 yaş (gençler)"],["adult","Yetişkinler (18+)"],["family","Çocuklar ve aileler"]];
+  const ageLabels=Object.fromEntries(ageOptions);
+  const allAges=ageOptions.map(v=>v[0]);
+  const ages=(...values)=>values;
+  const categoryAges={
+    "sisme-parkurlar":ages("4-6","7-12","family"),
+    "interaktif-oyunlar":ages("7-12","13-17","adult","family"),
+    "maskot-animasyon":ages("0-3","4-6","7-12","family"),
+    "robotlar-dev-kuklalar":ages("4-6","7-12","13-17","family"),
+    "sahne-gosterileri":allAges,
+    "atolyeler-ikramlar":ages("4-6","7-12","13-17","adult","family"),
+    "ahsap-oyunlar":ages("4-6","7-12","13-17","adult","family"),
+    "geleneksel-etkinlikler":allAges,
+    "eglenceli-yarismalar":ages("4-6","7-12","13-17","adult","family"),
+    "teknik-ekipman":allAges,
+    "yoresel-gosteriler":allAges
+  };
+  const slugOf=value=>String(value||"").split("/").pop().replace(/\.html$/,"");
+  const currentSlug=slugOf(path);
+  const simple=s=>String(s||"").toLocaleLowerCase("tr");
+  function recommendedFor(slug,name){
+    const n=simple(name);
+    switch(slug){
+      case "sisme-parkurlar":return categoryAges[slug];
+      case "interaktif-oyunlar":
+        return /rodeo|sumo|gladyatör/.test(n)?ages("13-17","adult"):categoryAges[slug];
+      case "maskot-animasyon":return categoryAges[slug];
+      case "robotlar-dev-kuklalar":return categoryAges[slug];
+      case "sahne-gosterileri":
+        if(/ateşbaz|alev|ateş/.test(n))return ages("adult");
+        if(/baloncuk|bubble|kukla/.test(n))return allAges;
+        return ages("4-6","7-12","13-17","adult","family");
+      case "ahsap-oyunlar":
+        return /halka atma|hedef tutturma/.test(n)?categoryAges[slug]:ages("7-12","13-17","adult","family");
+      case "eglenceli-yarismalar":
+        if(/aile/.test(n))return ages("family");
+        if(/yüz boyama|sosis balon|resim|oyun hamuru|kukla yapımı|maske tasarım|mini disko|rüzgâr gülü/.test(n))return ages("4-6","7-12","family");
+        if(/turnuvası|genel kültür|karaoke|halat çekme/.test(n))return ages("7-12","13-17","adult","family");
+        if(/sinema|darbuka|dans yarışması|yetenek şovu|akıl ve zekâ/.test(n))return ages("4-6","7-12","13-17","adult","family");
+        return ages("7-12","13-17","adult","family");
+      case "geleneksel-etkinlikler":
+        if(/hacivat|karagöz|keloğlan|nasrettin/.test(n))return ages("4-6","7-12","13-17","adult","family");
+        if(/macunu|şerbetçi/.test(n))return ages("4-6","7-12","13-17","adult","family");
+        return allAges;
+      case "yoresel-gosteriler":
+        return /eğitimi/.test(n)?ages("7-12","13-17","adult","family"):allAges;
+      default:return categoryAges[slug]||null;
+    }
+  }
+  function readAges(){try{const data=JSON.parse(localStorage.getItem(ageKey)||"[]");return Array.isArray(data)?allAges.filter(v=>data.includes(v)):[]}catch{return []}}
+  let selectedAges=readAges(),showAll=false,ageButtons=[],filterNotice,showAllButton;
+  const matchAges=values=>!selectedAges.length||!values||selectedAges.some(v=>values.includes(v));
+  function applyFilter(){
+    let matched=0,total=0;
+    buttons.forEach((item,b)=>{
+      if(!b.isConnected)return;
+      const card=b.parentElement;
+      const slug=home?slugOf(card.getAttribute("data-service-link")||card.querySelector("a[href^='/hizmetler/']")?.getAttribute("href")):currentSlug;
+      const values=home?categoryAges[slug]:recommendedFor(slug,item.name);
+      const matches=matchAges(values);
+      const visibleByAdmin=card.style.display!=="none"&&!card.closest("[data-yyt-hidden-mascot]")&&!card.hidden&&!!card.parentElement?.getClientRects().length;
+      if(visibleByAdmin){total++;if(matches)matched++}
+      card.classList.toggle("yyt-age-filtered",!matches&&!showAll);
+    });
+    if(filterNotice){
+      const text=selectedAges.length?(showAll?"Tüm hizmetler gösteriliyor.":matched?"Seçiminize göre önerilen "+matched+" "+(home?"hizmet kategorisi.":"hizmet."):"Bu kategoride seçiminize göre öneri bulunamadı."):"";
+      if(filterNotice.textContent!==text)filterNotice.textContent=text;
+      filterNotice.hidden=!text;
+      showAllButton.hidden=!selectedAges.length||matched===total;
+      const label=showAll?"Önerileri göster":"Tüm hizmetleri göster";if(showAllButton.textContent!==label)showAllButton.textContent=label;
+    }
+  }
+  function syncAgeUI(){
+    ageButtons=ageButtons.filter(b=>b.isConnected);
+    ageButtons.forEach(b=>b.setAttribute("aria-pressed",String(selectedAges.includes(b.dataset.yytAge))));
+    applyFilter();
+  }
+  function toggleAge(value){
+    selectedAges=selectedAges.includes(value)?selectedAges.filter(v=>v!==value):allAges.filter(v=>selectedAges.includes(v)||v===value);
+    showAll=false;try{localStorage.setItem(ageKey,JSON.stringify(selectedAges))}catch{}
+    syncAgeUI();
+  }
+  function makeAgePicker(inCart){
+    const fieldset=el("fieldset","yyt-age-picker"+(inCart?" yyt-age-in-cart":""));
+    const legend=el("legend","","Etkinlik kimler için?");fieldset.append(legend);
+    const choices=el("div","yyt-age-options");
+    ageOptions.forEach(([value,label])=>{
+      const b=button("yyt-age-choice",label);b.dataset.yytAge=value;b.setAttribute("aria-pressed",String(selectedAges.includes(value)));b.onclick=()=>toggleAge(value);ageButtons.push(b);choices.append(b);
+    });
+    const clear=button("yyt-age-clear","Seçimi temizle");clear.onclick=()=>{selectedAges=[];showAll=false;try{localStorage.setItem(ageKey,"[]")}catch{}syncAgeUI()};
+    choices.append(clear);fieldset.append(choices);
+    if(!inCart){
+      filterNotice=el("p","yyt-age-notice","");filterNotice.setAttribute("aria-live","polite");filterNotice.hidden=true;
+      showAllButton=button("yyt-age-show","Tüm hizmetleri göster");showAllButton.hidden=true;showAllButton.onclick=()=>{showAll=!showAll;applyFilter()};
+      const footer=el("div","yyt-age-footer");footer.append(filterNotice,showAllButton);fieldset.append(footer);
+      fieldset.append(el("p","yyt-age-help","Birden fazla yaş grubu seçebilirsiniz. Öneriler geneldir; kesin uygunluk, yaş, boy ve etkinlik koşullarına göre belirlenir."));
+    }
+    return fieldset;
+  }
   const clean=s=>String(s||"").trim().replace(/\s+/g," ").slice(0,180);
   const idFor=(category,name)=>clean(category).toLocaleLowerCase("tr")+"::"+clean(name).toLocaleLowerCase("tr");
   function read(){try{const a=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(a)?a.filter(x=>x&&typeof x.name==="string"&&typeof x.category==="string").map(x=>({name:clean(x.name),category:clean(x.category)})):[]}catch{return []}}
@@ -259,6 +358,18 @@
       #yyt-quote-dialog .yyt-quote-send{background:#168344;color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px}
       #yyt-quote-dialog .yyt-quote-send:disabled{opacity:.5;cursor:not-allowed}
       #yyt-quote-dialog p{margin:8px 0;color:#67556f;font-size:13px}
+      .yyt-age-picker{min-width:0;box-sizing:border-box;margin:8px 0 18px;padding:12px 14px 10px;border:1px solid #e2d5ef;border-radius:14px;background:#fff;color:#41206b;max-width:100%}
+      .yyt-age-picker legend{font:800 17px/1.3 system-ui,sans-serif;padding:0 6px;color:#51217c}
+      .yyt-age-options{display:flex;flex-wrap:wrap;gap:7px}
+      .yyt-age-choice,.yyt-age-clear,.yyt-age-show{min-height:38px;box-sizing:border-box;padding:8px 12px;border-radius:22px;border:1px solid #d9c7ec;background:#f7f0fd;color:#50247c;font:700 13px/1.3 system-ui,sans-serif;cursor:pointer}
+      .yyt-age-choice[aria-pressed="true"]{background:#7734ba;color:white;border-color:#7734ba}
+      .yyt-age-clear,.yyt-age-show{background:white;border-color:#bca5d8}
+      .yyt-age-choice:focus-visible,.yyt-age-clear:focus-visible,.yyt-age-show:focus-visible{outline:3px solid #ffb345;outline-offset:2px}
+      .yyt-age-footer{display:flex;align-items:center;flex-wrap:wrap;gap:8px;justify-content:space-between}
+      .yyt-age-picker .yyt-age-notice,.yyt-age-picker .yyt-age-help{font:500 12px/1.4 system-ui,sans-serif;color:#67556f;margin:8px 0 2px}
+      .yyt-age-picker [hidden],.yyt-age-filtered{display:none!important}
+      .yyt-age-in-cart{margin:2px 0;padding:9px}
+      @media(max-width:550px){.yyt-age-picker{padding:10px;margin:8px 0 14px}.yyt-age-choice,.yyt-age-clear,.yyt-age-show{font-size:12px;padding:8px 10px}}
       .yyt-quote-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
       @media(max-width:550px){.yyt-quote-add{font-size:12px;padding:9px 3px!important}.yyt-quote-bar{padding:2px 10px 6px}.yyt-quote-open{font-size:12px}.yyt-quote-float{left:8px;bottom:12px;padding:10px;font-size:12px}}
     `;document.head.append(css);
@@ -272,7 +383,7 @@
     const close=button("yyt-quote-close","Kapat ✕");close.onclick=()=>cart.close();heading.append(h,close);
     empty=el("p","","Henüz hizmet seçmediniz. İstediğiniz hizmetleri Teklife Ekle butonuyla seçebilirsiniz.");
     list=el("ul");
-    const form=el("form");
+    const form=el("form");form.append(makeAgePicker(true));
     function field(title,name,type,placeholder,max){const label=el("label","",title),input=el(type==="textarea"?"textarea":"input");if(type!=="textarea")input.type=type;input.name=name;if(placeholder)input.placeholder=placeholder;if(max)input.maxLength=max;label.append(input);form.append(label);return input}
     const date=field("Etkinlik tarihi","date","date");
     const place=field("Etkinlik yeri / şehir","place","text","Örn. Afyonkarahisar, otel",140);
@@ -282,17 +393,22 @@
     form.addEventListener("submit",event=>{
       event.preventDefault();if(!items.length)return;
       const formatted=date.value?date.value.split("-").reverse().join("."):"Henüz belirlenmedi";
-      const lines=["Merhaba YYT Animasyon Organizasyon, aşağıdaki hizmetler için teklif almak istiyorum.","","Seçtiğim hizmetler:",...items.map((x,i)=>(i+1)+". "+x.name+" ("+x.category+")"),"","Etkinlik tarihi: "+formatted,"Etkinlik yeri: "+(place.value.trim()||"Henüz belirlenmedi"),"Kişi sayısı: "+(people.value||"Henüz belirlenmedi"),...(note.value.trim()?["Ek not: "+note.value.trim()]:[])];
+      const lines=["Merhaba YYT Animasyon Organizasyon, aşağıdaki hizmetler için teklif almak istiyorum.","","Seçtiğim hizmetler:",...items.map((x,i)=>(i+1)+". "+x.name+" ("+x.category+")"),"","Etkinlik tarihi: "+formatted,"Etkinlik yeri: "+(place.value.trim()||"Henüz belirlenmedi"),"Kişi sayısı: "+(people.value||"Henüz belirlenmedi"),"Yaş grubu / katılımcılar: "+(selectedAges.map(v=>ageLabels[v]).join(", ")||"Henüz belirlenmedi"),...(note.value.trim()?["Ek not: "+note.value.trim()]:[])];
       location.assign("https://wa.me/905557950118?text="+encodeURIComponent(lines.join("\n")));
     });
     cart.append(heading,empty,list,form,el("p","","Ödeme yapılmaz. WhatsApp'ta açılan hazır mesajı siz gönderirsiniz."));document.body.append(cart);
     open.onclick=floating.onclick=()=>{render();if(!cart.open)cart.showModal()};
     cart.addEventListener("click",e=>{if(e.target===cart){const r=cart.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cart.close()}});
-    scan();render();
     const root=document.querySelector(home?"#hizmetler":"main");
-    if(root)new MutationObserver(()=>{scan();buttons.forEach((_,b)=>{if(!b.isConnected)buttons.delete(b)})}).observe(root,{childList:true,subtree:true,characterData:true});
-    window.addEventListener("storage",e=>{if(e.key===key){items=read();render()}});
-    window.addEventListener("pageshow",()=>{items=read();render()});
+    if(root){
+      const picker=makeAgePicker(false);
+      if(home){const grid=root.querySelector(".grid");if(grid)grid.before(picker);else root.prepend(picker)}
+      else {const heading=root.querySelector("h1");if(heading)heading.after(picker);else root.prepend(picker)}
+    }
+    scan();render();syncAgeUI();
+    if(root)new MutationObserver(()=>{scan();buttons.forEach((_,b)=>{if(!b.isConnected)buttons.delete(b)});applyFilter()}).observe(root,{childList:true,subtree:true,characterData:true});
+    window.addEventListener("storage",e=>{if(e.key===key){items=read();render()}if(e.key===ageKey){selectedAges=readAges();showAll=false;syncAgeUI()}});
+    window.addEventListener("pageshow",()=>{items=read();selectedAges=readAges();render();syncAgeUI()});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
