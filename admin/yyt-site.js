@@ -151,7 +151,7 @@
           if(slug==="ahsap-oyunlar" && item.description?.trim()){
             const description=document.createElement("p");
             description.className="yyt-wood-game-description";
-            description.textContent=item.description.trim();
+            description.textContent=(item.shortDescription||item.description).trim();
             card.append(description);
           }
           gallery.append(card);

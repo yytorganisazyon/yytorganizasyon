@@ -126,71 +126,86 @@
     "atolyeler-ikramlar": [
       {
         "name": "Pamuk Şeker İkramı",
-        "src": "/assets/yyt/1798163264118-iwgisvz.png"
+        "src": "/assets/yyt/1798163264118-iwgisvz.png",
+        "description": "Şenlik ve doğum günü etkinliklerinde taze hazırlanan pembe ve renkli pamuk şekerler, pamuk şeker makinesi ve standıyla sunulur. Çocukların ilgi gösterdiği bu ikram; okul etkinlikleri, festivaller, piknikler ve aile organizasyonları için tercih edilebilir."
       },
       {
         "name": "Popcorn (Patlamış Mısır) İkramı",
-        "src": "/assets/yyt/1798163335851-l7edewe.png"
+        "src": "/assets/yyt/1798163335851-l7edewe.png",
+        "description": "Etkinlik alanına kurulan profesyonel popcorn makinesinde taze hazırlanan patlamış mısırlar, servis bardaklarıyla misafirlere ikram edilir. Açılışlar, okul şenlikleri, çocuk etkinlikleri, Mini Club ve festivallerde kullanılabilir."
       },
       {
         "name": "Çubukta Waffle İkramı",
-        "src": "/assets/yyt/1798163350831-cfoza9b.png"
+        "src": "/assets/yyt/1798163350831-cfoza9b.png",
+        "description": "Özel çubukta waffle makinesiyle hazırlanan waffle çeşitleri; çikolata sosu, renkli süslemeler ve farklı malzemelerle servis edilir. Pratik sunumu sayesinde çocuk doğum günleri, şenlikler ve açık hava etkinlikleri için eğlenceli bir ikram seçeneğidir."
       },
       {
         "name": "Bardakta Meyveli Waffle İkramı",
-        "src": "/assets/yyt/1798163372439-exx7h3g.png"
+        "src": "/assets/yyt/1798163372439-exx7h3g.png",
+        "description": "Bardaklarda sunulan waffle parçaları; çilek, muz, çikolata sosu ve tercih edilen süslemelerle hazırlanır. Stand üzerinde meyveler, soslar ve waffle hazırlama ekipmanı yer alır. Okul, otel, piknik ve çocuk etkinlikleri için uygundur."
       },
       {
         "name": "Çubukta Patates İkramı",
-        "src": "/assets/yyt/1798163410569-hp6qqyw.png"
+        "src": "/assets/yyt/1798163410569-hp6qqyw.png",
+        "description": "Spiral patates kesim ve hazırlama ekipmanı kullanılarak çubuklara geçirilen patatesler, etkinlik koşullarına uygun şekilde hazırlanarak ikram edilir. Sunum standı ve sos seçenekleriyle şenlik, festival ve pikniklerde tercih edilir."
       },
       {
         "name": "Osmanlı Macunu İkramı",
-        "src": "/assets/yyt/1798163427974-z9ub62n.png"
+        "src": "/assets/yyt/1798163427974-z9ub62n.png",
+        "description": "Geleneksel Osmanlı macunu, farklı renk ve aromaların bulunduğu özel tezgâhta çubuk üzerine hazırlanarak sunulur. Görsel olarak dikkat çeken bu nostaljik ikram; Ramazan etkinlikleri, belediye festivalleri, kültürel şenlikler ve çocuk programlarına uygundur."
       },
       {
         "name": "Osmanlı Ramazan Şerbeti İkramı",
-        "src": "/assets/yyt/1798163450058-am929kc.png"
+        "src": "/assets/yyt/1798163450058-am929kc.png",
+        "description": "Geleneksel atmosferi yansıtan şerbet standında, sürahi veya sebil benzeri servis ekipmanlarıyla Osmanlı Ramazan şerbeti bardaklarda misafirlere ikram edilir. İftar organizasyonları, Ramazan etkinlikleri, kültür festivalleri ve özel davetler için değerlendirilebilir."
       },
       {
         "name": "Limonata İkramı",
-        "src": "/assets/yyt/1798163468709-dba0qhs.png"
+        "src": "/assets/yyt/1798163468709-dba0qhs.png",
+        "description": "Soğuk limonata, limon dilimleriyle süslenen cam sebil ve servis bardaklarıyla ferahlatıcı bir içecek seçeneği olarak sunulur. Bahar ve yaz piknikleri, aile festivalleri, okul şenlikleri, açılışlar ve açık hava etkinliklerine uygundur."
       },
       {
         "name": "Dondurma İkramı",
-        "src": "/assets/yyt/1798163483956-nujuilh.png"
+        "src": "/assets/yyt/1798163483956-nujuilh.png",
+        "description": "Küçük ve seyyar dondurma standında sade, kakaolu ve çilekli dondurma seçenekleri; külah veya bardakta misafirlere ikram edilir. Çocuk doğum günleri, piknikler, otel animasyonları ve sıcak havalarda düzenlenen festivaller için tercih edilebilir."
       }
     ],
     "ahsap-oyunlar": [
       {
         "name": "Dev Jenga – Çocuklar ve Yetişkinler",
         "src": "/assets/yyt/ahsap-dev-jenga.webp",
-        "description": "Büyük ahşap blokları kuleyi devirmeden sırayla çekip en üste yerleştirin. Çocukların ve yetişkinlerin birlikte oynayabileceği, dikkat ve denge gerektiren eğlenceli bir yarışma."
+        "description": "Büyük ahşap blokları kuleyi devirmeden sırayla çekip en üste yerleştirin. Çocukların ve yetişkinlerin birlikte oynayabileceği, dikkat ve denge gerektiren eğlenceli bir yarışma.",
+        "shortDescription": "Ahşap bloklarla kuleyi devirmeden denge kurma oyunu."
       },
       {
         "name": "Çek Bırak Oyunu",
         "src": "/assets/yyt/ahsap-cek-birak.webp",
-        "description": "İki oyuncu, lastik yardımıyla ahşap disklerini orta bölümdeki açıklıktan rakip sahaya geçirmeye çalışır. Hız, refleks ve el-göz koordinasyonunu bir araya getirir."
+        "description": "İki oyuncu, lastik yardımıyla ahşap disklerini orta bölümdeki açıklıktan rakip sahaya geçirmeye çalışır. Hız, refleks ve el-göz koordinasyonunu bir araya getirir.",
+        "shortDescription": "Ahşap disklerle hızlı refleks ve isabet oyunu."
       },
       {
         "name": "Çivi Futbolu",
         "src": "/assets/yyt/ahsap-civi-futbolu.webp",
-        "description": "Ahşap futbol sahasında engeller arasından topu rakip kaleye ulaştırmaya çalışın. İki kişilik bu beceri oyunu çocuklar ve yetişkinler için keyifli bir rekabet sunar."
+        "description": "Ahşap futbol sahasında engeller arasından topu rakip kaleye ulaştırmaya çalışın. İki kişilik bu beceri oyunu çocuklar ve yetişkinler için keyifli bir rekabet sunar.",
+        "shortDescription": "Ahşap sahada iki kişilik eğlenceli futbol oyunu."
       },
       {
         "name": "Dart Oyunu",
         "src": "/assets/yyt/ahsap-dart.webp",
-        "description": "Katılımcılar hedef tahtasına isabetli atışlar yaparak puan toplamaya çalışır. Yaşa uygun ekipmanla düzenlenen eğlenceli bir dikkat ve isabet yarışmasıdır."
+        "description": "Katılımcılar hedef tahtasına isabetli atışlar yaparak puan toplamaya çalışır. Yaşa uygun ekipmanla düzenlenen eğlenceli bir dikkat ve isabet yarışmasıdır.",
+        "shortDescription": "Hedefe isabetli atışlarla puan toplama oyunu."
       },
       {
         "name": "Hedef Tutturma",
         "src": "/assets/yyt/ahsap-hedef-tutturma.webp",
-        "description": "Renkli topları ahşap hedefteki açıklıklardan geçirmeye çalışarak puan toplayın. Çocukların ve ailelerin birlikte katılabileceği eğlenceli bir beceri oyunu."
+        "description": "Renkli topları ahşap hedefteki açıklıklardan geçirmeye çalışarak puan toplayın. Çocukların ve ailelerin birlikte katılabileceği eğlenceli bir beceri oyunu.",
+        "shortDescription": "Renkli toplarla ahşap hedefe isabet ettirme oyunu."
       },
       {
         "name": "Halka Atma",
         "src": "/assets/yyt/ahsap-halka-atma.webp",
-        "description": "Halkaları ahşap hedef çubuklarına geçirerek puan kazanmayı amaçlayan klasik bir oyun. Piknikler, okul şenlikleri ve aile etkinlikleri için idealdir."
+        "description": "Halkaları ahşap hedef çubuklarına geçirerek puan kazanmayı amaçlayan klasik bir oyun. Piknikler, okul şenlikleri ve aile etkinlikleri için idealdir.",
+        "shortDescription": "Halkaları hedef çubuklarına geçirerek puan toplama."
       }
     ]
   },

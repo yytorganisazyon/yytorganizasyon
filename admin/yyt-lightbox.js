@@ -54,6 +54,17 @@
       #hizmetler .grid>article img.service-photo{position:relative!important;z-index:20!important;pointer-events:auto!important}
       body.yyt-viewer-open{overflow:hidden!important}
       @media(max-width:550px){#yyt-photo-viewer{padding-top:58px}#yyt-photo-viewer button,#yyt-photo-viewer a{padding:9px 11px;font-size:14px}}
+    
+      /* Keep the photo dominant; detailed copy opens only on request. */
+      #yyt-photo-viewer.yyt-has-description:not(.yyt-expanded-description) .yyt-image-viewport{flex:1 1 auto;height:auto;max-height:72dvh;min-height:0;overflow:hidden}
+      #yyt-photo-viewer.yyt-has-description:not(.yyt-expanded-description) .yyt-large-img{max-height:min(72dvh,100%);max-width:100%}
+      #yyt-photo-viewer .yyt-caption{padding:10px 14px;max-height:40dvh;font-size:15px;line-height:1.4}
+      #yyt-photo-viewer .yyt-caption strong{font-size:clamp(18px,3vw,23px);margin-bottom:4px}
+      #yyt-photo-viewer .yyt-caption p{font-size:clamp(14px,2.5vw,17px);line-height:1.4;font-weight:500;margin:3px 0 0}
+      #yyt-photo-viewer .yyt-caption details{margin-top:6px;font:500 13px/1.4 system-ui}
+      #yyt-photo-viewer .yyt-caption summary{cursor:pointer;color:#e7e4ff;text-decoration:underline}
+      #yyt-photo-viewer.yyt-expanded-description .yyt-caption{max-height:40dvh}
+      @media(max-height:480px){#yyt-photo-viewer .yyt-caption{max-height:30dvh;padding:6px 10px}#yyt-photo-viewer .yyt-caption strong{font-size:16px}#yyt-photo-viewer .yyt-caption p{font-size:13px}}
     `;
     document.head.append(style);
     const dialog=document.createElement("div");dialog.id="yyt-photo-viewer";dialog.setAttribute("role","dialog");dialog.setAttribute("aria-modal","true");dialog.setAttribute("aria-label","Fotoğraf büyük görünüm");
@@ -87,7 +98,18 @@
       const description=(img.dataset.yytDescription||"").trim();
       caption.replaceChildren();
       const heading=document.createElement("strong");heading.textContent=name;caption.append(heading);
-      if(description){const detail=document.createElement("p");detail.textContent=description;caption.append(detail);}
+      if(description){
+        const visible=img.closest("figure,article.tile")?.querySelector("p")?.textContent?.trim()||"";
+        const first=description.match(/^.*?[.!?](?=\s|$)/)?.[0]||description;
+        const short=visible&&visible.length<=120?visible:first.length<=120?first:first.slice(0,118).replace(/\s+\S*$/,"")+"…";
+        const detail=document.createElement("p");detail.textContent=short;caption.append(detail);
+        if(short!==description){
+          const more=document.createElement("details"),summary=document.createElement("summary"),full=document.createElement("p");
+          summary.textContent="Ayrıntılı açıklama";full.textContent=description;more.append(summary,full);caption.append(more);
+          more.addEventListener("toggle",()=>dialog.classList.toggle("yyt-expanded-description",more.open));
+        }
+      }
+      dialog.classList.remove("yyt-expanded-description");
       dialog.classList.toggle("yyt-has-description",!!description);
       // These are the two original interactive-game images, not the other gallery entries.
       const isFeaturedInteractive=currentSlug()==="interaktif-oyunlar"&&[...document.querySelectorAll("main .gallery figure img")].slice(0,2).includes(img);
