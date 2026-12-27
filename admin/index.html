@@ -14,7 +14,13 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 .gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:12px}.item{border:1px solid #e2d5f0;border-radius:12px;padding:12px}.item img{width:100%;height:145px;object-fit:contain;background:#faf8fc}.item strong{display:block;margin-top:6px}.item button{margin-top:6px;width:100%;padding:9px}
 .notice{font-size:13px}.tag{font-size:12px;background:#efe4fa;color:#642a9b;border-radius:8px;padding:4px 8px}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.panel{padding:17px}.header{display:block}header .wrap{display:block}h1{font-size:21px}}
- .yyt-upload-jump{display:block;background:#f1e7fc;border:2px solid #a778d5;border-radius:13px;padding:15px;text-decoration:none;color:#4b187c;font-weight:800;text-align:center;line-height:1.4}.yyt-upload-jump:hover{background:#e5d0fb}#parkurUploadPanel,#interactiveUploadPanel{scroll-margin-top:30px}\n</style></head><body>
+ .yyt-upload-jump{display:block;background:#f1e7fc;border:2px solid #a778d5;border-radius:13px;padding:15px;text-decoration:none;color:#4b187c;font-weight:800;text-align:center;line-height:1.4}.yyt-upload-jump:hover{background:#e5d0fb}#parkurUploadPanel,#interactiveUploadPanel{scroll-margin-top:30px}\n</style><style id="yyt-visitor-analytics-style">
+.yyt-analytics-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}.yyt-analytics-heading p{margin:0 0 15px}.yyt-analytics-range{min-width:180px;margin:0;font-size:13px}.yyt-analytics-range select{margin-top:5px}
+.yyt-analytics-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.yyt-analytics-grid>div{min-width:0;display:flex;flex-direction:column;justify-content:space-between;gap:8px;padding:14px;border-radius:13px;border:1px solid #e4d6f0;background:#f8f3fd}.yyt-analytics-grid span{font-size:13px;font-weight:700;color:#654d7b;line-height:1.4}.yyt-analytics-grid strong{font-size:clamp(20px,3vw,29px);line-height:1.15;color:#4e2382;overflow-wrap:anywhere}
+#analyticsStatus{font-size:14px;margin:12px 0 0;padding:10px 12px;background:#f0eafa;border-radius:10px}.yyt-analytics-actions{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:12px 0}.yyt-analytics-actions button{margin:0}.yyt-analytics-actions a{font-size:14px;color:#5b298d;font-weight:700}
+.yyt-analytics-table{overflow-x:auto}.yyt-analytics-table table{width:100%;border-collapse:collapse}.yyt-analytics-table th,.yyt-analytics-table td{padding:9px;text-align:left;border-bottom:1px solid #eee;font-size:14px}.yyt-analytics-table td:last-child,.yyt-analytics-table th:last-child{text-align:right;white-space:nowrap}#visitorAnalytics h3{margin:20px 0 6px;font-size:17px}
+@media(max-width:650px){.yyt-analytics-heading{display:block}.yyt-analytics-range{max-width:100%;margin-bottom:12px}.yyt-analytics-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.yyt-analytics-grid>div{padding:12px}}
+</style></head><body>
 <header><div class="wrap"><div><h1>YYT Animasyon Organizasyon</h1><div>Yönetici Paneli</div></div><a href="/" target="_blank" rel="noopener">Siteyi aç ↗</a></div></header>
 <main>
 <section id="login" class="panel"><h2>Güvenli GitHub bağlantısı</h2><p>Yalnızca site sahibi, kendi GitHub erişim anahtarıyla değişiklik yapabilir. Anahtar bu sayfada kaydedilmez; sekmeyi kapatınca silinir.</p>
@@ -22,6 +28,21 @@ button{border:0;border-radius:10px;padding:12px 18px;font-weight:750;font:inheri
 <button id="connect">Bağlan ve yönetimi aç</button>
 <p class="notice">Anahtar oluşturmak için <a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">GitHub → Fine-grained token</a> sayfasını aç. Repository access: <strong>Only select repositories → yytorganizasyon</strong>. Permissions → Repository permissions → <strong>Contents: Read and write</strong>. Başka izin vermene gerek yok. Tokeni başkasıyla paylaşma.</p></section>
 <div id="dashboard" class="hidden">
+<section class="panel" id="visitorAnalytics">
+<div class="yyt-analytics-heading"><div><h2>Ziyaretçi İstatistikleri</h2><p>Sitenin ziyaret ve görüntülenme verileri. Yalnızca yöneticiye görünür.</p></div><label class="yyt-analytics-range">Tarih aralığı<select id="analyticsDays"><option value="1">Bugün</option><option value="7" selected>Son 7 gün</option><option value="30">Son 30 gün</option><option value="all">Takip başladığından beri</option></select></label></div>
+<div class="yyt-analytics-grid" aria-label="Ziyaret istatistikleri">
+<div><span>Günlük tekil ziyaretçi toplamı</span><strong id="analyticsVisitors">—</strong></div>
+<div><span>Ziyaret / oturum sayısı</span><strong id="analyticsSessions">—</strong></div>
+<div><span>Sayfa görüntülenmesi</span><strong id="analyticsViews">—</strong></div>
+<div><span>Ortalama ziyaret süresi</span><strong id="analyticsAverage">—</strong></div>
+<div><span>Toplam açık ekran süresi</span><strong id="analyticsTotal">—</strong></div>
+<div><span>Son 5 dakikada görülen oturum</span><strong id="analyticsActive">—</strong></div>
+</div>
+<p id="analyticsStatus" role="status" aria-live="polite">İstatistikler yükleniyor…</p>
+<div class="yyt-analytics-actions"><button type="button" id="analyticsRefresh">Verileri yenile</button><a href="https://vercel.com/yytorganisazyon/yytorganizasyon/analytics" target="_blank" rel="noopener noreferrer">Vercel Analytics ↗</a></div>
+<h3>En çok incelenen sayfalar</h3><div class="yyt-analytics-table"><table><thead><tr><th>Sayfa</th><th>Görüntülenme</th></tr></thead><tbody id="analyticsPages"><tr><td colspan="2">Henüz istatistik alınmadı.</td></tr></tbody></table></div>
+<p class="notice">Tekil ziyaretçiler tarayıcı bazında ve gün bazında yaklaşık sayılır; farklı cihazlar ayrı sayılabilir. Süre, sitenin görünür sekmede açık kaldığı zamandır. Geçmişte ölçülmemiş ziyaretler sonradan eklenmez. Ölçüm kapalıysa veya engellenirse ziyaret sayılamaz.</p>
+</section>
 <section class="panel" id="homeCoverUploadPanel"><h2>Fotoğraf yükle veya değiştir</h2><p>Ana sayfa hizmet kartını, hizmet sayfası kapak görselini veya Sumo/Gladyatör fotoğrafını değiştirebilirsin.</p>
 <button type="button" class="secondary" id="ikramCoverSlot">İkramlıklarımız – Ana sayfa kapak fotoğrafı yükle</button><div class="grid"><div><label for="slot">Görselin yeri</label><select id="slot">
 <optgroup label="Ana sayfa hizmet kartları">
@@ -456,8 +477,30 @@ $("addServiceImage").onclick=()=>run(async()=>{
  await save();renderService();$("newServiceName").value="";$("newServiceFile").value="";
  say("Yeni fotoğraf "+serviceLabels[slug]+" hizmetine eklendi.");
 });
-$("connect").onclick=()=>run(async()=>{token=$("token").value.trim();if(!token)throw Error("Erişim anahtarını gir.");await refresh();$("token").value="";$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");say("Bağlantı başarılı. Fotoğraflarını yönetebilirsin.");if(location.hash==="#ikramUploadPanel")$("ikramUploadPanel").scrollIntoView()});
-$("logout").onclick=()=>{token="";cfg={images:{},mascots:[]};cfgSha="";$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");say("Bağlantı kapatıldı.")};
+let analyticsSeq=0;
+const analyticsPageNames={"/":"Ana Sayfa","/hakkimizda.html":"Hakkımızda","/nasil-calisiyoruz.html":"Nasıl Çalışıyoruz?","/hizmetler/sisme-parkurlar.html":"Şişme Oyun Parkurları","/hizmetler/interaktif-oyunlar.html":"İnteraktif Şişme Oyunlar","/hizmetler/maskot-animasyon.html":"Maskotlarımız","/hizmetler/robotlar-dev-kuklalar.html":"Robotlar ve Dev Kuklalar","/hizmetler/sahne-gosterileri.html":"Sahne Şovları","/hizmetler/atolyeler-ikramlar.html":"İkramlıklarımız","/hizmetler/ahsap-oyunlar.html":"Ahşap Oyunlar","/hizmetler/geleneksel-etkinlikler.html":"Geleneksel Etkinlikler","/hizmetler/eglenceli-yarismalar.html":"Yarışmalar ve Atölyeler","/hizmetler/teknik-ekipman.html":"Ekipman Temini","/hizmetler/yoresel-gosteriler.html":"Yöresel Gösteriler ve Eğitimler"};
+function analyticsDuration(seconds){seconds=Math.max(0,Math.round(Number(seconds)||0));const h=Math.floor(seconds/3600),m=Math.floor(seconds%3600/60),s=seconds%60;return (h?h+" sa ":"")+(m?m+" dk ":"")+s+" sn"}
+function analyticsEmpty(message){for(const k of ["Visitors","Sessions","Views","Average","Total","Active"])$("analytics"+k).textContent="—";$("analyticsStatus").textContent=message;const row=document.createElement("tr"),td=document.createElement("td");td.colSpan=2;td.textContent="Veri yok.";row.append(td);$("analyticsPages").replaceChildren(row)}
+async function loadAnalytics(){
+  if(!token)return;
+  const seq=++analyticsSeq;$("analyticsRefresh").disabled=true;$("analyticsStatus").textContent="İstatistikler yükleniyor…";
+  try{
+    const r=await fetch("/api/analytics?days="+encodeURIComponent($("analyticsDays").value),{headers:{Authorization:"Bearer "+token},cache:"no-store"});
+    const data=await r.json().catch(()=>({}));if(seq!==analyticsSeq||!token)return;
+    if(!r.ok){analyticsEmpty(data.error==="not_configured"?"Ziyaret ölçümü hazırlanmış ancak merkezi veri deposu henüz Vercel projesine bağlanmamış. Bağlandıktan sonra ölçüm başlar.":r.status===401?"İstatistikleri görüntülemek için depo sahibi veya yönetici erişimi gerekiyor.":"İstatistiklere şu anda ulaşılamıyor. Daha sonra tekrar dene.");return}
+    const num=n=>Number(n||0).toLocaleString("tr-TR");
+    $("analyticsVisitors").textContent=num(data.visitors);$("analyticsSessions").textContent=num(data.sessions);$("analyticsViews").textContent=num(data.views);$("analyticsAverage").textContent=analyticsDuration(data.avgSeconds);$("analyticsTotal").textContent=analyticsDuration(data.seconds);$("analyticsActive").textContent=num(data.active);
+    $("analyticsStatus").textContent=data.start?"Ölçüm başlangıcı: "+data.start.split("-").reverse().join(".")+" · Veriler güncellendi.":"Bağlantı hazır. İlk gerçek ziyaret kaydedildiğinde ölçüm başlayacak.";
+    const rows=[];for(const item of data.pages||[]){const row=document.createElement("tr"),a=document.createElement("td"),b=document.createElement("td");a.textContent=analyticsPageNames[item.path]||item.path;b.textContent=num(item.views);row.append(a,b);rows.push(row)}
+    if(!rows.length){const row=document.createElement("tr"),td=document.createElement("td");td.colSpan=2;td.textContent="Bu tarih aralığında kayıt yok.";row.append(td);rows.push(row)}
+    $("analyticsPages").replaceChildren(...rows);
+  }catch{if(seq===analyticsSeq&&token)analyticsEmpty("İstatistikler alınamadı. Bağlantıyı kontrol edip tekrar dene.")}
+  finally{if(seq===analyticsSeq)$("analyticsRefresh").disabled=false}
+}
+$("analyticsRefresh").onclick=loadAnalytics;
+$("analyticsDays").onchange=loadAnalytics;
+$("connect").onclick=()=>run(async()=>{token=$("token").value.trim();if(!token)throw Error("Erişim anahtarını gir.");await refresh();$("token").value="";$("login").classList.add("hidden");$("dashboard").classList.remove("hidden");say("Bağlantı başarılı. Fotoğraflarını yönetebilirsin.");loadAnalytics();if(location.hash==="#ikramUploadPanel")$("ikramUploadPanel").scrollIntoView()});
+$("logout").onclick=()=>{++analyticsSeq;analyticsEmpty("Bağlantı kapatıldı.");$("analyticsRefresh").disabled=false;token="";cfg={images:{},mascots:[]};cfgSha="";$("dashboard").classList.add("hidden");$("login").classList.remove("hidden");say("Bağlantı kapatıldı.")};
 $("slot").onchange=render;
 $("ikramCoverSlot").onclick=()=>{$("slot").value="kart-7";render();$("photo").focus()};
 $("uploadSlot").onclick=()=>run(async()=>{const key=$("slot").value;cfg.images[key]=await upload($("photo").files[0]);await save();$("photo").value="";say("Fotoğraf GitHub'a kaydedildi. Vercel'de yayınlanınca sitede görünecek.")});

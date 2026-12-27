@@ -412,3 +412,6 @@
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
 })();
+
+/* Public-page telemetry, independent from the quote cart. */
+(function(){if(location.pathname==="/"||location.pathname==="/index.html"||location.pathname.startsWith("/hizmetler/")){const s=document.createElement("script");s.src="/admin/yyt-analytics.js";s.defer=true;document.head.append(s)}})();
