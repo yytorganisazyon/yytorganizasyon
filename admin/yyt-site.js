@@ -185,3 +185,114 @@
     }
   }).catch(e=>console.warn("YYT görsel ayarları yüklenemedi",e));
 })();
+
+/* YYT teklif sepeti: fiyat ve ödeme yok; yalnızca WhatsApp teklif talebi. */
+(function(){
+  "use strict";
+  const path=location.pathname, home=path==="/"||path==="/index.html", service=/^\/hizmetler\/[^/]+(?:\.html)?\/?$/.test(path);
+  if(!home&&!service)return;
+  const key="yyt.quote.cart.v1";
+  const clean=s=>String(s||"").trim().replace(/\s+/g," ").slice(0,180);
+  const idFor=(category,name)=>clean(category).toLocaleLowerCase("tr")+"::"+clean(name).toLocaleLowerCase("tr");
+  function read(){try{const a=JSON.parse(localStorage.getItem(key)||"[]");return Array.isArray(a)?a.filter(x=>x&&typeof x.name==="string"&&typeof x.category==="string").map(x=>({name:clean(x.name),category:clean(x.category)})):[]}catch{return []}}
+  let items=read(), buttons=new Map(), cart, counter, list, empty, send, status, floating;
+  function save(){try{localStorage.setItem(key,JSON.stringify(items))}catch{}}
+  function el(tag,cls,txt){const node=document.createElement(tag);if(cls)node.className=cls;if(txt!==undefined)node.textContent=txt;return node}
+  function button(cls,txt){const b=el("button",cls,txt);b.type="button";return b}
+  function paintButton(b,item){const selected=items.some(x=>idFor(x.category,x.name)===idFor(item.category,item.name));const label=selected?"✓ Teklife Eklendi":"+ Teklife Ekle";if(b.textContent!==label)b.textContent=label;b.setAttribute("aria-pressed",String(selected));b.classList.toggle("yyt-quote-selected",selected)}
+  function render(){
+    counter.textContent=String(items.length);floating.textContent="Teklif Sepeti ("+items.length+")";
+    buttons.forEach((item,b)=>{if(!b.isConnected)buttons.delete(b);else paintButton(b,item)});
+    list.replaceChildren();empty.hidden=items.length>0;send.disabled=!items.length;
+    items.forEach(item=>{
+      const row=el("li","yyt-quote-row"),title=el("div","");title.append(el("strong","",item.name),el("span","yyt-quote-category",item.category));
+      const remove=button("yyt-quote-remove","Kaldır");remove.setAttribute("aria-label",item.name+" tekliften kaldır");remove.onclick=()=>toggle(item);
+      row.append(title,remove);list.append(row);
+    });
+  }
+  function toggle(item){
+    const id=idFor(item.category,item.name),found=items.some(x=>idFor(x.category,x.name)===id);
+    items=found?items.filter(x=>idFor(x.category,x.name)!==id):[...items,item];
+    save();render();status.textContent=item.name+(found?" tekliften kaldırıldı.":" teklif sepetine eklendi.");
+  }
+  function attach(card,category,name){
+    name=clean(name);category=clean(category);if(!name||!category)return;
+    const item={name,category};let b=Array.from(card.children).find(x=>x.classList.contains("yyt-quote-add"));
+    if(!b){b=button("yyt-quote-add","+ Teklife Ekle");card.append(b);b.addEventListener("click",e=>{e.preventDefault();e.stopPropagation();toggle(buttons.get(b))});}
+    buttons.set(b,item);paintButton(b,item);
+  }
+  function scan(){
+    if(home){document.querySelectorAll("#hizmetler .grid>article").forEach(card=>attach(card,"Genel hizmet talebi",card.querySelector("h3")?.textContent));return}
+    const main=document.querySelector("main");if(!main)return;
+    const category=main.querySelector("h1")?.textContent||"Hizmet";
+    main.querySelectorAll("figure,article.tile,article.yyt-fire-show").forEach(card=>{
+      if(card.matches("figure.yyt-fire-photo")||card.closest("[data-yyt-hidden-mascot]"))return;
+      if(card.matches("figure")&&!card.querySelector("figcaption"))return;
+      const title=card.matches("figure")?card.querySelector("figcaption"):card.querySelector("h2,h3");
+      attach(card,category,title?.textContent);
+    });
+  }
+  function boot(){
+    if(document.getElementById("yyt-quote-dialog"))return;
+    const css=el("style");css.textContent=`
+      .yyt-quote-add,.yyt-quote-open,.yyt-quote-float,#yyt-quote-dialog button{font:750 14px/1.3 system-ui,sans-serif;cursor:pointer;box-sizing:border-box}
+      .yyt-quote-add{position:relative!important;z-index:25!important;pointer-events:auto!important;display:block!important;width:calc(100% - 16px)!important;margin:8px auto 12px!important;padding:10px 8px!important;border-radius:10px!important;border:1px solid #7734ba!important;background:#7734ba!important;color:white!important;min-height:40px}
+      .yyt-quote-add.yyt-quote-selected{background:#e8f7ee!important;border-color:#168344!important;color:#116b36!important}
+      .yyt-quote-add:focus-visible,.yyt-quote-open:focus-visible,.yyt-quote-float:focus-visible{outline:3px solid #f4a93a;outline-offset:2px}
+      .yyt-quote-bar{display:flex!important;justify-content:flex-end!important;max-width:1060px;margin:auto;padding:4px 16px 8px;position:relative;z-index:30}
+      .yyt-quote-open,.yyt-quote-float{border:0;border-radius:30px;color:white;background:#60309a;padding:9px 15px;display:inline-flex;align-items:center;gap:7px;box-shadow:0 3px 10px #331a5740}
+      .yyt-quote-open span{background:white;color:#60309a;border-radius:20px;min-width:23px;text-align:center;padding:2px 5px}
+      .yyt-quote-float{position:fixed;bottom:18px;left:14px;z-index:1000;max-width:48vw}
+      .yyt-quote-float[hidden],#yyt-quote-dialog [hidden]{display:none!important}
+      #yyt-quote-dialog{box-sizing:border-box;border:0;border-radius:18px;padding:20px;width:min(94vw,510px);max-height:min(92dvh,850px);overflow:auto;color:#331a57;background:#fff;margin:auto;box-shadow:0 20px 80px #24183b55;font:15px/1.45 system-ui,sans-serif}
+      #yyt-quote-dialog::backdrop{background:#12072199}
+      #yyt-quote-dialog .yyt-quote-head{display:flex;align-items:center;justify-content:space-between;gap:10px}
+      #yyt-quote-dialog h2{font:800 24px/1.2 system-ui;margin:0;color:#331a57}
+      #yyt-quote-dialog .yyt-quote-close,#yyt-quote-dialog .yyt-quote-remove{background:#f2ebf9;border:0;border-radius:9px;color:#522283;padding:9px 12px}
+      #yyt-quote-dialog ul{list-style:none;padding:0;margin:14px 0;max-height:30dvh;overflow:auto}
+      #yyt-quote-dialog .yyt-quote-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 0;border-bottom:1px solid #eee;overflow-wrap:anywhere}
+      #yyt-quote-dialog .yyt-quote-category{display:block;font-size:12px;color:#765987}
+      #yyt-quote-dialog form{display:grid;gap:10px}
+      #yyt-quote-dialog label{display:grid;gap:4px;font-weight:700;font-size:13px}
+      #yyt-quote-dialog input,#yyt-quote-dialog textarea{box-sizing:border-box;width:100%;min-width:0;border:1px solid #cfc1dd;border-radius:8px;padding:10px;color:#25163c;background:white;font:400 16px system-ui}
+      #yyt-quote-dialog textarea{resize:vertical;min-height:65px}
+      #yyt-quote-dialog .yyt-quote-send{background:#168344;color:#fff;border:0;border-radius:10px;padding:14px;font-size:15px}
+      #yyt-quote-dialog .yyt-quote-send:disabled{opacity:.5;cursor:not-allowed}
+      #yyt-quote-dialog p{margin:8px 0;color:#67556f;font-size:13px}
+      .yyt-quote-status{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+      @media(max-width:550px){.yyt-quote-add{font-size:12px;padding:9px 3px!important}.yyt-quote-bar{padding:2px 10px 6px}.yyt-quote-open{font-size:12px}.yyt-quote-float{left:8px;bottom:12px;padding:10px;font-size:12px}}
+    `;document.head.append(css);
+    const bar=el("div","yyt-quote-bar"),open=button("yyt-quote-open","🛒 Teklif Sepeti ");counter=el("span","","0");open.append(counter);bar.append(open);
+    const header=document.querySelector("header");if(header)header.append(bar);else document.body.prepend(bar);
+    floating=button("yyt-quote-float","Teklif Sepeti (0)");floating.hidden=true;document.body.append(floating);
+    if("IntersectionObserver" in window)new IntersectionObserver(([entry])=>{floating.hidden=entry.isIntersecting},{threshold:0.1}).observe(bar);
+    status=el("div","yyt-quote-status");status.setAttribute("role","status");document.body.append(status);
+    cart=el("dialog");cart.id="yyt-quote-dialog";cart.setAttribute("aria-labelledby","yyt-quote-title");
+    const heading=el("div","yyt-quote-head"),h=el("h2","","Teklif Sepeti");h.id="yyt-quote-title";
+    const close=button("yyt-quote-close","Kapat ✕");close.onclick=()=>cart.close();heading.append(h,close);
+    empty=el("p","","Henüz hizmet seçmediniz. İstediğiniz hizmetleri Teklife Ekle butonuyla seçebilirsiniz.");
+    list=el("ul");
+    const form=el("form");
+    function field(title,name,type,placeholder,max){const label=el("label","",title),input=el(type==="textarea"?"textarea":"input");if(type!=="textarea")input.type=type;input.name=name;if(placeholder)input.placeholder=placeholder;if(max)input.maxLength=max;label.append(input);form.append(label);return input}
+    const date=field("Etkinlik tarihi","date","date");
+    const place=field("Etkinlik yeri / şehir","place","text","Örn. Afyonkarahisar, otel",140);
+    const people=field("Tahmini kişi sayısı","people","number","Örn. 100");people.min="1";people.max="100000";
+    const note=field("Ek not (isteğe bağlı)","note","textarea","Etkinlik türü, süre veya özel istekler",600);
+    send=button("yyt-quote-send","WhatsApp'tan Teklif Al");send.type="submit";form.append(send);
+    form.addEventListener("submit",event=>{
+      event.preventDefault();if(!items.length)return;
+      const formatted=date.value?date.value.split("-").reverse().join("."):"Henüz belirlenmedi";
+      const lines=["Merhaba YYT Animasyon Organizasyon, aşağıdaki hizmetler için teklif almak istiyorum.","","Seçtiğim hizmetler:",...items.map((x,i)=>(i+1)+". "+x.name+" ("+x.category+")"),"","Etkinlik tarihi: "+formatted,"Etkinlik yeri: "+(place.value.trim()||"Henüz belirlenmedi"),"Kişi sayısı: "+(people.value||"Henüz belirlenmedi"),...(note.value.trim()?["Ek not: "+note.value.trim()]:[])];
+      location.assign("https://wa.me/905557950118?text="+encodeURIComponent(lines.join("\n")));
+    });
+    cart.append(heading,empty,list,form,el("p","","Ödeme yapılmaz. WhatsApp'ta açılan hazır mesajı siz gönderirsiniz."));document.body.append(cart);
+    open.onclick=floating.onclick=()=>{render();if(!cart.open)cart.showModal()};
+    cart.addEventListener("click",e=>{if(e.target===cart){const r=cart.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)cart.close()}});
+    scan();render();
+    const root=document.querySelector(home?"#hizmetler":"main");
+    if(root)new MutationObserver(()=>{scan();buttons.forEach((_,b)=>{if(!b.isConnected)buttons.delete(b)})}).observe(root,{childList:true,subtree:true,characterData:true});
+    window.addEventListener("storage",e=>{if(e.key===key){items=read();render()}});
+    window.addEventListener("pageshow",()=>{items=read();render()});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot,{once:true});else boot();
+})();
