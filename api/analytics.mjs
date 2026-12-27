@@ -2,7 +2,7 @@
 import crypto from "node:crypto";
 const REPO = "yytorganisazyon/yytorganizasyon";
 const PREFIX = "yyt:analytics:v1:";
-const PATHS = new Set(["/","/hakkimizda.html","/nasil-calisiyoruz.html",...["sisme-parkurlar","interaktif-oyunlar","maskot-animasyon","robotlar-dev-kuklalar","sahne-gosterileri","atolyeler-ikramlar","ahsap-oyunlar","geleneksel-etkinlikler","eglenceli-yarismalar","teknik-ekipman","yoresel-gosteriler"].map(s=>"/hizmetler/"+s+".html")]);
+const PATHS = new Set(["/","/hakkimizda.html","/nasil-calisiyoruz.html",...["sisme-parkurlar","interaktif-oyunlar","maskot-animasyon","robotlar-dev-kuklalar","sahne-gosterileri","atolyeler-ikramlar","ahsap-oyunlar","geleneksel-etkinlikler","eglenceli-yarismalar","teknik-ekipman","yoresel-gosteriler","etkinliklerimiz"].map(s=>"/hizmetler/"+s+".html")]);
 const url = process.env.UPSTASH_REDIS_REST_URL || process.env.KV_REST_API_URL;
 const secret = process.env.UPSTASH_REDIS_REST_TOKEN || process.env.KV_REST_API_TOKEN;
 const ready = !!(url && secret);

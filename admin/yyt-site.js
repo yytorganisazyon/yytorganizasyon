@@ -1,6 +1,6 @@
 /* YYT publicly displayed images edited by the owner's admin panel. */
 (function(){
-  const keys = ["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar","ahsap-oyunlar","teknik-ekipman","yoresel-gosteriler"];
+  const keys = ["interaktif-oyunlar","sisme-parkurlar","maskot-animasyon","sahne-gosterileri","eglenceli-yarismalar","geleneksel-etkinlikler","atolyeler-ikramlar","robotlar-dev-kuklalar","ahsap-oyunlar","teknik-ekipman","yoresel-gosteriler","etkinliklerimiz"];
   const applyImg = (node, src) => { if(node && typeof src==="string" && src.startsWith("/assets/yyt/")) { node.src=src;node.removeAttribute("onerror"); } };
   fetch("/admin/icerik.json?version="+Date.now(),{cache:"no-store"}).then(r=>{if(!r.ok)throw Error("No config");return r.json()}).then(data=>{
     const imgs=data.images||{};
@@ -29,6 +29,7 @@
           "sahne-gosterileri":["Bubble Show","Jonglör","Tahta Bacak","İllüzyonist","Vantrolog","Kukla","Ateşbaz"],
           "eglenceli-yarismalar":["Klasik yarışmalar","Yetenek ve beceri yarışmaları","Çocuk ve aile yarışmaları","Yaratıcı atölyeler"],
           "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
+          "etkinliklerimiz":["Kış Etkinlikleri","Yaz Etkinlikleri","Çocuk Tiyatroları","Sevimli Maskotlarla Sahne Gösterisi","Çocuk Şenliği – Şişme Oyunlar","Nasrettin Hoca","Hacivat ve Karagöz","Keloğlan ve Masalları","Sevimli Maskotlar","Transformers – Mavi-Kırmızı Robot","Transformers – Sarı Robot"],
           "yoresel-gosteriler":["Takım Elbiseli Modern Kaşık Ekibi","Erkek Zeybek Ekibi","Karma Zeybek Ekibi","Şenlik Bando Ekibi","Mehter Takımı","Sıra Gecesi ve Halay Ekibi","Roman Dans Ekibi","Kılıç Kalkan Ekibi","Takım Elbiseli Zeybek Ekibi","Zeybek Eğitimi","Oyun Havası Eğitimi","Halay Eğitimi","Roman Havası Eğitimi"],
           "teknik-ekipman":["Sahne Temini","18 m² LED Ekran","Ses Sistemi Temini","Sis Makinesi ve Sis Efekti","Kuru Buz Makinesi ve Efekt Gösterimi","Açılışlara Zincir Balon Süsleme"],
           "atolyeler-ikramlar":["Pamuk Şeker","Popcorn (Patlamış Mısır)","Çubukta Waffle","Bardakta Meyveli Waffle","Çubukta Patates","Osmanlı Macunu","Osmanlı Ramazan Şerbeti","Limonata","Dondurma"]
@@ -63,7 +64,7 @@
       const h=main?.querySelector("h1"),lead=main?.querySelector(".lead");
       if(h&&typeof edit.title==="string")h.textContent=edit.title;
       if(lead&&typeof edit.description==="string")lead.textContent=edit.description;
-      if(!["robotlar-dev-kuklalar","eglenceli-yarismalar","teknik-ekipman","yoresel-gosteriler"].includes(slug))applyImg(main?.querySelector(".hero-grid .photo img, .yyt-service-photo-card img"),imgs["kapak-"+slug]);
+      if(!["robotlar-dev-kuklalar","eglenceli-yarismalar","teknik-ekipman","yoresel-gosteriler","etkinliklerimiz"].includes(slug))applyImg(main?.querySelector(".hero-grid .photo img, .yyt-service-photo-card img"),imgs["kapak-"+slug]);
       if(slug==="interaktif-oyunlar"){
         const pics=main?.querySelectorAll(".gallery .tile img");
         applyImg(pics?.[0],imgs.sumo);
@@ -201,7 +202,7 @@
   top.append(greeting,logo);header.replaceChildren(top);
   const banner=document.createElement("div");banner.className="yyt-shared-banner";banner.innerHTML="<small class=\"yyt-shared-eyebrow\">ANİMASYON • EĞLENCE • ETKİNLİK</small><div class=\"yyt-shared-title\">Her etkinliğe <span>unutulmaz bir eğlence.</span></div><p>Oteller, belediyeler, okullar ve festivaller için profesyonel animasyon, oyun parkları ve sahne gösterileri.</p><div class=\"yyt-shared-actions\"><a href=\"https://wa.me/905557950118\">Teklif alın</a><a href=\"/#hizmetler\">Hizmetleri keşfedin</a></div>";
   const nav=document.createElement("nav");nav.className="yyt-shared-service-menu";nav.setAttribute("aria-label","Tüm hizmetlere hızlı erişim");
-  const links=[["/","Ana Sayfa"],["/#hizmetler","Hizmetler"],["/hakkimizda.html","Hakkımızda"],["/nasil-calisiyoruz.html","Nasıl Çalışıyoruz?"],["/#iletisim","İletişim"],["/hizmetler/sisme-parkurlar.html","Şişme Oyun Parkurlarımız"],["/hizmetler/interaktif-oyunlar.html","İnteraktif Şişme Oyunlarımız"],["/hizmetler/maskot-animasyon.html","Maskotlarımız"],["/hizmetler/robotlar-dev-kuklalar.html","Robotlar ve Dev Kuklalar"],["/hizmetler/sahne-gosterileri.html","Sahne Şovlarımız"],["/hizmetler/atolyeler-ikramlar.html","İkramlıklarımız"],["/hizmetler/ahsap-oyunlar.html","Ahşap Oyunlar"],["/hizmetler/geleneksel-etkinlikler.html","Geleneksel Etkinlikler"],["/hizmetler/eglenceli-yarismalar.html","Yarışmalar ve Atölyeler"],["/hizmetler/teknik-ekipman.html","Ekipman Temini"],["/hizmetler/yoresel-gosteriler.html","Yöresel Gösteriler ve Eğitimler"]];
+  const links=[["/","Ana Sayfa"],["/#hizmetler","Hizmetler"],["/hakkimizda.html","Hakkımızda"],["/nasil-calisiyoruz.html","Nasıl Çalışıyoruz?"],["/#iletisim","İletişim"],["/hizmetler/sisme-parkurlar.html","Şişme Oyun Parkurlarımız"],["/hizmetler/interaktif-oyunlar.html","İnteraktif Şişme Oyunlarımız"],["/hizmetler/maskot-animasyon.html","Maskotlarımız"],["/hizmetler/robotlar-dev-kuklalar.html","Robotlar ve Dev Kuklalar"],["/hizmetler/sahne-gosterileri.html","Sahne Şovlarımız"],["/hizmetler/atolyeler-ikramlar.html","İkramlıklarımız"],["/hizmetler/ahsap-oyunlar.html","Ahşap Oyunlar"],["/hizmetler/geleneksel-etkinlikler.html","Geleneksel Etkinlikler"],["/hizmetler/eglenceli-yarismalar.html","Yarışmalar ve Atölyeler"],["/hizmetler/teknik-ekipman.html","Ekipman Temini"],["/hizmetler/yoresel-gosteriler.html","Yöresel Gösteriler ve Eğitimler"],["/hizmetler/etkinliklerimiz.html","Etkinliklerimiz"]];
   const current=path.replace(/\.html\/?$/,"").replace(/\/$/,"");
   links.forEach(([href,label])=>{const a=document.createElement("a");a.href=href;a.textContent=label;if(href.startsWith("/hizmetler/")&&href.replace(/\.html$/,"")===current)a.setAttribute("aria-current","page");nav.append(a)});
   main.before(banner,nav);
