@@ -29,7 +29,7 @@
           "sahne-gosterileri":["Bubble Show","Jonglör","Tahta Bacak","İllüzyonist","Vantrolog","Kukla","Ateşbaz"],
           "eglenceli-yarismalar":["Klasik yarışmalar","Yetenek ve beceri yarışmaları","Çocuk ve aile yarışmaları","Yaratıcı atölyeler"],
           "geleneksel-etkinlikler":["Hacivat ve Karagöz","Nasrettin Hoca","Ramazan etkinlikleri","Geleneksel çocuk eğlenceleri"],
-          "etkinliklerimiz":["Kış Etkinlikleri","Yaz Etkinlikleri","Çocuk Tiyatroları","Sevimli Maskotlarla Sahne Gösterisi","Çocuk Şenliği – Şişme Oyunlar","Nasrettin Hoca","Hacivat ve Karagöz","Keloğlan ve Masalları","Sevimli Maskotlar","Transformers – Mavi-Kırmızı Robot","Transformers – Sarı Robot"],
+          "etkinliklerimiz":["Kış Etkinlikleri","Yaz Etkinlikleri","Çocuk Tiyatroları","Sevimli Maskotlarla Sahne Gösterisi","Çocuk Şenliği – Şişme Oyunlar","Nasrettin Hoca","Hacivat ve Karagöz","Keloğlan ve Masalları","Sevimli Maskotlar","Bumblebee, Optimus Prime ve Palyaço"],
           "yoresel-gosteriler":["Takım Elbiseli Modern Kaşık Ekibi","Erkek Zeybek Ekibi","Karma Zeybek Ekibi","Şenlik Bando Ekibi","Mehter Takımı","Sıra Gecesi ve Halay Ekibi","Roman Dans Ekibi","Kılıç Kalkan Ekibi","Takım Elbiseli Zeybek Ekibi","Zeybek Eğitimi","Oyun Havası Eğitimi","Halay Eğitimi","Roman Havası Eğitimi"],
           "teknik-ekipman":["Sahne Temini","18 m² LED Ekran","Ses Sistemi Temini","Sis Makinesi ve Sis Efekti","Kuru Buz Makinesi ve Efekt Gösterimi","Açılışlara Zincir Balon Süsleme"],
           "atolyeler-ikramlar":["Pamuk Şeker","Popcorn (Patlamış Mısır)","Çubukta Waffle","Bardakta Meyveli Waffle","Çubukta Patates","Osmanlı Macunu","Osmanlı Ramazan Şerbeti","Limonata","Dondurma"]
