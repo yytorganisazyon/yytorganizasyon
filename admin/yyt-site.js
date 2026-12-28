@@ -446,3 +446,66 @@
 
 /* Public-page telemetry, independent from the quote cart. */
 (function(){if(location.pathname==="/"||location.pathname==="/index.html"||location.pathname.startsWith("/hizmetler/")){const s=document.createElement("script");s.src="/admin/yyt-analytics.js";s.defer=true;document.head.append(s)}})();
+
+/* YYT mobil navigasyon: okunaklı, katlanabilir ve görsel odaklı. */
+(function(){
+  function init(){
+    const menus=document.querySelectorAll("nav.yyt-services-menu,nav.yyt-shared-service-menu");
+    if(!menus.length)return;
+    const css=document.createElement("style");
+    css.id="yyt-mobile-navigation-2026";
+    css.textContent=`
+.yyt-mobile-menu-toggle{display:none!important}
+@media(max-width:768px){
+  .yyt-mobile-menu-toggle{box-sizing:border-box;display:flex!important;align-items:center;justify-content:space-between;gap:12px;width:100%;min-height:48px;padding:10px 15px;margin:0 0 12px;border:1px solid #dac8ea;border-radius:12px;background:#fff;color:#51217c;font:600 16px/1.4 system-ui,sans-serif;text-align:left;cursor:pointer;box-shadow:0 3px 12px #43205d10}
+  .yyt-mobile-menu-toggle:focus-visible{outline:3px solid #a55be0;outline-offset:3px}
+  .yyt-mobile-menu-toggle .yyt-menu-arrow{font-size:20px;line-height:1;transition:transform .15s}
+  .yyt-mobile-menu-toggle[aria-expanded="true"] .yyt-menu-arrow{transform:rotate(180deg)}
+  #hizmetler nav.yyt-services-menu.yyt-menu-collapsed,nav.yyt-shared-service-menu.yyt-menu-collapsed{display:none!important}
+  #hizmetler nav.yyt-services-menu,nav.yyt-shared-service-menu{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch;gap:6px!important;padding:8px!important;margin-top:0!important;margin-bottom:12px!important}
+  #hizmetler nav.yyt-services-menu a,nav.yyt-shared-service-menu a{box-sizing:border-box;display:flex!important;align-items:center;justify-content:center;text-align:center;min-height:44px;padding:8px!important;font:500 16px/1.4 system-ui,sans-serif!important;white-space:normal;overflow-wrap:anywhere}
+  .yyt-mobile-menu-toggle.yyt-mobile-shared-toggle{width:calc(100% - 20px);max-width:1060px;margin:12px auto}
+  header#ana-sayfa nav{min-height:64px!important;padding:4px 10px!important;gap:8px!important}
+  header#ana-sayfa nav .logo-link img,header.yyt-shared-header .yyt-shared-logo img{width:145px!important;height:56px!important}
+  header#ana-sayfa nav .yyt-header-greeting,header.yyt-shared-header .yyt-shared-greeting{font-size:14px!important;font-weight:500!important;line-height:1.35!important;padding:0!important}
+  header.yyt-shared-header .yyt-shared-top{min-height:64px!important;padding:4px 14px!important}
+  header .yyt-quote-bar{padding:0 14px 6px!important}
+  header .yyt-quote-open{min-height:44px!important;font-size:14px!important;font-weight:600!important;padding:6px 12px!important}
+  html{scroll-padding-top:126px!important}
+  #hizmetler{padding-top:12px!important}
+  #hizmetler .yyt-inline-heading{margin-bottom:10px!important}
+  #hizmetler .grid>article h3{font-size:19px!important;line-height:1.35!important;font-weight:600!important}
+  #hizmetler .grid>article p{font-size:16px!important;line-height:1.5!important;font-weight:400!important}
+  .hero{padding:12px 0!important}
+  .hero h1{font-weight:650!important}
+  .hero p,.yyt-shared-banner p{font-size:16px!important;font-weight:400!important;line-height:1.45!important}
+  .hero .btn,.yyt-shared-banner .yyt-shared-actions a{font-size:15px!important;font-weight:600!important;min-height:44px!important}
+  .yyt-shared-banner .yyt-shared-title{font-weight:650}
+}
+@media(max-width:360px){#hizmetler nav.yyt-services-menu,nav.yyt-shared-service-menu{grid-template-columns:1fr}}
+`;
+    document.head.append(css);
+    menus.forEach((menu,i)=>{
+      if(menu.dataset.yytMobileReady)return;
+      menu.dataset.yytMobileReady="true";
+      menu.id=menu.id||"yyt-mobile-menu-"+i;
+      const toggle=document.createElement("button");
+      toggle.type="button";
+      toggle.className="yyt-mobile-menu-toggle"+(menu.classList.contains("yyt-shared-service-menu")?" yyt-mobile-shared-toggle":"");
+      toggle.setAttribute("aria-controls",menu.id);
+      const label=document.createElement("span");label.textContent="☰  Menü ve hizmetler";
+      const arrow=document.createElement("span");arrow.className="yyt-menu-arrow";arrow.textContent="⌄";arrow.setAttribute("aria-hidden","true");
+      toggle.append(label,arrow);
+      const setOpen=open=>{toggle.setAttribute("aria-expanded",String(open));menu.classList.toggle("yyt-menu-collapsed",!open)};
+      const mobile=matchMedia("(max-width:768px)");
+      setOpen(!mobile.matches);
+      toggle.addEventListener("click",()=>setOpen(toggle.getAttribute("aria-expanded")!=="true"));
+      menu.addEventListener("click",event=>{if(mobile.matches&&event.target.closest("a"))setOpen(false)});
+      menu.addEventListener("keydown",event=>{if(mobile.matches&&event.key==="Escape"){setOpen(false);toggle.focus()}});
+      const sync=()=>setOpen(!mobile.matches);
+      if(mobile.addEventListener)mobile.addEventListener("change",sync);else mobile.addListener(sync);
+      menu.before(toggle);
+    });
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init,{once:true});else init();
+})();
