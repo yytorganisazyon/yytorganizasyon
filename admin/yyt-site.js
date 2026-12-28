@@ -6,9 +6,9 @@
     const imgs=data.images||{};
     if(location.pathname==="/" || location.pathname.endsWith("/index.html")){
       document.querySelectorAll("#hizmetler .grid>article").forEach((card,i)=>{
-        const slug=keys[i], edit=(data.serviceTexts||{})[slug]||{};
+        const slug=card.dataset.serviceLink?.split("/").pop().replace(/\.html$/,"")||keys[i]; if(["sisme-oyunlar","animator-palyaco-ekipleri"].includes(slug))return; const oldIndex=keys.indexOf(slug); const edit=(data.serviceTexts||{})[slug]||{};
         let cardImage=card.querySelector("img.service-photo");
-        if(!cardImage&&["ahsap-oyunlar","atolyeler-ikramlar"].includes(slug)&&typeof imgs["kart-"+(i+1)]==="string"&&imgs["kart-"+(i+1)].startsWith("/assets/yyt/")){
+        if(!cardImage&&["ahsap-oyunlar","atolyeler-ikramlar"].includes(slug)&&typeof imgs["kart-"+(oldIndex+1)]==="string"&&imgs["kart-"+(oldIndex+1)].startsWith("/assets/yyt/")){
           cardImage=document.createElement("img");
           cardImage.className="service-photo";
           cardImage.alt=slug==="atolyeler-ikramlar"?"İkramlıklarımız":"Ahşap Oyunlar";
@@ -16,7 +16,7 @@
           const placeholder=slug==="atolyeler-ikramlar"?card.querySelector(".yyt-ikram-home-cover"):null;
           if(placeholder)placeholder.replaceWith(cardImage);else card.prepend(cardImage);
         }
-        applyImg(cardImage,imgs["kart-"+(i+1)]);
+        applyImg(cardImage,imgs["kart-"+(oldIndex+1)]);
         if((data.hiddenServices||[]).includes(slug))card.style.display="none";
         const heading=card.querySelector("h3"),description=card.querySelector("p");
         if(heading&&typeof edit.title==="string")heading.textContent=edit.title;
@@ -90,6 +90,36 @@
       }
     }
 
+    if(slug==="sisme-oyunlar"){
+      const short={"Tek Kaydırak":"Çocuklar için renkli şişme kaydırak.","Miki Mini parkur":"Miniklere özel temalı oyun parkuru.","Minions Çift Kaydıraklı":"Çift kaydıraklı temalı parkur.","Seyyar Salıncak – 6 Kişilik":"Altı kişilik seyyar salıncak.","Şut - Penaltı":"Hedefe isabetli şut yarışması.","Ayak Dartı":"Futbol topuyla dev dart hedefi.","Futbol Sahası":"Şişme futbol sahasında takım maçları.","Canlı Langırt":"İnsanlarla oynanan dev langırt.","Gladyatör Arena":"Denge ve eğlenceli mücadele.","Sumo Güreşi":"Yumuşak kostümlerle sumo yarışması.","Rodeo – Yetişkinler ve Çocuklar İçin":"Mekanik boğa üzerinde denge eğlencesi."};
+      document.querySelectorAll("[data-game-group]").forEach(gallery=>{
+        const group=gallery.dataset.gameGroup;
+        gallery.querySelectorAll("[data-original-key]").forEach(card=>{
+          const code=card.dataset.originalKey;
+          if((data.hiddenServiceImages||[]).includes(code)){card.remove();return;}
+          const image=card.querySelector("img"),caption=card.querySelector("figcaption");
+          applyImg(image,(data.serviceImageOverrides||{})[code]);
+          const name=(data.serviceImageNames||{})[code];
+          if(name){caption.textContent=name;image.alt=name;}
+          const desc=(data.serviceImageDescriptions||{})[code];
+          if(desc){image.dataset.yytDescription=desc;card.querySelector("p").textContent=desc;}
+        });
+        const entries=data.extraServiceImages?.[group];
+        if(!Array.isArray(entries))return;
+        const order=["Rodeo","Sumo","Gladyatör","Şut","Futbol","Ayak","Canlı"];
+        const rank=item=>{const n=order.findIndex(name=>item.name?.startsWith(name));return n<0?order.length:n};
+        const sorted=group==="interaktif-oyunlar"?[...entries].sort((a,b)=>rank(a)-rank(b)):entries;
+        gallery.querySelectorAll("[data-yyt-extra-gallery]").forEach(card=>card.remove());
+        sorted.forEach(item=>{
+          if(!item?.src?.startsWith("/assets/yyt/"))return;
+          const fig=document.createElement("figure");fig.className="yyt-service-photo-card";fig.dataset.yytExtraGallery="1";
+          const img=document.createElement("img");img.src=item.src;img.loading="lazy";img.alt=item.name;img.dataset.yytDescription=item.description||"";
+          const cap=document.createElement("figcaption");cap.textContent=item.name;
+          const p=document.createElement("p");p.textContent=item.shortDescription||short[item.name]||item.description||"";
+          fig.append(img,cap,p);gallery.append(fig);
+        });
+      });
+    }
     // Existing images in every service page can be replaced or hidden individually.
     const nativeImages=[...document.querySelectorAll("main img")].filter(el=>!el.closest("[data-yyt-extra-gallery]"));
     nativeImages.forEach((img,i)=>{
@@ -202,7 +232,7 @@
   top.append(greeting,logo);header.replaceChildren(top);
   const banner=document.createElement("div");banner.className="yyt-shared-banner";banner.innerHTML="<small class=\"yyt-shared-eyebrow\">ANİMASYON • EĞLENCE • ETKİNLİK</small><div class=\"yyt-shared-title\">Her etkinliğe <span>unutulmaz bir eğlence.</span></div><p>Oteller, belediyeler, okullar ve festivaller için profesyonel animasyon, oyun parkları ve sahne gösterileri.</p><div class=\"yyt-shared-actions\"><a href=\"https://wa.me/905557950118\">Teklif alın</a><a href=\"/#hizmetler\">Hizmetleri keşfedin</a></div>";
   const nav=document.createElement("nav");nav.className="yyt-shared-service-menu";nav.setAttribute("aria-label","Tüm hizmetlere hızlı erişim");
-  const links=[["/","Ana Sayfa"],["/#hizmetler","Hizmetler"],["/hakkimizda.html","Hakkımızda"],["/nasil-calisiyoruz.html","Nasıl Çalışıyoruz?"],["/#iletisim","İletişim"],["/hizmetler/sisme-parkurlar.html","Şişme Oyun Parkurlarımız"],["/hizmetler/interaktif-oyunlar.html","İnteraktif Şişme Oyunlarımız"],["/hizmetler/maskot-animasyon.html","Maskotlarımız"],["/hizmetler/robotlar-dev-kuklalar.html","Robotlar ve Dev Kuklalar"],["/hizmetler/sahne-gosterileri.html","Sahne Şovlarımız"],["/hizmetler/atolyeler-ikramlar.html","İkramlıklarımız"],["/hizmetler/ahsap-oyunlar.html","Ahşap Oyunlar"],["/hizmetler/geleneksel-etkinlikler.html","Geleneksel Etkinlikler"],["/hizmetler/eglenceli-yarismalar.html","Yarışmalar ve Atölyeler"],["/hizmetler/teknik-ekipman.html","Ekipman Temini"],["/hizmetler/yoresel-gosteriler.html","Yöresel Gösteriler ve Eğitimler"],["/hizmetler/etkinliklerimiz.html","Etkinliklerimiz"]];
+  const links=[["/","Ana Sayfa"],["/#hizmetler","Hizmetler"],["/hakkimizda.html","Hakkımızda"],["/nasil-calisiyoruz.html","Nasıl Çalışıyoruz?"],["/#iletisim","İletişim"],["/hizmetler/sisme-oyunlar.html","Şişme Oyunlar"],["/hizmetler/animator-palyaco-ekipleri.html","Animatör ve Palyaço Ekiplerimiz"],["/hizmetler/maskot-animasyon.html","Maskotlarımız"],["/hizmetler/robotlar-dev-kuklalar.html","Robotlar ve Dev Kuklalar"],["/hizmetler/sahne-gosterileri.html","Sahne Şovlarımız"],["/hizmetler/atolyeler-ikramlar.html","İkramlıklarımız"],["/hizmetler/ahsap-oyunlar.html","Ahşap Oyunlar"],["/hizmetler/geleneksel-etkinlikler.html","Geleneksel Etkinlikler"],["/hizmetler/eglenceli-yarismalar.html","Yarışmalar ve Atölyeler"],["/hizmetler/teknik-ekipman.html","Ekipman Temini"],["/hizmetler/yoresel-gosteriler.html","Yöresel Gösteriler ve Eğitimler"],["/hizmetler/etkinliklerimiz.html","Etkinliklerimiz"]];
   const current=path.replace(/\.html\/?$/,"").replace(/\/$/,"");
   links.forEach(([href,label])=>{const a=document.createElement("a");a.href=href;a.textContent=label;if(href.startsWith("/hizmetler/")&&href.replace(/\.html$/,"")===current)a.setAttribute("aria-current","page");nav.append(a)});
   main.before(banner,nav);
